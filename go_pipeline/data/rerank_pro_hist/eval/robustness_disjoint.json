@@ -1,0 +1,32 @@
+{
+  "pro": {
+    "all": {
+      "n": 13625,
+      "eng_vs_prior": 1.665,
+      "eng_ci": [
+        1.168,
+        2.192
+      ],
+      "noeng_vs_prior": 0.25,
+      "marginal": 1.415,
+      "marginal_ci": [
+        0.927,
+        1.909
+      ]
+    },
+    "game_disjoint": {
+      "n": 8940,
+      "eng_vs_prior": 1.462,
+      "eng_ci": [
+        0.826,
+        2.069
+      ],
+      "noeng_vs_prior": 0.179,
+      "marginal": 1.283,
+      "marginal_ci": [
+        0.696,
+        1.858
+      ]
+    }
+  }
+}

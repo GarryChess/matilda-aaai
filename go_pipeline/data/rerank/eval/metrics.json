@@ -1,0 +1,346 @@
+{
+  "_provenance": {
+    "reps": 2000,
+    "seed": 23,
+    "n_rows": 40113,
+    "seen_player_frac": 0.9997
+  },
+  "bands": {
+    "claim": {
+      "n": 20130,
+      "prior_nll": 1.5856,
+      "top1_prior": 0.5349,
+      "prior_vs_prior_pct": 0.0,
+      "prior_vs_prior_ci": [
+        0,
+        0
+      ],
+      "noeng_vs_prior_pct": 2.578,
+      "noeng_vs_prior_ci": [
+        2.202,
+        2.93
+      ],
+      "top1_noeng": 0.5437,
+      "eng_vs_prior_pct": 2.613,
+      "eng_vs_prior_ci": [
+        2.282,
+        2.924
+      ],
+      "top1_eng": 0.5441,
+      "generic_vs_prior_pct": 2.714,
+      "generic_vs_prior_ci": [
+        2.385,
+        3.024
+      ],
+      "top1_generic": 0.5441,
+      "personal_vs_prior_pct": 2.671,
+      "personal_vs_prior_ci": [
+        2.314,
+        2.995
+      ],
+      "top1_personal": 0.5443
+    },
+    "mid": {
+      "n": 19983,
+      "prior_nll": 1.6505,
+      "top1_prior": 0.5235,
+      "prior_vs_prior_pct": 0.0,
+      "prior_vs_prior_ci": [
+        0,
+        0
+      ],
+      "noeng_vs_prior_pct": 2.78,
+      "noeng_vs_prior_ci": [
+        2.432,
+        3.127
+      ],
+      "top1_noeng": 0.5299,
+      "eng_vs_prior_pct": 2.656,
+      "eng_vs_prior_ci": [
+        2.354,
+        2.953
+      ],
+      "top1_eng": 0.5286,
+      "generic_vs_prior_pct": 2.735,
+      "generic_vs_prior_ci": [
+        2.436,
+        3.025
+      ],
+      "top1_generic": 0.5298,
+      "personal_vs_prior_pct": 2.78,
+      "personal_vs_prior_ci": [
+        2.476,
+        3.078
+      ],
+      "top1_personal": 0.5288
+    }
+  },
+  "engine_marginal": {
+    "claim": {
+      "eng_vs_prior": 2.613,
+      "noeng_vs_prior": 2.578,
+      "marginal": 0.035,
+      "marginal_ci": [
+        -0.106,
+        0.173
+      ]
+    },
+    "mid": {
+      "eng_vs_prior": 2.656,
+      "noeng_vs_prior": 2.78,
+      "marginal": -0.124,
+      "marginal_ci": [
+        -0.257,
+        0.007
+      ]
+    }
+  },
+  "rank_conditioning": {
+    "claim": {
+      "1": {
+        "eng": -24.809,
+        "eng_ci": [
+          -25.401,
+          -24.261
+        ],
+        "personal": -22.878,
+        "n": 10768
+      },
+      "2": {
+        "eng": 2.893,
+        "eng_ci": [
+          2.276,
+          3.523
+        ],
+        "personal": 2.634,
+        "n": 3254
+      },
+      "3-5": {
+        "eng": 5.908,
+        "eng_ci": [
+          5.411,
+          6.383
+        ],
+        "personal": 5.519,
+        "n": 3265
+      },
+      "6-16": {
+        "eng": 10.018,
+        "eng_ci": [
+          9.354,
+          10.688
+        ],
+        "personal": 9.743,
+        "n": 2271
+      },
+      "17-24": {
+        "eng": 12.153,
+        "eng_ci": [
+          10.868,
+          13.483
+        ],
+        "personal": 12.038,
+        "n": 329
+      },
+      "outside": {
+        "eng": 10.77,
+        "eng_ci": [
+          10.314,
+          11.189
+        ],
+        "personal": 10.735,
+        "n": 243
+      }
+    },
+    "mid": {
+      "1": {
+        "eng": -23.942,
+        "eng_ci": [
+          -24.481,
+          -23.389
+        ],
+        "personal": -22.405,
+        "n": 10465
+      },
+      "2": {
+        "eng": 2.72,
+        "eng_ci": [
+          2.131,
+          3.324
+        ],
+        "personal": 2.462,
+        "n": 3134
+      },
+      "3-5": {
+        "eng": 5.144,
+        "eng_ci": [
+          4.704,
+          5.582
+        ],
+        "personal": 4.942,
+        "n": 3370
+      },
+      "6-16": {
+        "eng": 9.543,
+        "eng_ci": [
+          8.968,
+          10.148
+        ],
+        "personal": 9.533,
+        "n": 2359
+      },
+      "17-24": {
+        "eng": 10.898,
+        "eng_ci": [
+          9.633,
+          12.281
+        ],
+        "personal": 10.779,
+        "n": 350
+      },
+      "outside": {
+        "eng": 10.47,
+        "eng_ci": [
+          9.971,
+          10.926
+        ],
+        "personal": 10.586,
+        "n": 305
+      }
+    }
+  },
+  "engine_split": {
+    "claim": {
+      "engine_move": {
+        "eng": -15.533,
+        "eng_ci": [
+          -16.469,
+          -14.616
+        ],
+        "n": 8404
+      },
+      "non_engine": {
+        "eng": 5.418,
+        "eng_ci": [
+          5.082,
+          5.766
+        ],
+        "n": 11726
+      }
+    },
+    "mid": {
+      "engine_move": {
+        "eng": -14.289,
+        "eng_ci": [
+          -15.284,
+          -13.299
+        ],
+        "n": 7985
+      },
+      "non_engine": {
+        "eng": 4.998,
+        "eng_ci": [
+          4.71,
+          5.294
+        ],
+        "n": 11998
+      }
+    }
+  },
+  "ply_curves": {
+    "claim": {
+      "0-20": {
+        "eng": 14.994,
+        "eng_ci": [
+          12.98,
+          16.891
+        ],
+        "personal": 14.607,
+        "n": 1486
+      },
+      "20-40": {
+        "eng": 1.467,
+        "eng_ci": [
+          0.525,
+          2.378
+        ],
+        "personal": 1.205,
+        "n": 1618
+      },
+      "40-60": {
+        "eng": 0.491,
+        "eng_ci": [
+          -0.316,
+          1.229
+        ],
+        "personal": 0.703,
+        "n": 1693
+      },
+      "60-100": {
+        "eng": -0.14,
+        "eng_ci": [
+          -0.607,
+          0.324
+        ],
+        "personal": -0.04,
+        "n": 3587
+      },
+      "100+": {
+        "eng": 1.788,
+        "eng_ci": [
+          1.404,
+          2.169
+        ],
+        "personal": 1.9,
+        "n": 11701
+      }
+    },
+    "mid": {
+      "0-20": {
+        "eng": 10.106,
+        "eng_ci": [
+          8.405,
+          11.877
+        ],
+        "personal": 10.637,
+        "n": 1387
+      },
+      "20-40": {
+        "eng": 1.949,
+        "eng_ci": [
+          1.102,
+          2.787
+        ],
+        "personal": 1.993,
+        "n": 1593
+      },
+      "40-60": {
+        "eng": 1.028,
+        "eng_ci": [
+          0.284,
+          1.707
+        ],
+        "personal": 1.067,
+        "n": 1654
+      },
+      "60-100": {
+        "eng": 0.714,
+        "eng_ci": [
+          0.234,
+          1.164
+        ],
+        "personal": 0.763,
+        "n": 3510
+      },
+      "100+": {
+        "eng": 2.089,
+        "eng_ci": [
+          1.701,
+          2.493
+        ],
+        "personal": 2.187,
+        "n": 11739
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+ "token": {
+  "s0": {
+   "r2": 0.098,
+   "n": 5419,
+   "shuffled_control": -0.008,
+   "spectrum": {
+    "top1": 10.8,
+    "top2": 20.0,
+    "top4": 36.2,
+    "top8": 58.4
+   },
+   "elo_range": [
+    2503,
+    3123
+   ]
+  },
+  "s1": {
+   "r2": 0.08,
+   "n": 5419,
+   "shuffled_control": -0.009,
+   "spectrum": {
+    "top1": 11.5,
+    "top2": 20.4,
+    "top4": 36.0,
+    "top8": 57.8
+   },
+   "elo_range": [
+    2503,
+    3123
+   ]
+  },
+  "s2": {
+   "r2": 0.073,
+   "n": 5419,
+   "shuffled_control": -0.01,
+   "spectrum": {
+    "top1": 11.2,
+    "top2": 20.1,
+    "top4": 35.0,
+    "top8": 57.6
+   },
+   "elo_range": [
+    2503,
+    3123
+   ]
+  },
+  "mean": {
+   "r2": 0.084,
+   "shuffled_control": -0.009
+  }
+ },
+ "club": {
+  "s0": {
+   "r2": 0.017,
+   "n": 3767,
+   "shuffled_control": -0.013,
+   "spectrum": {
+    "top1": 9.5,
+    "top2": 18.2,
+    "top4": 31.7,
+    "top8": 53.7
+   }
+  },
+  "s1": {
+   "r2": 0.016,
+   "n": 3767,
+   "shuffled_control": -0.005,
+   "spectrum": {
+    "top1": 9.5,
+    "top2": 18.0,
+    "top4": 32.5,
+    "top8": 53.4
+   }
+  },
+  "s2": {
+   "r2": 0.001,
+   "n": 3767,
+   "shuffled_control": -0.01,
+   "spectrum": {
+    "top1": 9.3,
+    "top2": 16.8,
+    "top4": 30.5,
+    "top8": 51.9
+   }
+  },
+  "mean": {
+   "r2": 0.011,
+   "shuffled_control": -0.009
+  }
+ }
+}

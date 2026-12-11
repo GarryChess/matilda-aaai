@@ -1,0 +1,441 @@
+{
+ "cache": "data/rerank_pro_pre_hist",
+ "prior": "humanv0, rank_<clip(rank-30,1,9)>d profile, pre-root history ON (ignorePreRootHistory=false), 1 root symmetry, nnRandomize=false",
+ "bootstrap": {
+  "reps": 2000,
+  "seed": 23,
+  "cluster": "player"
+ },
+ "seed0": {
+  "n_rows": 13158,
+  "prior": {
+   "nll": 1.4061,
+   "top1": {
+    "acc": 0.563,
+    "ci95": [
+     0.5538,
+     0.5722
+    ]
+   }
+  },
+  "noeng": {
+   "nll": 1.3907,
+   "top1": {
+    "acc": 0.5682,
+    "ci95": [
+     0.5585,
+     0.578
+    ]
+   }
+  },
+  "eng": {
+   "nll": 1.3705,
+   "top1": {
+    "acc": 0.5762,
+    "ci95": [
+     0.5666,
+     0.5855
+    ]
+   }
+  },
+  "generic": {
+   "nll": 1.3711,
+   "top1": {
+    "acc": 0.575,
+    "ci95": [
+     0.565,
+     0.5847
+    ]
+   }
+  },
+  "personal": {
+   "nll": 1.3702,
+   "top1": {
+    "acc": 0.5752,
+    "ci95": [
+     0.5655,
+     0.5849
+    ]
+   }
+  },
+  "noeng_vs_prior": {
+   "pct": 1.097,
+   "ci95": [
+    0.885,
+    1.302
+   ],
+   "n": 13158,
+   "n_clusters": 121
+  },
+  "eng_vs_prior": {
+   "pct": 2.536,
+   "ci95": [
+    2.097,
+    2.938
+   ],
+   "n": 13158,
+   "n_clusters": 121
+  },
+  "personal_vs_prior": {
+   "pct": 2.553,
+   "ci95": [
+    2.057,
+    3.009
+   ],
+   "n": 13158,
+   "n_clusters": 121
+  },
+  "search_marginal": {
+   "pct": 1.439,
+   "ci95": [
+    1.016,
+    1.847
+   ],
+   "n": 13158
+  },
+  "top1_pp": {
+   "noeng": 0.524,
+   "eng": 1.315
+  }
+ },
+ "seeds": {
+  "0": {
+   "eng_vs_prior": 2.536,
+   "noeng_vs_prior": 1.097,
+   "marginal": 1.439,
+   "marginal_ci": [
+    1.016,
+    1.847
+   ],
+   "nll_eng": 1.3705,
+   "nll_noeng": 1.3907,
+   "top1_eng": 0.5762,
+   "top1_noeng": 0.5682
+  },
+  "1": {
+   "eng_vs_prior": 2.681,
+   "noeng_vs_prior": 1.033,
+   "marginal": 1.648,
+   "marginal_ci": [
+    1.174,
+    2.118
+   ],
+   "nll_eng": 1.3684,
+   "nll_noeng": 1.3916,
+   "top1_eng": 0.5781,
+   "top1_noeng": 0.5671
+  },
+  "2": {
+   "eng_vs_prior": 2.533,
+   "noeng_vs_prior": 1.017,
+   "marginal": 1.516,
+   "marginal_ci": [
+    1.084,
+    1.922
+   ],
+   "nll_eng": 1.3705,
+   "nll_noeng": 1.3918,
+   "top1_eng": 0.5774,
+   "top1_noeng": 0.5675
+  }
+ },
+ "seeds_marginal_mean_sd": [
+  1.534,
+  0.106
+ ],
+ "human_blend_katago_default": {
+  "n_rows": 13158,
+  "n_rows_full_eval": 13158,
+  "heads": {
+   "prior": {
+    "nll": 1.4061,
+    "top1": 0.563
+   },
+   "hb_prior": {
+    "nll": 1.3998,
+    "top1": 0.564
+   },
+   "noeng": {
+    "nll": 1.3907,
+    "top1": 0.5682
+   },
+   "eng": {
+    "nll": 1.3705,
+    "top1": 0.5762
+   },
+   "hb_visits": {
+    "nll": 1.4196,
+    "top1": 0.5679
+   },
+   "hb_psv": {
+    "nll": 1.5992,
+    "top1": 0.5598
+   },
+   "hb_psv_T": {
+    "nll": 2.6835,
+    "top1": 0.5598
+   }
+  },
+  "anchor_check_vs_new_prior": {
+   "mean_abs_nll_diff": 0.11102099664110561,
+   "max_abs_nll_diff": 2.034282351948118,
+   "frac_rows_absdiff_gt_1e-2": 0.7940416476668186,
+   "top1_agree": 0.9623803009575923
+  },
+  "diffs": {
+   "hb_visits_vs_prior": {
+    "nll_reduction_pct": -0.956,
+    "nll_reduction_ci95": [
+     -1.388,
+     -0.508
+    ],
+    "top1_diff_pp": 0.486,
+    "top1_diff_ci95": [
+     0.185,
+     0.831
+    ],
+    "n_clusters": 121
+   },
+   "hb_psv_vs_prior": {
+    "nll_reduction_pct": -13.731,
+    "nll_reduction_ci95": [
+     -16.483,
+     -11.371
+    ],
+    "top1_diff_pp": -0.319,
+    "top1_diff_ci95": [
+     -1.066,
+     0.423
+    ],
+    "n_clusters": 121
+   },
+   "eng_vs_hb_visits": {
+    "nll_reduction_pct": 3.458,
+    "nll_reduction_ci95": [
+     3.045,
+     3.883
+    ],
+    "top1_diff_pp": 0.828,
+    "top1_diff_ci95": [
+     0.423,
+     1.235
+    ],
+    "n_clusters": 121
+   },
+   "eng_vs_hb_psv": {
+    "nll_reduction_pct": 14.303,
+    "nll_reduction_ci95": [
+     12.712,
+     16.051
+    ],
+    "top1_diff_pp": 1.634,
+    "top1_diff_ci95": [
+     1.043,
+     2.254
+    ],
+    "n_clusters": 121
+   },
+   "noeng_vs_hb_visits": {
+    "nll_reduction_pct": 2.033,
+    "nll_reduction_ci95": [
+     1.575,
+     2.483
+    ],
+    "top1_diff_pp": 0.038,
+    "top1_diff_ci95": [
+     -0.368,
+     0.407
+    ],
+    "n_clusters": 121
+   },
+   "eng_vs_hb_prior": {
+    "nll_reduction_pct": 2.098,
+    "nll_reduction_ci95": [
+     1.6,
+     2.58
+    ],
+    "top1_diff_pp": 1.216,
+    "top1_diff_ci95": [
+     0.763,
+     1.656
+    ],
+    "n_clusters": 121
+   },
+   "hb_visits_vs_hb_prior": {
+    "nll_reduction_pct": -1.409,
+    "nll_reduction_ci95": [
+     -1.793,
+     -1.009
+    ],
+    "top1_diff_pp": 0.388,
+    "top1_diff_ci95": [
+     0.213,
+     0.576
+    ],
+    "n_clusters": 121
+   }
+  },
+  "note": "diff `X_vs_Y` = % NLL reduction of X relative to Y (positive = X better); top1_diff_pp = top1(X) - top1(Y). hb_prior is the human net inside the blend (2 root symmetries, history on); prior is this run's 1-symmetry prior."
+ },
+ "same_rows_as_old": true,
+ "old_history_free": {
+  "cache": "data/rerank_pro_pre",
+  "prior_nll": 1.5825,
+  "prior_top1": 0.5206,
+  "eng_nll": 1.542,
+  "noeng_nll": 1.5707,
+  "eng_vs_prior": 2.562,
+  "marginal": 1.816,
+  "marginal_ci": [
+   1.168,
+   2.45
+  ]
+ },
+ "new_prior_vs_old_prior": {
+  "pct": 11.144,
+  "ci95": [
+   10.129,
+   12.265
+  ],
+  "n": 13158,
+  "n_clusters": 121
+ },
+ "new_prior_vs_old_with_search": {
+  "pct": 8.808,
+  "ci95": [
+   7.512,
+   10.18
+  ],
+  "n": 13158,
+  "n_clusters": 121
+ },
+ "new_with_search_vs_old_with_search": {
+  "pct": 11.121,
+  "ci95": [
+   10.025,
+   12.322
+  ],
+  "n": 13158,
+  "n_clusters": 121
+ },
+ "decomp": {
+  "_provenance": {
+   "cache": "data/rerank_pro_pre_hist",
+   "ann": "data/annotate_pro_pre_hist/annotation_pro.parquet",
+   "thresholds": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  "n_analyzed": 13070,
+  "overall_marginal": 1.383,
+  "lead_loss>=0.5": {
+   "frac_refuted": 0.415,
+   "avoid_rate_when_refuted": 0.555,
+   "avoid_rate_when_not": 0.347,
+   "agree_refuted": {
+    "n": 680,
+    "marginal_pct": 21.72,
+    "share_of_total_reduction": 1.263
+   },
+   "agree_clean": {
+    "n": 3661,
+    "marginal_pct": 22.373,
+    "share_of_total_reduction": 1.338
+   },
+   "deviate_refuted": {
+    "n": 4742,
+    "marginal_pct": -1.565,
+    "share_of_total_reduction": -0.495
+   },
+   "deviate_clean": {
+    "n": 3987,
+    "marginal_pct": -3.837,
+    "share_of_total_reduction": -1.106
+   }
+  },
+  "lead_loss>=1.0": {
+   "frac_refuted": 0.279,
+   "avoid_rate_when_refuted": 0.582,
+   "avoid_rate_when_not": 0.376,
+   "agree_refuted": {
+    "n": 502,
+    "marginal_pct": 24.069,
+    "share_of_total_reduction": 1.028
+   },
+   "agree_clean": {
+    "n": 3839,
+    "marginal_pct": 20.906,
+    "share_of_total_reduction": 1.573
+   },
+   "deviate_refuted": {
+    "n": 3139,
+    "marginal_pct": -1.584,
+    "share_of_total_reduction": -0.341
+   },
+   "deviate_clean": {
+    "n": 5590,
+    "marginal_pct": -3.237,
+    "share_of_total_reduction": -1.261
+   }
+  },
+  "lead_loss>=2.0": {
+   "frac_refuted": 0.151,
+   "avoid_rate_when_refuted": 0.612,
+   "avoid_rate_when_not": 0.401,
+   "agree_refuted": {
+    "n": 306,
+    "marginal_pct": 27.283,
+    "share_of_total_reduction": 0.697
+   },
+   "agree_clean": {
+    "n": 4035,
+    "marginal_pct": 20.605,
+    "share_of_total_reduction": 1.905
+   },
+   "deviate_refuted": {
+    "n": 1672,
+    "marginal_pct": -1.687,
+    "share_of_total_reduction": -0.198
+   },
+   "deviate_clean": {
+    "n": 7057,
+    "marginal_pct": -2.88,
+    "share_of_total_reduction": -1.404
+   }
+  }
+ },
+ "robustness_disjoint": {
+  "pro": {
+   "all": {
+    "n": 13158,
+    "eng_vs_prior": 2.536,
+    "eng_ci": [
+     2.097,
+     2.938
+    ],
+    "noeng_vs_prior": 1.097,
+    "marginal": 1.439,
+    "marginal_ci": [
+     1.016,
+     1.847
+    ]
+   },
+   "game_disjoint": {
+    "n": 9509,
+    "eng_vs_prior": 2.407,
+    "eng_ci": [
+     1.94,
+     2.907
+    ],
+    "noeng_vs_prior": 1.076,
+    "marginal": 1.331,
+    "marginal_ci": [
+     0.879,
+     1.845
+    ]
+   }
+  }
+ }
+}

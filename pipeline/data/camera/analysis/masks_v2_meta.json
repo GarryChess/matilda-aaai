@@ -1,0 +1,62 @@
+{
+ "description": "rebuttal v2 strict KEEP masks: BOT | TOS | closed/disabled | missing",
+ "users_snapshot": "data/rebuttal/lichess_users_2026-10-25.json",
+ "rows": 28855355,
+ "excluded": 9134568,
+ "n_bad_names": 6337,
+ "sha1": "2631b0279ffe",
+ "per_split": {
+  "style_support": {
+   "rows": 6935791,
+   "excluded": 981154
+  },
+  "style_query": {
+   "rows": 1227552,
+   "excluded": 173711
+  },
+  "style_heldout": {
+   "rows": 900472,
+   "excluded": 143442
+  },
+  "base_extra": {
+   "rows": 4913085,
+   "excluded": 1197323
+  },
+  "hi2800_support": {
+   "rows": 4545358,
+   "excluded": 2991778
+  },
+  "hi2800_query": {
+   "rows": 802940,
+   "excluded": 528464
+  },
+  "hi2800_heldout": {
+   "rows": 518270,
+   "excluded": 347662
+  },
+  "hi3k_support": {
+   "rows": 1984584,
+   "excluded": 1900197
+  },
+  "hi3k_query": {
+   "rows": 350434,
+   "excluded": 335515
+  },
+  "hi3k_heldout": {
+   "rows": 235273,
+   "excluded": 232697
+  },
+  "lostyle_support": {
+   "rows": 4868394,
+   "excluded": 222099
+  },
+  "lostyle_query": {
+   "rows": 861354,
+   "excluded": 39341
+  },
+  "lostyle_heldout": {
+   "rows": 711848,
+   "excluded": 41185
+  }
+ }
+}

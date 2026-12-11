@@ -1,0 +1,22 @@
+{
+ "n_rows": 42778,
+ "n_players": 633,
+ "base_ckpt": "data/rebuttal/cluster_pull_20261205/runs/e1w_W_s0/base_3k.pt",
+ "dirs": [
+  "hi2800_heldout",
+  "hi2800_query",
+  "style_heldout",
+  "style_query"
+ ],
+ "mean_nll": {
+  "none": 1.1194,
+  "d14": 1.0762,
+  "d21": 1.0786
+ },
+ "_provenance": {
+  "exclusions": {
+   "n_pids": 1026,
+   "sha1": "e8bf1ea447e9"
+  }
+ }
+}

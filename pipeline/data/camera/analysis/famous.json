@@ -1,0 +1,2319 @@
+{
+ "models": [
+  "nll_79",
+  "allie_nll",
+  "nll_matilda",
+  "nll_noengine",
+  "nll_style",
+  "nll_depth21_style"
+ ],
+ "alekhine": {
+  "classical": {
+   "n": 51934,
+   "games": 1298,
+   "top1_m3_23m": 56.1,
+   "elo_recorded_share": 0.0,
+   "m3_79m": {
+    "n": 51934,
+    "games": 1298,
+    "gain": 3.69,
+    "ci": [
+     3.39,
+     3.97
+    ]
+   },
+   "matilda": {
+    "n": 51934,
+    "games": 1298,
+    "gain": 1.24,
+    "ci": [
+     0.56,
+     1.96
+    ]
+   },
+   "noengine": {
+    "n": 51934,
+    "games": 1298,
+    "gain": -4.12,
+    "ci": [
+     -4.37,
+     -3.88
+    ]
+   },
+   "matilda_style": {
+    "n": 28210,
+    "games": 681,
+    "gain": 13.65,
+    "ci": [
+     12.98,
+     14.29
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 28210,
+    "games": 681,
+    "gain": 3.73,
+    "ci": [
+     2.8,
+     4.63
+    ]
+   },
+   "identity_late": {
+    "n": 28210,
+    "games": 681,
+    "gain": 10.31,
+    "ci": [
+     9.94,
+     10.65
+    ]
+   },
+   "matilda_late": {
+    "n": 28210,
+    "games": 681,
+    "gain": 0.79,
+    "ci": [
+     -0.21,
+     1.77
+    ]
+   },
+   "allie": {
+    "n": 51934,
+    "games": 1298,
+    "gain": -13.36,
+    "ci": [
+     -13.9,
+     -12.83
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 56.6,
+   "top1_m3_79m": 57.4,
+   "top1_allie": 52.1
+  },
+  "fast": {
+   "n": 168,
+   "games": 6,
+   "top1_m3_23m": 64.3,
+   "elo_recorded_share": 0.0,
+   "m3_79m": {
+    "n": 168,
+    "games": 6
+   },
+   "matilda": {
+    "n": 168,
+    "games": 6
+   },
+   "noengine": {
+    "n": 168,
+    "games": 6
+   },
+   "matilda_style": {
+    "n": 75,
+    "games": 3
+   },
+   "matilda_generic_late": {
+    "n": 75,
+    "games": 3
+   },
+   "matilda_depth21_style": {
+    "n": 75,
+    "games": 3
+   },
+   "depth21_generic": {
+    "n": 75,
+    "games": 3
+   },
+   "depth14_style": {
+    "n": 75,
+    "games": 3
+   },
+   "identity_late": {
+    "n": 75,
+    "games": 3
+   },
+   "matilda_late": {
+    "n": 75,
+    "games": 3
+   },
+   "d21_rows_style": {
+    "n": 75,
+    "games": 3
+   },
+   "d21_over_d14_style": {
+    "n": 75,
+    "games": 3
+   },
+   "allie": {
+    "n": 168,
+    "games": 6
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 65.3,
+   "top1_m3_79m": 67.9,
+   "top1_allie": 57.1
+  }
+ },
+ "botvinnik": {
+  "classical": {
+   "n": 46782,
+   "games": 1167,
+   "top1_m3_23m": 55.5,
+   "elo_recorded_share": 0.0,
+   "m3_79m": {
+    "n": 46782,
+    "games": 1167,
+    "gain": 3.94,
+    "ci": [
+     3.65,
+     4.23
+    ]
+   },
+   "matilda": {
+    "n": 46782,
+    "games": 1167,
+    "gain": 3.8,
+    "ci": [
+     3.0,
+     4.53
+    ]
+   },
+   "noengine": {
+    "n": 46782,
+    "games": 1167,
+    "gain": -4.41,
+    "ci": [
+     -4.68,
+     -4.15
+    ]
+   },
+   "matilda_style": {
+    "n": 21270,
+    "games": 542,
+    "gain": 16.22,
+    "ci": [
+     15.49,
+     17.0
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 21270,
+    "games": 542,
+    "gain": 7.15,
+    "ci": [
+     6.2,
+     8.19
+    ]
+   },
+   "identity_late": {
+    "n": 21270,
+    "games": 542,
+    "gain": 9.77,
+    "ci": [
+     9.34,
+     10.16
+    ]
+   },
+   "matilda_late": {
+    "n": 21270,
+    "games": 542,
+    "gain": 4.64,
+    "ci": [
+     3.61,
+     5.76
+    ]
+   },
+   "allie": {
+    "n": 46782,
+    "games": 1167,
+    "gain": -12.75,
+    "ci": [
+     -13.31,
+     -12.19
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 57.1,
+   "top1_m3_79m": 56.9,
+   "top1_allie": 51.9
+  }
+ },
+ "capablanca": {
+  "classical": {
+   "n": 26331,
+   "games": 695,
+   "top1_m3_23m": 57.4,
+   "elo_recorded_share": 0.0,
+   "m3_79m": {
+    "n": 26331,
+    "games": 695,
+    "gain": 3.37,
+    "ci": [
+     2.97,
+     3.77
+    ]
+   },
+   "matilda": {
+    "n": 26331,
+    "games": 695,
+    "gain": 0.47,
+    "ci": [
+     -0.64,
+     1.61
+    ]
+   },
+   "noengine": {
+    "n": 26331,
+    "games": 695,
+    "gain": -4.92,
+    "ci": [
+     -5.27,
+     -4.59
+    ]
+   },
+   "matilda_style": {
+    "n": 15432,
+    "games": 414,
+    "gain": 12.97,
+    "ci": [
+     12.22,
+     13.73
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 15432,
+    "games": 414,
+    "gain": 4.16,
+    "ci": [
+     2.92,
+     5.39
+    ]
+   },
+   "identity_late": {
+    "n": 15432,
+    "games": 414,
+    "gain": 9.19,
+    "ci": [
+     8.59,
+     9.76
+    ]
+   },
+   "matilda_late": {
+    "n": 15432,
+    "games": 414,
+    "gain": 1.29,
+    "ci": [
+     -0.04,
+     2.65
+    ]
+   },
+   "allie": {
+    "n": 26331,
+    "games": 695,
+    "gain": -12.07,
+    "ci": [
+     -12.85,
+     -11.31
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 57.8,
+   "top1_m3_79m": 58.8,
+   "top1_allie": 53.8
+  },
+  "fast": {
+   "n": 231,
+   "games": 8,
+   "top1_m3_23m": 61.5,
+   "elo_recorded_share": 0.0,
+   "m3_79m": {
+    "n": 231,
+    "games": 8
+   },
+   "matilda": {
+    "n": 231,
+    "games": 8
+   },
+   "noengine": {
+    "n": 231,
+    "games": 8
+   },
+   "matilda_style": {
+    "n": 63,
+    "games": 2
+   },
+   "matilda_generic_late": {
+    "n": 63,
+    "games": 2
+   },
+   "matilda_depth21_style": {
+    "n": 63,
+    "games": 2
+   },
+   "depth21_generic": {
+    "n": 63,
+    "games": 2
+   },
+   "depth14_style": {
+    "n": 63,
+    "games": 2
+   },
+   "identity_late": {
+    "n": 63,
+    "games": 2
+   },
+   "matilda_late": {
+    "n": 63,
+    "games": 2
+   },
+   "d21_rows_style": {
+    "n": 63,
+    "games": 2
+   },
+   "d21_over_d14_style": {
+    "n": 63,
+    "games": 2
+   },
+   "allie": {
+    "n": 231,
+    "games": 8
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 60.6,
+   "top1_m3_79m": 60.6,
+   "top1_allie": 57.1
+  }
+ },
+ "carlsen": {
+  "classical": {
+   "n": 132497,
+   "games": 3003,
+   "top1_m3_23m": 58.2,
+   "elo_recorded_share": 0.71,
+   "m3_79m": {
+    "n": 132497,
+    "games": 3003,
+    "gain": 4.55,
+    "ci": [
+     4.35,
+     4.74
+    ]
+   },
+   "matilda": {
+    "n": 132497,
+    "games": 3003,
+    "gain": 1.84,
+    "ci": [
+     1.24,
+     2.44
+    ]
+   },
+   "noengine": {
+    "n": 132497,
+    "games": 3003,
+    "gain": -5.9,
+    "ci": [
+     -6.07,
+     -5.74
+    ]
+   },
+   "matilda_style": {
+    "n": 61748,
+    "games": 1319,
+    "gain": 16.7,
+    "ci": [
+     16.07,
+     17.31
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 61748,
+    "games": 1319,
+    "gain": 3.29,
+    "ci": [
+     2.44,
+     4.11
+    ]
+   },
+   "identity_late": {
+    "n": 61748,
+    "games": 1319,
+    "gain": 13.87,
+    "ci": [
+     13.55,
+     14.2
+    ]
+   },
+   "matilda_late": {
+    "n": 61748,
+    "games": 1319,
+    "gain": -0.25,
+    "ci": [
+     -1.16,
+     0.66
+    ]
+   },
+   "allie": {
+    "n": 132497,
+    "games": 3003,
+    "gain": -12.75,
+    "ci": [
+     -13.1,
+     -12.39
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 58.9,
+   "top1_m3_79m": 59.9,
+   "top1_allie": 54.4
+  },
+  "fast": {
+   "n": 97438,
+   "games": 2106,
+   "top1_m3_23m": 59.8,
+   "elo_recorded_share": 0.97,
+   "m3_79m": {
+    "n": 97438,
+    "games": 2106,
+    "gain": 5.43,
+    "ci": [
+     5.2,
+     5.65
+    ]
+   },
+   "matilda": {
+    "n": 97438,
+    "games": 2106,
+    "gain": 10.64,
+    "ci": [
+     10.26,
+     11.03
+    ]
+   },
+   "noengine": {
+    "n": 97438,
+    "games": 2106,
+    "gain": 0.21,
+    "ci": [
+     0.1,
+     0.31
+    ]
+   },
+   "matilda_style": {
+    "n": 62940,
+    "games": 1358,
+    "gain": 11.58,
+    "ci": [
+     11.16,
+     11.98
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 62940,
+    "games": 1358,
+    "gain": 10.84,
+    "ci": [
+     10.39,
+     11.29
+    ]
+   },
+   "matilda_depth21_style": {
+    "n": 62940,
+    "games": 1358,
+    "gain": 12.18,
+    "ci": [
+     11.71,
+     12.64
+    ]
+   },
+   "depth21_generic": {
+    "n": 62940,
+    "games": 1358,
+    "gain": 10.98,
+    "ci": [
+     10.57,
+     11.39
+    ]
+   },
+   "depth14_style": {
+    "n": 62940,
+    "games": 1358,
+    "gain": 11.98,
+    "ci": [
+     11.52,
+     12.44
+    ]
+   },
+   "identity_late": {
+    "n": 62940,
+    "games": 1358,
+    "gain": 0.83,
+    "ci": [
+     0.63,
+     1.03
+    ]
+   },
+   "matilda_late": {
+    "n": 62940,
+    "games": 1358,
+    "gain": 10.42,
+    "ci": [
+     9.94,
+     10.9
+    ]
+   },
+   "d21_rows_style": {
+    "n": 62940,
+    "games": 1358,
+    "gain": 11.58,
+    "ci": [
+     11.16,
+     11.98
+    ]
+   },
+   "d21_over_d14_style": {
+    "n": 62940,
+    "games": 1358,
+    "gain": 0.22,
+    "ci": [
+     -0.04,
+     0.5
+    ]
+   },
+   "allie": {
+    "n": 97438,
+    "games": 2106,
+    "gain": -11.65,
+    "ci": [
+     -12.15,
+     -11.17
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 63.6,
+   "top1_m3_79m": 61.6,
+   "top1_allie": 55.8
+  }
+ },
+ "fischer": {
+  "classical": {
+   "n": 30767,
+   "games": 766,
+   "top1_m3_23m": 59.2,
+   "elo_recorded_share": 0.002,
+   "m3_79m": {
+    "n": 30767,
+    "games": 766,
+    "gain": 4.03,
+    "ci": [
+     3.63,
+     4.43
+    ]
+   },
+   "matilda": {
+    "n": 30767,
+    "games": 766,
+    "gain": 5.96,
+    "ci": [
+     4.91,
+     6.96
+    ]
+   },
+   "noengine": {
+    "n": 30767,
+    "games": 766,
+    "gain": -4.7,
+    "ci": [
+     -5.08,
+     -4.35
+    ]
+   },
+   "matilda_style": {
+    "n": 12937,
+    "games": 308,
+    "gain": 20.46,
+    "ci": [
+     19.45,
+     21.46
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 12937,
+    "games": 308,
+    "gain": 11.55,
+    "ci": [
+     10.17,
+     12.88
+    ]
+   },
+   "identity_late": {
+    "n": 12937,
+    "games": 308,
+    "gain": 10.07,
+    "ci": [
+     9.42,
+     10.7
+    ]
+   },
+   "matilda_late": {
+    "n": 12937,
+    "games": 308,
+    "gain": 9.26,
+    "ci": [
+     7.75,
+     10.69
+    ]
+   },
+   "allie": {
+    "n": 30767,
+    "games": 766,
+    "gain": -13.04,
+    "ci": [
+     -13.76,
+     -12.33
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 61.2,
+   "top1_m3_79m": 60.3,
+   "top1_allie": 55.6
+  },
+  "fast": {
+   "n": 1727,
+   "games": 47,
+   "top1_m3_23m": 63.8,
+   "elo_recorded_share": 0.0,
+   "m3_79m": {
+    "n": 1727,
+    "games": 47,
+    "gain": 3.15,
+    "ci": [
+     1.43,
+     4.85
+    ]
+   },
+   "matilda": {
+    "n": 1727,
+    "games": 47,
+    "gain": 5.2,
+    "ci": [
+     2.83,
+     7.54
+    ]
+   },
+   "noengine": {
+    "n": 1727,
+    "games": 47,
+    "gain": 0.04,
+    "ci": [
+     -0.16,
+     0.24
+    ]
+   },
+   "matilda_style": {
+    "n": 1403,
+    "games": 37,
+    "gain": 4.02,
+    "ci": [
+     2.77,
+     5.46
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 1403,
+    "games": 37,
+    "gain": 6.66,
+    "ci": [
+     4.64,
+     8.78
+    ]
+   },
+   "matilda_depth21_style": {
+    "n": 1403,
+    "games": 37,
+    "gain": 5.62,
+    "ci": [
+     4.27,
+     7.21
+    ]
+   },
+   "depth21_generic": {
+    "n": 1403,
+    "games": 37,
+    "gain": 6.19,
+    "ci": [
+     4.45,
+     8.13
+    ]
+   },
+   "depth14_style": {
+    "n": 1403,
+    "games": 37,
+    "gain": 5.68,
+    "ci": [
+     4.3,
+     7.2
+    ]
+   },
+   "identity_late": {
+    "n": 1403,
+    "games": 37,
+    "gain": -2.83,
+    "ci": [
+     -4.0,
+     -1.73
+    ]
+   },
+   "matilda_late": {
+    "n": 1403,
+    "games": 37,
+    "gain": 6.62,
+    "ci": [
+     4.49,
+     8.85
+    ]
+   },
+   "d21_rows_style": {
+    "n": 1403,
+    "games": 37,
+    "gain": 4.02,
+    "ci": [
+     2.77,
+     5.46
+    ]
+   },
+   "d21_over_d14_style": {
+    "n": 1403,
+    "games": 37,
+    "gain": -0.06,
+    "ci": [
+     -0.52,
+     0.49
+    ]
+   },
+   "allie": {
+    "n": 1727,
+    "games": 47,
+    "gain": -11.92,
+    "ci": [
+     -14.79,
+     -9.11
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 66.3,
+   "top1_m3_79m": 65.0,
+   "top1_allie": 60.7
+  }
+ },
+ "karpov": {
+  "classical": {
+   "n": 113711,
+   "games": 2816,
+   "top1_m3_23m": 56.5,
+   "elo_recorded_share": 0.209,
+   "m3_79m": {
+    "n": 113711,
+    "games": 2816,
+    "gain": 4.08,
+    "ci": [
+     3.89,
+     4.27
+    ]
+   },
+   "matilda": {
+    "n": 113711,
+    "games": 2816,
+    "gain": 2.98,
+    "ci": [
+     2.45,
+     3.47
+    ]
+   },
+   "noengine": {
+    "n": 113711,
+    "games": 2816,
+    "gain": -4.67,
+    "ci": [
+     -4.84,
+     -4.5
+    ]
+   },
+   "matilda_style": {
+    "n": 49455,
+    "games": 1169,
+    "gain": 13.5,
+    "ci": [
+     12.84,
+     14.15
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 49455,
+    "games": 1169,
+    "gain": 3.38,
+    "ci": [
+     2.59,
+     4.15
+    ]
+   },
+   "identity_late": {
+    "n": 49455,
+    "games": 1169,
+    "gain": 10.47,
+    "ci": [
+     10.17,
+     10.77
+    ]
+   },
+   "matilda_late": {
+    "n": 49455,
+    "games": 1169,
+    "gain": 0.51,
+    "ci": [
+     -0.36,
+     1.36
+    ]
+   },
+   "allie": {
+    "n": 113711,
+    "games": 2816,
+    "gain": -12.49,
+    "ci": [
+     -12.84,
+     -12.14
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 57.2,
+   "top1_m3_79m": 57.8,
+   "top1_allie": 52.7
+  },
+  "fast": {
+   "n": 24409,
+   "games": 565,
+   "top1_m3_23m": 59.0,
+   "elo_recorded_share": 0.454,
+   "m3_79m": {
+    "n": 24409,
+    "games": 565,
+    "gain": 4.38,
+    "ci": [
+     3.94,
+     4.8
+    ]
+   },
+   "matilda": {
+    "n": 24409,
+    "games": 565,
+    "gain": 7.67,
+    "ci": [
+     6.96,
+     8.35
+    ]
+   },
+   "noengine": {
+    "n": 24409,
+    "games": 565,
+    "gain": -1.02,
+    "ci": [
+     -1.21,
+     -0.82
+    ]
+   },
+   "matilda_style": {
+    "n": 20285,
+    "games": 467,
+    "gain": 8.27,
+    "ci": [
+     7.64,
+     8.9
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 20285,
+    "games": 467,
+    "gain": 8.37,
+    "ci": [
+     7.65,
+     9.11
+    ]
+   },
+   "matilda_depth21_style": {
+    "n": 20285,
+    "games": 467,
+    "gain": 8.79,
+    "ci": [
+     8.08,
+     9.52
+    ]
+   },
+   "depth21_generic": {
+    "n": 20285,
+    "games": 467,
+    "gain": 7.9,
+    "ci": [
+     7.24,
+     8.6
+    ]
+   },
+   "depth14_style": {
+    "n": 20285,
+    "games": 467,
+    "gain": 9.23,
+    "ci": [
+     8.54,
+     9.94
+    ]
+   },
+   "identity_late": {
+    "n": 20285,
+    "games": 467,
+    "gain": -0.11,
+    "ci": [
+     -0.54,
+     0.31
+    ]
+   },
+   "matilda_late": {
+    "n": 20285,
+    "games": 467,
+    "gain": 7.83,
+    "ci": [
+     7.06,
+     8.61
+    ]
+   },
+   "d21_rows_style": {
+    "n": 20285,
+    "games": 467,
+    "gain": 8.27,
+    "ci": [
+     7.64,
+     8.9
+    ]
+   },
+   "d21_over_d14_style": {
+    "n": 20285,
+    "games": 467,
+    "gain": -0.49,
+    "ci": [
+     -0.8,
+     -0.19
+    ]
+   },
+   "allie": {
+    "n": 24409,
+    "games": 565,
+    "gain": -11.94,
+    "ci": [
+     -12.74,
+     -11.1
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 61.6,
+   "top1_m3_79m": 60.3,
+   "top1_allie": 54.7
+  }
+ },
+ "kasparov": {
+  "classical": {
+   "n": 61614,
+   "games": 1663,
+   "top1_m3_23m": 58.0,
+   "elo_recorded_share": 0.178,
+   "m3_79m": {
+    "n": 61614,
+    "games": 1663,
+    "gain": 4.48,
+    "ci": [
+     4.21,
+     4.75
+    ]
+   },
+   "matilda": {
+    "n": 61614,
+    "games": 1663,
+    "gain": 7.94,
+    "ci": [
+     7.1,
+     8.67
+    ]
+   },
+   "noengine": {
+    "n": 61614,
+    "games": 1663,
+    "gain": -4.7,
+    "ci": [
+     -4.94,
+     -4.46
+    ]
+   },
+   "matilda_style": {
+    "n": 23413,
+    "games": 622,
+    "gain": 20.03,
+    "ci": [
+     18.97,
+     21.11
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 23413,
+    "games": 622,
+    "gain": 10.14,
+    "ci": [
+     8.9,
+     11.48
+    ]
+   },
+   "identity_late": {
+    "n": 23413,
+    "games": 622,
+    "gain": 11.01,
+    "ci": [
+     10.54,
+     11.45
+    ]
+   },
+   "matilda_late": {
+    "n": 23413,
+    "games": 622,
+    "gain": 7.4,
+    "ci": [
+     6.06,
+     8.83
+    ]
+   },
+   "allie": {
+    "n": 61614,
+    "games": 1663,
+    "gain": -12.62,
+    "ci": [
+     -13.15,
+     -12.1
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 60.8,
+   "top1_m3_79m": 59.6,
+   "top1_allie": 54.3
+  },
+  "fast": {
+   "n": 17668,
+   "games": 419,
+   "top1_m3_23m": 60.5,
+   "elo_recorded_share": 0.639,
+   "m3_79m": {
+    "n": 17668,
+    "games": 419,
+    "gain": 5.08,
+    "ci": [
+     4.5,
+     5.64
+    ]
+   },
+   "matilda": {
+    "n": 17668,
+    "games": 419,
+    "gain": 8.78,
+    "ci": [
+     7.9,
+     9.72
+    ]
+   },
+   "noengine": {
+    "n": 17668,
+    "games": 419,
+    "gain": -0.7,
+    "ci": [
+     -0.92,
+     -0.48
+    ]
+   },
+   "matilda_style": {
+    "n": 11739,
+    "games": 280,
+    "gain": 9.84,
+    "ci": [
+     9.05,
+     10.63
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 11739,
+    "games": 280,
+    "gain": 9.57,
+    "ci": [
+     8.6,
+     10.6
+    ]
+   },
+   "matilda_depth21_style": {
+    "n": 11739,
+    "games": 280,
+    "gain": 10.35,
+    "ci": [
+     9.43,
+     11.26
+    ]
+   },
+   "depth21_generic": {
+    "n": 11739,
+    "games": 280,
+    "gain": 9.32,
+    "ci": [
+     8.45,
+     10.22
+    ]
+   },
+   "depth14_style": {
+    "n": 11739,
+    "games": 280,
+    "gain": 10.69,
+    "ci": [
+     9.82,
+     11.6
+    ]
+   },
+   "identity_late": {
+    "n": 11739,
+    "games": 280,
+    "gain": 0.29,
+    "ci": [
+     -0.28,
+     0.85
+    ]
+   },
+   "matilda_late": {
+    "n": 11739,
+    "games": 280,
+    "gain": 9.05,
+    "ci": [
+     7.96,
+     10.16
+    ]
+   },
+   "d21_rows_style": {
+    "n": 11739,
+    "games": 280,
+    "gain": 9.84,
+    "ci": [
+     9.05,
+     10.63
+    ]
+   },
+   "d21_over_d14_style": {
+    "n": 11739,
+    "games": 280,
+    "gain": -0.38,
+    "ci": [
+     -0.75,
+     -0.02
+    ]
+   },
+   "allie": {
+    "n": 17668,
+    "games": 419,
+    "gain": -13.58,
+    "ci": [
+     -14.57,
+     -12.54
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 63.2,
+   "top1_m3_79m": 61.9,
+   "top1_allie": 56.0
+  }
+ },
+ "kramnik": {
+  "classical": {
+   "n": 80245,
+   "games": 2035,
+   "top1_m3_23m": 57.9,
+   "elo_recorded_share": 0.563,
+   "m3_79m": {
+    "n": 80245,
+    "games": 2035,
+    "gain": 4.46,
+    "ci": [
+     4.24,
+     4.7
+    ]
+   },
+   "matilda": {
+    "n": 80245,
+    "games": 2035,
+    "gain": 4.31,
+    "ci": [
+     3.57,
+     5.02
+    ]
+   },
+   "noengine": {
+    "n": 80245,
+    "games": 2035,
+    "gain": -5.59,
+    "ci": [
+     -5.81,
+     -5.38
+    ]
+   },
+   "matilda_style": {
+    "n": 37638,
+    "games": 844,
+    "gain": 19.51,
+    "ci": [
+     18.69,
+     20.32
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 37638,
+    "games": 844,
+    "gain": 7.23,
+    "ci": [
+     6.22,
+     8.34
+    ]
+   },
+   "identity_late": {
+    "n": 37638,
+    "games": 844,
+    "gain": 13.23,
+    "ci": [
+     12.83,
+     13.65
+    ]
+   },
+   "matilda_late": {
+    "n": 37638,
+    "games": 844,
+    "gain": 4.26,
+    "ci": [
+     3.17,
+     5.44
+    ]
+   },
+   "allie": {
+    "n": 80245,
+    "games": 2035,
+    "gain": -12.66,
+    "ci": [
+     -13.1,
+     -12.23
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 59.3,
+   "top1_m3_79m": 59.3,
+   "top1_allie": 54.1
+  },
+  "fast": {
+   "n": 41264,
+   "games": 956,
+   "top1_m3_23m": 59.0,
+   "elo_recorded_share": 0.905,
+   "m3_79m": {
+    "n": 41264,
+    "games": 956,
+    "gain": 4.98,
+    "ci": [
+     4.64,
+     5.3
+    ]
+   },
+   "matilda": {
+    "n": 41264,
+    "games": 956,
+    "gain": 9.97,
+    "ci": [
+     9.39,
+     10.58
+    ]
+   },
+   "noengine": {
+    "n": 41264,
+    "games": 956,
+    "gain": -0.35,
+    "ci": [
+     -0.49,
+     -0.2
+    ]
+   },
+   "matilda_style": {
+    "n": 31080,
+    "games": 706,
+    "gain": 10.21,
+    "ci": [
+     9.68,
+     10.74
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 31080,
+    "games": 706,
+    "gain": 10.48,
+    "ci": [
+     9.87,
+     11.07
+    ]
+   },
+   "matilda_depth21_style": {
+    "n": 31080,
+    "games": 706,
+    "gain": 10.82,
+    "ci": [
+     10.26,
+     11.41
+    ]
+   },
+   "depth21_generic": {
+    "n": 31080,
+    "games": 706,
+    "gain": 10.03,
+    "ci": [
+     9.52,
+     10.56
+    ]
+   },
+   "depth14_style": {
+    "n": 31080,
+    "games": 706,
+    "gain": 11.2,
+    "ci": [
+     10.59,
+     11.77
+    ]
+   },
+   "identity_late": {
+    "n": 31080,
+    "games": 706,
+    "gain": -0.3,
+    "ci": [
+     -0.6,
+     0.01
+    ]
+   },
+   "matilda_late": {
+    "n": 31080,
+    "games": 706,
+    "gain": 10.11,
+    "ci": [
+     9.48,
+     10.73
+    ]
+   },
+   "d21_rows_style": {
+    "n": 31080,
+    "games": 706,
+    "gain": 10.21,
+    "ci": [
+     9.68,
+     10.74
+    ]
+   },
+   "d21_over_d14_style": {
+    "n": 31080,
+    "games": 706,
+    "gain": -0.42,
+    "ci": [
+     -0.68,
+     -0.16
+    ]
+   },
+   "allie": {
+    "n": 41264,
+    "games": 956,
+    "gain": -12.46,
+    "ci": [
+     -13.09,
+     -11.8
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 62.6,
+   "top1_m3_79m": 60.6,
+   "top1_allie": 54.9
+  }
+ },
+ "lasker": {
+  "classical": {
+   "n": 25725,
+   "games": 619,
+   "top1_m3_23m": 55.8,
+   "elo_recorded_share": 0.0,
+   "m3_79m": {
+    "n": 25725,
+    "games": 619,
+    "gain": 3.75,
+    "ci": [
+     3.32,
+     4.17
+    ]
+   },
+   "matilda": {
+    "n": 25725,
+    "games": 619,
+    "gain": 0.46,
+    "ci": [
+     -0.6,
+     1.45
+    ]
+   },
+   "noengine": {
+    "n": 25725,
+    "games": 619,
+    "gain": -3.8,
+    "ci": [
+     -4.13,
+     -3.48
+    ]
+   },
+   "matilda_style": {
+    "n": 11584,
+    "games": 272,
+    "gain": 13.4,
+    "ci": [
+     12.31,
+     14.51
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 11584,
+    "games": 272,
+    "gain": 3.88,
+    "ci": [
+     2.36,
+     5.33
+    ]
+   },
+   "identity_late": {
+    "n": 11584,
+    "games": 272,
+    "gain": 9.9,
+    "ci": [
+     9.27,
+     10.51
+    ]
+   },
+   "matilda_late": {
+    "n": 11584,
+    "games": 272,
+    "gain": 1.07,
+    "ci": [
+     -0.54,
+     2.64
+    ]
+   },
+   "allie": {
+    "n": 25725,
+    "games": 619,
+    "gain": -12.31,
+    "ci": [
+     -13.09,
+     -11.52
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 56.3,
+   "top1_m3_79m": 57.3,
+   "top1_allie": 52.2
+  },
+  "fast": {
+   "n": 10,
+   "games": 1,
+   "top1_m3_23m": 60.0,
+   "elo_recorded_share": 0.0,
+   "m3_79m": {
+    "n": 10,
+    "games": 1
+   },
+   "matilda": {
+    "n": 10,
+    "games": 1
+   },
+   "noengine": {
+    "n": 10,
+    "games": 1
+   },
+   "allie": {
+    "n": 10,
+    "games": 1
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 50.0,
+   "top1_m3_79m": 50.0,
+   "top1_allie": 50.0
+  }
+ },
+ "tal": {
+  "classical": {
+   "n": 92698,
+   "games": 2685,
+   "top1_m3_23m": 57.5,
+   "elo_recorded_share": 0.022,
+   "m3_79m": {
+    "n": 92698,
+    "games": 2685,
+    "gain": 3.84,
+    "ci": [
+     3.62,
+     4.04
+    ]
+   },
+   "matilda": {
+    "n": 92698,
+    "games": 2685,
+    "gain": 5.04,
+    "ci": [
+     4.49,
+     5.6
+    ]
+   },
+   "noengine": {
+    "n": 92698,
+    "games": 2685,
+    "gain": -3.78,
+    "ci": [
+     -3.95,
+     -3.6
+    ]
+   },
+   "matilda_style": {
+    "n": 41402,
+    "games": 1313,
+    "gain": 17.32,
+    "ci": [
+     16.76,
+     17.86
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 41402,
+    "games": 1313,
+    "gain": 7.99,
+    "ci": [
+     7.24,
+     8.71
+    ]
+   },
+   "identity_late": {
+    "n": 41402,
+    "games": 1313,
+    "gain": 10.14,
+    "ci": [
+     9.82,
+     10.47
+    ]
+   },
+   "matilda_late": {
+    "n": 41402,
+    "games": 1313,
+    "gain": 5.46,
+    "ci": [
+     4.63,
+     6.25
+    ]
+   },
+   "allie": {
+    "n": 92698,
+    "games": 2685,
+    "gain": -11.76,
+    "ci": [
+     -12.17,
+     -11.38
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 59.5,
+   "top1_m3_79m": 58.9,
+   "top1_allie": 54.3
+  },
+  "fast": {
+   "n": 4294,
+   "games": 111,
+   "top1_m3_23m": 61.7,
+   "elo_recorded_share": 0.084,
+   "m3_79m": {
+    "n": 4294,
+    "games": 111,
+    "gain": 3.91,
+    "ci": [
+     2.87,
+     4.9
+    ]
+   },
+   "matilda": {
+    "n": 4294,
+    "games": 111,
+    "gain": 4.23,
+    "ci": [
+     2.8,
+     5.79
+    ]
+   },
+   "noengine": {
+    "n": 4294,
+    "games": 111,
+    "gain": -0.05,
+    "ci": [
+     -0.32,
+     0.19
+    ]
+   },
+   "matilda_style": {
+    "n": 3527,
+    "games": 89,
+    "gain": 3.0,
+    "ci": [
+     1.75,
+     4.37
+    ]
+   },
+   "matilda_generic_late": {
+    "n": 3527,
+    "games": 89,
+    "gain": 4.34,
+    "ci": [
+     2.75,
+     6.01
+    ]
+   },
+   "matilda_depth21_style": {
+    "n": 3527,
+    "games": 89,
+    "gain": 4.05,
+    "ci": [
+     2.59,
+     5.64
+    ]
+   },
+   "depth21_generic": {
+    "n": 3527,
+    "games": 89,
+    "gain": 4.5,
+    "ci": [
+     3.17,
+     5.96
+    ]
+   },
+   "depth14_style": {
+    "n": 3527,
+    "games": 89,
+    "gain": 4.31,
+    "ci": [
+     2.76,
+     5.94
+    ]
+   },
+   "identity_late": {
+    "n": 3527,
+    "games": 89,
+    "gain": -1.41,
+    "ci": [
+     -2.62,
+     -0.29
+    ]
+   },
+   "matilda_late": {
+    "n": 3527,
+    "games": 89,
+    "gain": 3.91,
+    "ci": [
+     2.24,
+     5.67
+    ]
+   },
+   "d21_rows_style": {
+    "n": 3527,
+    "games": 89,
+    "gain": 3.0,
+    "ci": [
+     1.75,
+     4.37
+    ]
+   },
+   "d21_over_d14_style": {
+    "n": 3527,
+    "games": 89,
+    "gain": -0.27,
+    "ci": [
+     -0.95,
+     0.37
+    ]
+   },
+   "allie": {
+    "n": 4294,
+    "games": 111,
+    "gain": -11.3,
+    "ci": [
+     -13.36,
+     -9.52
+    ]
+   },
+   "allie_rows_share": 1.0,
+   "top1_matilda": 63.7,
+   "top1_m3_79m": 63.3,
+   "top1_allie": 59.6
+  }
+ },
+ "_pooled": {
+  "classical": {
+   "matilda": {
+    "n": 662304,
+    "games": 16268,
+    "gain": 3.51,
+    "ci": [
+     3.27,
+     3.74
+    ]
+   },
+   "n": 662304,
+   "games": 16268
+  },
+  "fast": {
+   "matilda": {
+    "n": 187209,
+    "games": 4085,
+    "gain": 9.71,
+    "ci": [
+     9.43,
+     9.99
+    ]
+   },
+   "n": 187209,
+   "games": 4085
+  }
+ },
+ "_sensitivity": {
+  "fast": {
+   "m200": {
+    "n": 47002,
+    "games": 1021,
+    "gain": 10.55,
+    "ci": [
+     10.05,
+     11.02
+    ]
+   },
+   "p200": {
+    "n": 47002,
+    "games": 1021,
+    "gain": 9.94,
+    "ci": [
+     9.29,
+     10.56
+    ]
+   },
+   "0_same_games": {
+    "n": 47002,
+    "games": 1021,
+    "gain": 9.62,
+    "ci": [
+     9.07,
+     10.15
+    ]
+   }
+  },
+  "classical": {
+   "m200": {
+    "n": 163543,
+    "games": 4056,
+    "gain": 7.65,
+    "ci": [
+     7.23,
+     8.07
+    ]
+   },
+   "p200": {
+    "n": 163543,
+    "games": 4056,
+    "gain": -2.56,
+    "ci": [
+     -3.11,
+     -2.04
+    ]
+   },
+   "0_same_games": {
+    "n": 163543,
+    "games": 4056,
+    "gain": 3.13,
+    "ci": [
+     2.65,
+     3.59
+    ]
+   }
+  }
+ },
+ "_excluded_logged_only": {
+  "simul": {
+   "alekhine": {
+    "decisions": 30399,
+    "games": 857
+   },
+   "botvinnik": {
+    "decisions": 701,
+    "games": 20
+   },
+   "capablanca": {
+    "decisions": 19123,
+    "games": 526
+   },
+   "carlsen": {
+    "decisions": 1306,
+    "games": 34
+   },
+   "fischer": {
+    "decisions": 9211,
+    "games": 275
+   },
+   "karpov": {
+    "decisions": 8221,
+    "games": 218
+   },
+   "kasparov": {
+    "decisions": 12692,
+    "games": 357
+   },
+   "kramnik": {
+    "decisions": 1796,
+    "games": 56
+   },
+   "lasker": {
+    "decisions": 27193,
+    "games": 846
+   },
+   "tal": {
+    "decisions": 3633,
+    "games": 107
+   }
+  },
+  "blindfold": {
+   "alekhine": {
+    "decisions": 192,
+    "games": 7
+   },
+   "botvinnik": {
+    "decisions": 25,
+    "games": 1
+   },
+   "carlsen": {
+    "decisions": 3427,
+    "games": 81
+   },
+   "karpov": {
+    "decisions": 4329,
+    "games": 101
+   },
+   "kramnik": {
+    "decisions": 7540,
+    "games": 187
+   },
+   "lasker": {
+    "decisions": 121,
+    "games": 4
+   }
+  }
+ },
+ "_clean": {
+  "alekhine": {
+   "display": "Alexander Alekhine",
+   "games_in_file": 2262,
+   "dropped": {
+    "under_10_moves": 9,
+    "champion_side_unclear": 2,
+    "multi_player_side": 81,
+    "simul": 861,
+    "nonstandard_start": 2,
+    "blindfold": 7
+   },
+   "kept_games_by_type": {
+    "classical": 1298,
+    "simul": 857,
+    "blindfold": 7,
+    "blitz": 5,
+    "rapid": 1
+   },
+   "kept_games": 2168,
+   "decisions": {
+    "fast": 168,
+    "classical": 51934,
+    "simul": 30399,
+    "blindfold": 192
+   },
+   "decisions_by_half": {
+    "fast_early": 93,
+    "fast_late": 75,
+    "classical_early": 23724,
+    "classical_late": 28210
+   },
+   "elo_recorded_share": 0.0,
+   "years": [
+    "1905",
+    "1946"
+   ]
+  },
+  "karpov": {
+   "display": "Anatoly Karpov",
+   "games_in_file": 3717,
+   "dropped": {
+    "simul": 218,
+    "under_10_moves": 11,
+    "champion_side_unclear": 5,
+    "blindfold": 101,
+    "duplicate_in_file": 1
+   },
+   "kept_games_by_type": {
+    "classical": 2816,
+    "simul": 218,
+    "blitz": 238,
+    "rapid": 327,
+    "blindfold": 101
+   },
+   "kept_games": 3700,
+   "decisions": {
+    "fast": 24409,
+    "classical": 113711,
+    "simul": 8221,
+    "blindfold": 4329
+   },
+   "decisions_by_half": {
+    "fast_early": 4124,
+    "fast_late": 20285,
+    "classical_early": 64256,
+    "classical_late": 49455
+   },
+   "elo_recorded_share": 0.249,
+   "years": [
+    "1961",
+    "2022"
+   ]
+  },
+  "fischer": {
+   "display": "Bobby Fischer",
+   "games_in_file": 1102,
+   "dropped": {
+    "under_10_moves": 12,
+    "simul": 282,
+    "multi_player_side": 2
+   },
+   "kept_games_by_type": {
+    "blitz": 46,
+    "classical": 766,
+    "simul": 275,
+    "rapid": 1
+   },
+   "kept_games": 1088,
+   "decisions": {
+    "fast": 1727,
+    "classical": 30767,
+    "simul": 9211,
+    "blindfold": 0
+   },
+   "decisions_by_half": {
+    "fast_early": 324,
+    "fast_late": 1403,
+    "classical_early": 17830,
+    "classical_late": 12937
+   },
+   "elo_recorded_share": 0.016,
+   "years": [
+    "1953",
+    "1992"
+   ]
+  },
+  "lasker": {
+   "display": "Emanuel Lasker",
+   "games_in_file": 1572,
+   "dropped": {
+    "nonstandard_start": 6,
+    "simul": 850,
+    "under_10_moves": 8,
+    "blindfold": 4,
+    "multi_player_side": 82,
+    "unfinished_result": 4,
+    "consultation": 2
+   },
+   "kept_games_by_type": {
+    "simul": 846,
+    "classical": 619,
+    "blitz": 1,
+    "blindfold": 4
+   },
+   "kept_games": 1470,
+   "decisions": {
+    "fast": 10,
+    "classical": 25725,
+    "simul": 27193,
+    "blindfold": 121
+   },
+   "decisions_by_half": {
+    "fast_early": 10,
+    "fast_late": 0,
+    "classical_early": 14141,
+    "classical_late": 11584
+   },
+   "elo_recorded_share": 0.0,
+   "years": [
+    "1889",
+    "1940"
+   ]
+  },
+  "kasparov": {
+   "display": "Garry Kasparov",
+   "games_in_file": 2513,
+   "dropped": {
+    "champion_side_unclear": 1,
+    "simul": 359,
+    "multi_player_side": 5,
+    "under_10_moves": 3,
+    "consultation": 1,
+    "nonstandard_start": 64
+   },
+   "kept_games_by_type": {
+    "classical": 1663,
+    "blitz": 266,
+    "simul": 357,
+    "rapid": 153
+   },
+   "kept_games": 2439,
+   "decisions": {
+    "fast": 17668,
+    "classical": 61614,
+    "simul": 12692,
+    "blindfold": 0
+   },
+   "decisions_by_half": {
+    "fast_early": 5929,
+    "fast_late": 11739,
+    "classical_early": 38201,
+    "classical_late": 23413
+   },
+   "elo_recorded_share": 0.296,
+   "years": [
+    "1973",
+    "2025"
+   ]
+  },
+  "capablanca": {
+   "display": "Jose Raul Capablanca",
+   "games_in_file": 1288,
+   "dropped": {
+    "nonstandard_start": 8,
+    "simul": 528,
+    "under_10_moves": 6,
+    "multi_player_side": 45
+   },
+   "kept_games_by_type": {
+    "classical": 695,
+    "simul": 526,
+    "rapid": 4,
+    "blitz": 4
+   },
+   "kept_games": 1229,
+   "decisions": {
+    "fast": 231,
+    "classical": 26331,
+    "simul": 19123,
+    "blindfold": 0
+   },
+   "decisions_by_half": {
+    "fast_early": 168,
+    "fast_late": 63,
+    "classical_early": 10899,
+    "classical_late": 15432
+   },
+   "elo_recorded_share": 0.0,
+   "years": [
+    "1901",
+    "1941"
+   ]
+  },
+  "carlsen": {
+   "display": "Magnus Carlsen",
+   "games_in_file": 5445,
+   "dropped": {
+    "under_10_moves": 15,
+    "simul": 35,
+    "blindfold": 81,
+    "nonstandard_start": 143,
+    "champion_side_unclear": 61,
+    "unfinished_result": 1,
+    "odds": 1
+   },
+   "kept_games_by_type": {
+    "classical": 3003,
+    "blitz": 1449,
+    "rapid": 657,
+    "simul": 34,
+    "blindfold": 81
+   },
+   "kept_games": 5224,
+   "decisions": {
+    "fast": 97438,
+    "classical": 132497,
+    "simul": 1306,
+    "blindfold": 3427
+   },
+   "decisions_by_half": {
+    "fast_early": 34498,
+    "fast_late": 62940,
+    "classical_early": 70749,
+    "classical_late": 61748
+   },
+   "elo_recorded_share": 0.822,
+   "years": [
+    "1999",
+    "2026"
+   ]
+  },
+  "botvinnik": {
+   "display": "Mikhail Botvinnik",
+   "games_in_file": 1202,
+   "dropped": {
+    "simul": 20,
+    "champion_side_unclear": 12,
+    "under_10_moves": 2,
+    "blindfold": 1
+   },
+   "kept_games_by_type": {
+    "classical": 1167,
+    "simul": 20,
+    "blindfold": 1
+   },
+   "kept_games": 1188,
+   "decisions": {
+    "fast": 0,
+    "classical": 46782,
+    "simul": 701,
+    "blindfold": 25
+   },
+   "decisions_by_half": {
+    "fast_early": 0,
+    "fast_late": 0,
+    "classical_early": 25512,
+    "classical_late": 21270
+   },
+   "elo_recorded_share": 0.0,
+   "years": [
+    "1924",
+    "1983"
+   ]
+  },
+  "tal": {
+   "display": "Mikhail Tal",
+   "games_in_file": 2973,
+   "dropped": {
+    "simul": 110,
+    "champion_side_unclear": 53,
+    "under_10_moves": 16,
+    "unfinished_result": 1
+   },
+   "kept_games_by_type": {
+    "simul": 107,
+    "classical": 2685,
+    "blitz": 92,
+    "rapid": 19
+   },
+   "kept_games": 2903,
+   "decisions": {
+    "fast": 4294,
+    "classical": 92698,
+    "simul": 3633,
+    "blindfold": 0
+   },
+   "decisions_by_half": {
+    "fast_early": 767,
+    "fast_late": 3527,
+    "classical_early": 51296,
+    "classical_late": 41402
+   },
+   "elo_recorded_share": 0.025,
+   "years": [
+    "1949",
+    "1992"
+   ]
+  },
+  "kramnik": {
+   "display": "Vladimir Kramnik",
+   "games_in_file": 3258,
+   "dropped": {
+    "champion_side_unclear": 5,
+    "under_10_moves": 18,
+    "blindfold": 187,
+    "simul": 56,
+    "duplicate_in_file": 1
+   },
+   "kept_games_by_type": {
+    "classical": 2035,
+    "rapid": 395,
+    "blindfold": 187,
+    "simul": 56,
+    "blitz": 561
+   },
+   "kept_games": 3234,
+   "decisions": {
+    "fast": 41264,
+    "classical": 80245,
+    "simul": 1796,
+    "blindfold": 7540
+   },
+   "decisions_by_half": {
+    "fast_early": 10184,
+    "fast_late": 31080,
+    "classical_early": 42607,
+    "classical_late": 37638
+   },
+   "elo_recorded_share": 0.688,
+   "years": [
+    "1984",
+    "2024"
+   ]
+  },
+  "_pooled": {
+   "games": 24014,
+   "decisions": 979422,
+   "cross_file_games": 629,
+   "player_ids": {
+    "alekhine": 1,
+    "botvinnik": 2,
+    "capablanca": 3,
+    "carlsen": 4,
+    "fischer": 5,
+    "karpov": 6,
+    "kasparov": 7,
+    "kramnik": 8,
+    "lasker": 9,
+    "tal": 10
+   },
+   "rows_fast_m200": 47002,
+   "rows_fast_0": 187209,
+   "rows_fast_p200": 47002,
+   "rows_classical_m200": 163543,
+   "rows_classical_0": 662304,
+   "rows_classical_p200": 163543,
+   "rows_simul_0": 114275,
+   "rows_blindfold_0": 15634
+  }
+ },
+ "_conversion_standard": {
+  "n": 316,
+  "slope": 0.8109,
+  "intercept": 665.3,
+  "resid_sd": 110.2,
+  "fide_range": [
+   2400,
+   2750
+  ],
+  "pred_at": {
+   "2400": 2611,
+   "2500": 2693,
+   "2600": 2774,
+   "2700": 2855,
+   "2800": 2936
+  },
+  "source": "otb/linkage/pairs.parquet (Lichess 2026-12-08, FIDE list 2026-12); filters as the OTB fits"
+ }
+}

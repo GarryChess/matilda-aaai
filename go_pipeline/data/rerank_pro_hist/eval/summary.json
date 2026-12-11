@@ -1,0 +1,441 @@
+{
+ "cache": "data/rerank_pro_hist",
+ "prior": "humanv0, rank_<clip(rank-30,1,9)>d profile, pre-root history ON (ignorePreRootHistory=false), 1 root symmetry, nnRandomize=false",
+ "bootstrap": {
+  "reps": 2000,
+  "seed": 23,
+  "cluster": "player"
+ },
+ "seed0": {
+  "n_rows": 13625,
+  "prior": {
+   "nll": 1.2888,
+   "top1": {
+    "acc": 0.5974,
+    "ci95": [
+     0.5878,
+     0.6071
+    ]
+   }
+  },
+  "noeng": {
+   "nll": 1.2855,
+   "top1": {
+    "acc": 0.596,
+    "ci95": [
+     0.5869,
+     0.6058
+    ]
+   }
+  },
+  "eng": {
+   "nll": 1.2673,
+   "top1": {
+    "acc": 0.6015,
+    "ci95": [
+     0.5927,
+     0.6105
+    ]
+   }
+  },
+  "generic": {
+   "nll": 1.2647,
+   "top1": {
+    "acc": 0.6028,
+    "ci95": [
+     0.5936,
+     0.6125
+    ]
+   }
+  },
+  "personal": {
+   "nll": 1.2655,
+   "top1": {
+    "acc": 0.6017,
+    "ci95": [
+     0.5924,
+     0.6113
+    ]
+   }
+  },
+  "noeng_vs_prior": {
+   "pct": 0.25,
+   "ci95": [
+    0.102,
+    0.399
+   ],
+   "n": 13625,
+   "n_clusters": 120
+  },
+  "eng_vs_prior": {
+   "pct": 1.665,
+   "ci95": [
+    1.168,
+    2.192
+   ],
+   "n": 13625,
+   "n_clusters": 120
+  },
+  "personal_vs_prior": {
+   "pct": 1.808,
+   "ci95": [
+    1.344,
+    2.296
+   ],
+   "n": 13625,
+   "n_clusters": 120
+  },
+  "search_marginal": {
+   "pct": 1.415,
+   "ci95": [
+    0.927,
+    1.909
+   ],
+   "n": 13625
+  },
+  "top1_pp": {
+   "noeng": -0.132,
+   "eng": 0.411
+  }
+ },
+ "seeds": {
+  "0": {
+   "eng_vs_prior": 1.665,
+   "noeng_vs_prior": 0.25,
+   "marginal": 1.415,
+   "marginal_ci": [
+    0.927,
+    1.909
+   ],
+   "nll_eng": 1.2673,
+   "nll_noeng": 1.2855,
+   "top1_eng": 0.6015,
+   "top1_noeng": 0.596
+  },
+  "1": {
+   "eng_vs_prior": 1.914,
+   "noeng_vs_prior": 0.25,
+   "marginal": 1.665,
+   "marginal_ci": [
+    1.294,
+    2.042
+   ],
+   "nll_eng": 1.2641,
+   "nll_noeng": 1.2855,
+   "top1_eng": 0.6003,
+   "top1_noeng": 0.598
+  },
+  "2": {
+   "eng_vs_prior": 1.842,
+   "noeng_vs_prior": 0.299,
+   "marginal": 1.543,
+   "marginal_ci": [
+    1.132,
+    1.973
+   ],
+   "nll_eng": 1.265,
+   "nll_noeng": 1.2849,
+   "top1_eng": 0.6028,
+   "top1_noeng": 0.5967
+  }
+ },
+ "seeds_marginal_mean_sd": [
+  1.541,
+  0.125
+ ],
+ "human_blend_katago_default": {
+  "n_rows": 13625,
+  "n_rows_full_eval": 13625,
+  "heads": {
+   "prior": {
+    "nll": 1.2888,
+    "top1": 0.5974
+   },
+   "hb_prior": {
+    "nll": 1.2824,
+    "top1": 0.6007
+   },
+   "noeng": {
+    "nll": 1.2855,
+    "top1": 0.596
+   },
+   "eng": {
+    "nll": 1.2673,
+    "top1": 0.6015
+   },
+   "hb_visits": {
+    "nll": 1.3068,
+    "top1": 0.6057
+   },
+   "hb_psv": {
+    "nll": 1.4577,
+    "top1": 0.5957
+   },
+   "hb_psv_T": {
+    "nll": 2.4525,
+    "top1": 0.5957
+   }
+  },
+  "anchor_check_vs_new_prior": {
+   "mean_abs_nll_diff": 0.11109193938691667,
+   "max_abs_nll_diff": 1.956771886895539,
+   "frac_rows_absdiff_gt_1e-2": 0.7881100917431193,
+   "top1_agree": 0.9602935779816514
+  },
+  "diffs": {
+   "hb_visits_vs_prior": {
+    "nll_reduction_pct": -1.4,
+    "nll_reduction_ci95": [
+     -1.85,
+     -0.945
+    ],
+    "top1_diff_pp": 0.829,
+    "top1_diff_ci95": [
+     0.499,
+     1.171
+    ],
+    "n_clusters": 120
+   },
+   "hb_psv_vs_prior": {
+    "nll_reduction_pct": -13.108,
+    "nll_reduction_ci95": [
+     -15.375,
+     -10.991
+    ],
+    "top1_diff_pp": -0.169,
+    "top1_diff_ci95": [
+     -0.782,
+     0.445
+    ],
+    "n_clusters": 120
+   },
+   "eng_vs_hb_visits": {
+    "nll_reduction_pct": 3.023,
+    "nll_reduction_ci95": [
+     2.409,
+     3.591
+    ],
+    "top1_diff_pp": -0.418,
+    "top1_diff_ci95": [
+     -0.863,
+     0.0
+    ],
+    "n_clusters": 120
+   },
+   "eng_vs_hb_psv": {
+    "nll_reduction_pct": 13.061,
+    "nll_reduction_ci95": [
+     11.59,
+     14.594
+    ],
+    "top1_diff_pp": 0.58,
+    "top1_diff_ci95": [
+     0.089,
+     1.078
+    ],
+    "n_clusters": 120
+   },
+   "noeng_vs_hb_visits": {
+    "nll_reduction_pct": 1.628,
+    "nll_reduction_ci95": [
+     1.16,
+     2.1
+    ],
+    "top1_diff_pp": -0.961,
+    "top1_diff_ci95": [
+     -1.366,
+     -0.563
+    ],
+    "n_clusters": 120
+   },
+   "eng_vs_hb_prior": {
+    "nll_reduction_pct": 1.174,
+    "nll_reduction_ci95": [
+     0.611,
+     1.771
+    ],
+    "top1_diff_pp": 0.081,
+    "top1_diff_ci95": [
+     -0.379,
+     0.523
+    ],
+    "n_clusters": 120
+   },
+   "hb_visits_vs_hb_prior": {
+    "nll_reduction_pct": -1.906,
+    "nll_reduction_ci95": [
+     -2.273,
+     -1.481
+    ],
+    "top1_diff_pp": 0.499,
+    "top1_diff_ci95": [
+     0.313,
+     0.687
+    ],
+    "n_clusters": 120
+   }
+  },
+  "note": "diff `X_vs_Y` = % NLL reduction of X relative to Y (positive = X better); top1_diff_pp = top1(X) - top1(Y). hb_prior is the human net inside the blend (2 root symmetries, history on); prior is this run's 1-symmetry prior."
+ },
+ "same_rows_as_old": true,
+ "old_history_free": {
+  "cache": "data/rerank_pro",
+  "prior_nll": 1.4467,
+  "prior_top1": 0.5553,
+  "eng_nll": 1.4196,
+  "noeng_nll": 1.4518,
+  "eng_vs_prior": 1.87,
+  "marginal": 2.224,
+  "marginal_ci": [
+   1.562,
+   2.91
+  ]
+ },
+ "new_prior_vs_old_prior": {
+  "pct": 10.914,
+  "ci95": [
+   9.949,
+   12.014
+  ],
+  "n": 13625,
+  "n_clusters": 120
+ },
+ "new_prior_vs_old_with_search": {
+  "pct": 9.217,
+  "ci95": [
+   8.094,
+   10.341
+  ],
+  "n": 13625,
+  "n_clusters": 120
+ },
+ "new_with_search_vs_old_with_search": {
+  "pct": 10.729,
+  "ci95": [
+   9.885,
+   11.669
+  ],
+  "n": 13625,
+  "n_clusters": 120
+ },
+ "decomp": {
+  "_provenance": {
+   "cache": "data/rerank_pro_hist",
+   "ann": "data/annotate_pro_hist/annotation_pro.parquet",
+   "thresholds": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  "n_analyzed": 13570,
+  "overall_marginal": 1.417,
+  "lead_loss>=0.5": {
+   "frac_refuted": 0.386,
+   "avoid_rate_when_refuted": 0.535,
+   "avoid_rate_when_not": 0.315,
+   "agree_refuted": {
+    "n": 644,
+    "marginal_pct": 27.235,
+    "share_of_total_reduction": 1.512
+   },
+   "agree_clean": {
+    "n": 4236,
+    "marginal_pct": 24.51,
+    "share_of_total_reduction": 1.722
+   },
+   "deviate_refuted": {
+    "n": 4589,
+    "marginal_pct": -2.991,
+    "share_of_total_reduction": -0.885
+   },
+   "deviate_clean": {
+    "n": 4101,
+    "marginal_pct": -4.751,
+    "share_of_total_reduction": -1.349
+   }
+  },
+  "lead_loss>=1.0": {
+   "frac_refuted": 0.258,
+   "avoid_rate_when_refuted": 0.554,
+   "avoid_rate_when_not": 0.347,
+   "agree_refuted": {
+    "n": 462,
+    "marginal_pct": 30.213,
+    "share_of_total_reduction": 1.214
+   },
+   "agree_clean": {
+    "n": 4418,
+    "marginal_pct": 23.6,
+    "share_of_total_reduction": 2.02
+   },
+   "deviate_refuted": {
+    "n": 3039,
+    "marginal_pct": -3.553,
+    "share_of_total_reduction": -0.72
+   },
+   "deviate_clean": {
+    "n": 5651,
+    "marginal_pct": -4.013,
+    "share_of_total_reduction": -1.514
+   }
+  },
+  "lead_loss>=2.0": {
+   "frac_refuted": 0.138,
+   "avoid_rate_when_refuted": 0.568,
+   "avoid_rate_when_not": 0.373,
+   "agree_refuted": {
+    "n": 272,
+    "marginal_pct": 34.432,
+    "share_of_total_reduction": 0.821
+   },
+   "agree_clean": {
+    "n": 4608,
+    "marginal_pct": 23.671,
+    "share_of_total_reduction": 2.412
+   },
+   "deviate_refuted": {
+    "n": 1604,
+    "marginal_pct": -4.339,
+    "share_of_total_reduction": -0.462
+   },
+   "deviate_clean": {
+    "n": 7086,
+    "marginal_pct": -3.743,
+    "share_of_total_reduction": -1.771
+   }
+  }
+ },
+ "robustness_disjoint": {
+  "pro": {
+   "all": {
+    "n": 13625,
+    "eng_vs_prior": 1.665,
+    "eng_ci": [
+     1.168,
+     2.192
+    ],
+    "noeng_vs_prior": 0.25,
+    "marginal": 1.415,
+    "marginal_ci": [
+     0.927,
+     1.909
+    ]
+   },
+   "game_disjoint": {
+    "n": 8940,
+    "eng_vs_prior": 1.462,
+    "eng_ci": [
+     0.826,
+     2.069
+    ],
+    "noeng_vs_prior": 0.179,
+    "marginal": 1.283,
+    "marginal_ci": [
+     0.696,
+     1.858
+    ]
+   }
+  }
+ }
+}

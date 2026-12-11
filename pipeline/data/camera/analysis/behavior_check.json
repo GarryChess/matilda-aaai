@@ -1,0 +1,164 @@
+{
+ "2800-2900": {
+  "bot": {
+   "accounts": 162,
+   "rows": 757776,
+   "agree_median": 0.5687,
+   "agree_rowmean": 0.5575,
+   "cploss_median": 8.9
+  },
+  "closed": {
+   "accounts": 192,
+   "rows": 422881,
+   "agree_median": 0.4763,
+   "agree_rowmean": 0.4859,
+   "cploss_median": 32.3
+  },
+  "titled_open": {
+   "accounts": 278,
+   "rows": 1029148,
+   "agree_median": 0.4586,
+   "agree_rowmean": 0.4589,
+   "cploss_median": 33.1
+  },
+  "tos": {
+   "accounts": 52,
+   "rows": 57291,
+   "agree_median": 0.5397,
+   "agree_rowmean": 0.5047,
+   "cploss_median": 22.7
+  },
+  "untitled_open": {
+   "accounts": 370,
+   "rows": 1076813,
+   "agree_median": 0.4653,
+   "agree_rowmean": 0.4681,
+   "cploss_median": 33.2
+  }
+ },
+ "2900-3000": {
+  "bot": {
+   "accounts": 221,
+   "rows": 1374473,
+   "agree_median": 0.5871,
+   "agree_rowmean": 0.5853,
+   "cploss_median": 6.7
+  },
+  "closed": {
+   "accounts": 89,
+   "rows": 337765,
+   "agree_median": 0.5828,
+   "agree_rowmean": 0.5599,
+   "cploss_median": 6.6
+  },
+  "titled_open": {
+   "accounts": 33,
+   "rows": 237464,
+   "agree_median": 0.4778,
+   "agree_rowmean": 0.475,
+   "cploss_median": 30.8
+  },
+  "tos": {
+   "accounts": 10,
+   "rows": 6152,
+   "agree_median": 0.5623,
+   "agree_rowmean": 0.564,
+   "cploss_median": 35.1
+  },
+  "untitled_open": {
+   "accounts": 30,
+   "rows": 62826,
+   "agree_median": 0.4861,
+   "agree_rowmean": 0.4864,
+   "cploss_median": 29.5
+  }
+ },
+ "3000-4000": {
+  "bot": {
+   "accounts": 386,
+   "rows": 3226027,
+   "agree_median": 0.5715,
+   "agree_rowmean": 0.5663,
+   "cploss_median": 7.1
+  },
+  "closed": {
+   "accounts": 162,
+   "rows": 576113,
+   "agree_median": 0.567,
+   "agree_rowmean": 0.558,
+   "cploss_median": 9.0
+  },
+  "missing": {
+   "accounts": 1,
+   "rows": 6000,
+   "agree_median": 0.5873,
+   "agree_rowmean": 0.5873,
+   "cploss_median": 7.0
+  },
+  "titled_open": {
+   "accounts": 20,
+   "rows": 31552,
+   "agree_median": 0.4834,
+   "agree_rowmean": 0.4898,
+   "cploss_median": 28.6
+  },
+  "tos": {
+   "accounts": 19,
+   "rows": 4980,
+   "agree_median": 0.3538,
+   "agree_rowmean": 0.4349,
+   "cploss_median": 36.6
+  },
+  "untitled_open": {
+   "accounts": 15,
+   "rows": 32866,
+   "agree_median": 0.4824,
+   "agree_rowmean": 0.5016,
+   "cploss_median": 30.7
+  }
+ },
+ "2800-4000": {
+  "bot": {
+   "accounts": 769,
+   "rows": 5358276,
+   "agree_median": 0.577,
+   "agree_rowmean": 0.5699,
+   "cploss_median": 7.1
+  },
+  "closed": {
+   "accounts": 443,
+   "rows": 1336759,
+   "agree_median": 0.5166,
+   "agree_rowmean": 0.5357,
+   "cploss_median": 21.3
+  },
+  "missing": {
+   "accounts": 1,
+   "rows": 6000,
+   "agree_median": 0.5873,
+   "agree_rowmean": 0.5873,
+   "cploss_median": 7.0
+  },
+  "titled_open": {
+   "accounts": 331,
+   "rows": 1298164,
+   "agree_median": 0.4622,
+   "agree_rowmean": 0.4626,
+   "cploss_median": 32.8
+  },
+  "tos": {
+   "accounts": 81,
+   "rows": 68423,
+   "agree_median": 0.5185,
+   "agree_rowmean": 0.505,
+   "cploss_median": 26.7
+  },
+  "untitled_open": {
+   "accounts": 415,
+   "rows": 1172505,
+   "agree_median": 0.4673,
+   "agree_rowmean": 0.47,
+   "cploss_median": 33.0
+  }
+ }
+}

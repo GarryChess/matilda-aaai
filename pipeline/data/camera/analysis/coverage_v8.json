@@ -1,0 +1,28 @@
+{
+ "annotated_keep_v2_rows": {
+  "base_extra": 3715762,
+  "hi2800_heldout": 170608,
+  "hi2800_query": 274476,
+  "hi2800_support": 1553580,
+  "hi3k_heldout": 2576,
+  "hi3k_query": 14919,
+  "hi3k_support": 84387,
+  "style_heldout": 757030,
+  "style_query": 1053841,
+  "style_support": 5954637
+ },
+ "keep_v2_rows": {
+  "base_extra": 3715762,
+  "hi2800_heldout": 170608,
+  "hi2800_query": 274476,
+  "hi2800_support": 1553580,
+  "hi3k_heldout": 2576,
+  "hi3k_query": 14919,
+  "hi3k_support": 84387,
+  "style_heldout": 757030,
+  "style_query": 1053841,
+  "style_support": 5954637
+ },
+ "total": 13581816,
+ "how": "sum over sf_sidecar_v8/*.npz of sf_valid & exclusion_masks_v2 keep (rebuttal/coverage_v8.py)"
+}

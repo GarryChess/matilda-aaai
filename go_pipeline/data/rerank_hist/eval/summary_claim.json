@@ -1,0 +1,270 @@
+{
+ "cache": "data/rerank_hist",
+ "band": "claim",
+ "prior": "humanv0, rank_<clip(rank-30,1,9)>d profile, pre-root history ON (ignorePreRootHistory=false), 1 root symmetry, nnRandomize=false",
+ "bootstrap": {
+  "reps": 2000,
+  "seed": 23,
+  "cluster": "player"
+ },
+ "seed0": {
+  "n_rows": 20130,
+  "prior": {
+   "nll": 1.3763,
+   "top1": {
+    "acc": 0.5836,
+    "ci95": [
+     0.5766,
+     0.5903
+    ]
+   }
+  },
+  "noeng": {
+   "nll": 1.335,
+   "top1": {
+    "acc": 0.5916,
+    "ci95": [
+     0.5845,
+     0.5983
+    ]
+   }
+  },
+  "eng": {
+   "nll": 1.3349,
+   "top1": {
+    "acc": 0.592,
+    "ci95": [
+     0.5848,
+     0.5991
+    ]
+   }
+  },
+  "generic": {
+   "nll": 1.3343,
+   "top1": {
+    "acc": 0.5921,
+    "ci95": [
+     0.5851,
+     0.5992
+    ]
+   }
+  },
+  "personal": {
+   "nll": 1.3355,
+   "top1": {
+    "acc": 0.5912,
+    "ci95": [
+     0.5843,
+     0.5981
+    ]
+   }
+  },
+  "noeng_vs_prior": {
+   "pct": 3.002,
+   "ci95": [
+    2.615,
+    3.371
+   ],
+   "n": 20130,
+   "n_clusters": 2333
+  },
+  "eng_vs_prior": {
+   "pct": 3.01,
+   "ci95": [
+    2.633,
+    3.363
+   ],
+   "n": 20130,
+   "n_clusters": 2333
+  },
+  "personal_vs_prior": {
+   "pct": 2.965,
+   "ci95": [
+    2.582,
+    3.337
+   ],
+   "n": 20130,
+   "n_clusters": 2333
+  },
+  "search_marginal": {
+   "pct": 0.008,
+   "ci95": [
+    -0.129,
+    0.142
+   ],
+   "n": 20130
+  },
+  "identity_personal_vs_generic": {
+   "pct": -0.093,
+   "ci95": [
+    -0.166,
+    -0.019
+   ],
+   "n": 20130,
+   "n_clusters": 2333
+  },
+  "top1_pp": {
+   "noeng": 0.8,
+   "eng": 0.835
+  }
+ },
+ "seeds": {
+  "0": {
+   "eng_vs_prior": 3.01,
+   "noeng_vs_prior": 3.002,
+   "marginal": 0.008,
+   "marginal_ci": [
+    -0.129,
+    0.142
+   ],
+   "nll_eng": 1.3349,
+   "nll_noeng": 1.335,
+   "top1_eng": 0.592,
+   "top1_noeng": 0.5916
+  },
+  "1": {
+   "eng_vs_prior": 2.985,
+   "noeng_vs_prior": 2.973,
+   "marginal": 0.012,
+   "marginal_ci": [
+    -0.126,
+    0.142
+   ],
+   "nll_eng": 1.3352,
+   "nll_noeng": 1.3354,
+   "top1_eng": 0.591,
+   "top1_noeng": 0.5919
+  },
+  "2": {
+   "eng_vs_prior": 3.118,
+   "noeng_vs_prior": 3.014,
+   "marginal": 0.104,
+   "marginal_ci": [
+    -0.011,
+    0.222
+   ],
+   "nll_eng": 1.3334,
+   "nll_noeng": 1.3348,
+   "top1_eng": 0.5915,
+   "top1_noeng": 0.5922
+  }
+ },
+ "seeds_marginal_mean_sd": [
+  0.041,
+  0.054
+ ],
+ "same_rows_as_old": true,
+ "old_history_free": {
+  "cache": "data/rerank",
+  "prior_nll": 1.5856,
+  "prior_top1": 0.5349,
+  "eng_nll": 1.5442,
+  "noeng_nll": 1.5448,
+  "eng_vs_prior": 2.613,
+  "marginal": 0.035,
+  "marginal_ci": [
+   -0.106,
+   0.173
+  ],
+  "noeng_vs_prior": 2.578,
+  "personal_vs_prior": 2.671,
+  "identity_personal_vs_generic": {
+   "pct": -0.044,
+   "ci95": [
+    -0.121,
+    0.028
+   ],
+   "n": 20130,
+   "n_clusters": 2333
+  }
+ },
+ "new_prior_vs_old_prior": {
+  "pct": 13.201,
+  "ci95": [
+   12.578,
+   13.846
+  ],
+  "n": 20130,
+  "n_clusters": 2333
+ },
+ "new_prior_vs_old_with_search": {
+  "pct": 10.872,
+  "ci95": [
+   10.202,
+   11.567
+  ],
+  "n": 20130,
+  "n_clusters": 2333
+ },
+ "new_with_search_vs_old_with_search": {
+  "pct": 13.555,
+  "ci95": [
+   12.964,
+   14.16
+  ],
+  "n": 20130,
+  "n_clusters": 2333
+ },
+ "robustness_disjoint": {
+  "claim": {
+   "all": {
+    "n": 20130,
+    "eng_vs_prior": 3.01,
+    "eng_ci": [
+     2.633,
+     3.363
+    ],
+    "noeng_vs_prior": 3.002,
+    "marginal": 0.008,
+    "marginal_ci": [
+     -0.129,
+     0.142
+    ]
+   },
+   "game_disjoint": {
+    "n": 9353,
+    "eng_vs_prior": 3.298,
+    "eng_ci": [
+     2.744,
+     3.849
+    ],
+    "noeng_vs_prior": 3.073,
+    "marginal": 0.225,
+    "marginal_ci": [
+     -0.012,
+     0.449
+    ]
+   }
+  },
+  "mid": {
+   "all": {
+    "n": 19983,
+    "eng_vs_prior": 3.069,
+    "eng_ci": [
+     2.713,
+     3.419
+    ],
+    "noeng_vs_prior": 3.023,
+    "marginal": 0.046,
+    "marginal_ci": [
+     -0.082,
+     0.179
+    ]
+   },
+   "game_disjoint": {
+    "n": 8768,
+    "eng_vs_prior": 2.925,
+    "eng_ci": [
+     2.416,
+     3.415
+    ],
+    "noeng_vs_prior": 2.7,
+    "marginal": 0.225,
+    "marginal_ci": [
+     0.001,
+     0.448
+    ]
+   }
+  }
+ }
+}

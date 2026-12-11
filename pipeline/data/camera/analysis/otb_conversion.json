@@ -1,0 +1,217 @@
+{
+ "fetched": "2026-12-08",
+ "fide_list": "2026-12",
+ "candidates": 2903,
+ "profiles": 2903,
+ "linked": 1281,
+ "usable": 916,
+ "filter": "Lichess blitz >= 100 games, not provisional, RD <= 90",
+ "lichess_blitz_vs_fide_blitz": {
+  "n": 254,
+  "linear": {
+   "slope": 0.765,
+   "intercept": 790.2,
+   "resid_sd": 113.6
+  },
+  "linear_at": {
+   "2400": {
+    "pred": 2625,
+    "ci": [
+     2602,
+     2650
+    ]
+   },
+   "2500": {
+    "pred": 2702,
+    "ci": [
+     2687,
+     2716
+    ]
+   },
+   "2600": {
+    "pred": 2778,
+    "ci": [
+     2749,
+     2807
+    ]
+   },
+   "2700": {
+    "pred": 2855,
+    "ci": [
+     2806,
+     2905
+    ]
+   },
+   "2800": {
+    "pred": 2931,
+    "ci": [
+     2861,
+     3002
+    ]
+   },
+   "2900": {
+    "pred": 3008,
+    "ci": [
+     2914,
+     3101
+    ]
+   }
+  },
+  "isotonic_at": {
+   "2400": 2612,
+   "2500": 2693,
+   "2600": 2812,
+   "2700": 2880,
+   "2800": 2880,
+   "2900": 2880
+  },
+  "by_band": {
+   "2200-2300": {
+    "n": 0,
+    "mean_offset": null,
+    "sd_offset": null
+   },
+   "2300-2400": {
+    "n": 0,
+    "mean_offset": null,
+    "sd_offset": null
+   },
+   "2400-2500": {
+    "n": 166,
+    "mean_offset": 215.9,
+    "sd_offset": 114.9
+   },
+   "2500-2600": {
+    "n": 76,
+    "mean_offset": 189.6,
+    "sd_offset": 114.5
+   },
+   "2600-2700": {
+    "n": 12,
+    "mean_offset": 178.0,
+    "sd_offset": 72.6
+   },
+   "2700-2800": {
+    "n": 0,
+    "mean_offset": null,
+    "sd_offset": null
+   },
+   "2800-2900": {
+    "n": 0,
+    "mean_offset": null,
+    "sd_offset": null
+   },
+   "2900-3000": {
+    "n": 0,
+    "mean_offset": null,
+    "sd_offset": null
+   }
+  },
+  "fide_max": 2686,
+  "n_ge_2600": 12
+ },
+ "lichess_blitz_vs_fide_rapid": {
+  "n": 261,
+  "linear": {
+   "slope": 0.646,
+   "intercept": 1080.8,
+   "resid_sd": 113.2
+  },
+  "linear_at": {
+   "2400": {
+    "pred": 2632,
+    "ci": [
+     2611,
+     2653
+    ]
+   },
+   "2500": {
+    "pred": 2697,
+    "ci": [
+     2681,
+     2711
+    ]
+   },
+   "2600": {
+    "pred": 2761,
+    "ci": [
+     2728,
+     2793
+    ]
+   },
+   "2700": {
+    "pred": 2826,
+    "ci": [
+     2771,
+     2878
+    ]
+   },
+   "2800": {
+    "pred": 2891,
+    "ci": [
+     2813,
+     2964
+    ]
+   },
+   "2900": {
+    "pred": 2955,
+    "ci": [
+     2853,
+     3049
+    ]
+   }
+  },
+  "isotonic_at": {
+   "2400": 2608,
+   "2500": 2672,
+   "2600": 2777,
+   "2700": 2880,
+   "2800": 2880,
+   "2900": 2880
+  },
+  "by_band": {
+   "2200-2300": {
+    "n": 0,
+    "mean_offset": null,
+    "sd_offset": null
+   },
+   "2300-2400": {
+    "n": 0,
+    "mean_offset": null,
+    "sd_offset": null
+   },
+   "2400-2500": {
+    "n": 176,
+    "mean_offset": 219.0,
+    "sd_offset": 112.8
+   },
+   "2500-2600": {
+    "n": 76,
+    "mean_offset": 179.2,
+    "sd_offset": 114.5
+   },
+   "2600-2700": {
+    "n": 9,
+    "mean_offset": 150.6,
+    "sd_offset": 98.3
+   },
+   "2700-2800": {
+    "n": 0,
+    "mean_offset": null,
+    "sd_offset": null
+   },
+   "2800-2900": {
+    "n": 0,
+    "mean_offset": null,
+    "sd_offset": null
+   },
+   "2900-3000": {
+    "n": 0,
+    "mean_offset": null,
+    "sd_offset": null
+   }
+  },
+  "fide_max": 2676,
+  "n_ge_2600": 9
+ }
+}

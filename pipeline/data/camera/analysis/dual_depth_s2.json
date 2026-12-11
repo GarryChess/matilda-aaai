@@ -1,0 +1,36 @@
+{
+ "n_dual_rows": 42778,
+ "n_dual_raw": 122159,
+ "n_scored": 42778,
+ "feature_agreement": {
+  "best_candidate_pct": 67.37,
+  "mean_abs_cp_delta": 730.2,
+  "rank_corr": 0.866
+ },
+ "model": {
+  "2800-3000": {
+   "n": 41869,
+   "base_d14_vs_m3_pct": 4.088,
+   "base_d21_vs_m3_pct": 3.879,
+   "d21_minus_d14_pp": -0.209
+  },
+  "3000-4000": {
+   "n": 909,
+   "base_d14_vs_m3_pct": 7.699,
+   "base_d21_vs_m3_pct": 7.059,
+   "d21_minus_d14_pp": -0.64
+  },
+  "2800-4000": {
+   "n": 42778,
+   "base_d14_vs_m3_pct": 4.173,
+   "base_d21_vs_m3_pct": 3.955,
+   "d21_minus_d14_pp": -0.219
+  }
+ },
+ "_provenance": {
+  "exclusions": {
+   "n_pids": 1026,
+   "sha1": "e8bf1ea447e9"
+  }
+ }
+}

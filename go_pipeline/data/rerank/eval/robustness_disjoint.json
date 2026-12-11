@@ -1,0 +1,62 @@
+{
+  "claim": {
+    "all": {
+      "n": 20130,
+      "eng_vs_prior": 2.613,
+      "eng_ci": [
+        2.282,
+        2.924
+      ],
+      "noeng_vs_prior": 2.578,
+      "marginal": 0.035,
+      "marginal_ci": [
+        -0.106,
+        0.173
+      ]
+    },
+    "game_disjoint": {
+      "n": 9353,
+      "eng_vs_prior": 2.808,
+      "eng_ci": [
+        2.305,
+        3.33
+      ],
+      "noeng_vs_prior": 2.615,
+      "marginal": 0.193,
+      "marginal_ci": [
+        -0.057,
+        0.438
+      ]
+    }
+  },
+  "mid": {
+    "all": {
+      "n": 19983,
+      "eng_vs_prior": 2.656,
+      "eng_ci": [
+        2.354,
+        2.953
+      ],
+      "noeng_vs_prior": 2.78,
+      "marginal": -0.124,
+      "marginal_ci": [
+        -0.257,
+        0.007
+      ]
+    },
+    "game_disjoint": {
+      "n": 8768,
+      "eng_vs_prior": 2.686,
+      "eng_ci": [
+        2.204,
+        3.136
+      ],
+      "noeng_vs_prior": 2.596,
+      "marginal": 0.09,
+      "marginal_ci": [
+        -0.114,
+        0.28
+      ]
+    }
+  }
+}

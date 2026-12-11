@@ -1,0 +1,61 @@
+{
+ "n": 300,
+ "chunks": 60,
+ "engine": "Lc0 v0.31.2",
+ "hosts": [
+  "node00",
+  "node01",
+  "node02",
+  "node03",
+  "node04",
+  "node05",
+  "node06",
+  "node07",
+  "node08",
+  "node09",
+  "node10",
+  "node11",
+  "node12",
+  "node13",
+  "node14",
+  "node15",
+  "node16",
+  "node17",
+  "node18"
+ ],
+ "cost": {
+  "100": {
+   "mean_s": 3.203,
+   "rel_cost": 0.2755,
+   "rel_cost_ci95": [
+    0.2692,
+    0.2815
+   ]
+  },
+  "800": {
+   "mean_s": 11.6277,
+   "rel_cost": 1.0,
+   "rel_cost_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "3200": {
+   "mean_s": 34.0188,
+   "rel_cost": 2.9257,
+   "rel_cost_ci95": [
+    2.8746,
+    2.9771
+   ]
+  },
+  "12800": {
+   "mean_s": 108.7205,
+   "rel_cost": 9.3501,
+   "rel_cost_ci95": [
+    9.1361,
+    9.5794
+   ]
+  }
+ },
+ "settings": "root_moves = all candidates, multipv = their number, Limit(nodes), Threads 1, July network, blas backend; fresh process per budget; budgets paired per position on one core"
+}

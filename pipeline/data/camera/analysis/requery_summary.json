@@ -1,0 +1,26 @@
+{
+ "date": "2026-10-25",
+ "n": 23901,
+ "now": {
+  "open": 17564,
+  "closed": 3409,
+  "tos": 1816,
+  "bot": 1107,
+  "missing": 5
+ },
+ "july": {
+  "open": 17901,
+  "closed": 3103,
+  "tos": 1765,
+  "bot": 1127,
+  "missing": 5
+ },
+ "transitions": {
+  "open->closed": 295,
+  "bot->closed": 20,
+  "tos->closed": 27,
+  "closed->open": 34,
+  "open->tos": 76,
+  "closed->tos": 2
+ }
+}

@@ -1,0 +1,331 @@
+{
+  "katago_default": {
+    "variant": "katago_default",
+    "cache": "data/rerank_pro_pre_hist",
+    "n_rows": 13158,
+    "n_rows_full_eval": 13158,
+    "n_players": 121,
+    "sample_frac": 1.0,
+    "sample_seed": 23,
+    "visits_per_position": 2400,
+    "eps_uniform_legal": 0.01,
+    "main_model": "data/net_b10.txt.gz",
+    "human_model": "data/humanv0.bin.gz",
+    "katago_command": "katago analysis -config <cfg> -model data/net_b10.txt.gz -human-model data/humanv0.bin.gz",
+    "katago_config": "logDir = <scratch>\nreportAnalysisWinratesAs = SIDETOMOVE\nnumAnalysisThreads = 32\nnumSearchThreadsPerAnalysisThread = 1\nnnMaxBatchSize = 64\nnnCacheSizePowerOfTwo = 21\nnnMutexPoolSizePowerOfTwo = 16\nnnRandomize = false\n# --- human-imitation-with-search block from gtp_human9d_search_example.cfg (profile overridden per query) ---\nhumanSLProfile = rank_9d\nhumanSLChosenMoveProp = 1.0\nhumanSLChosenMoveIgnorePass = true\nhumanSLChosenMovePiklLambda = 0.08\nhumanSLRootExploreProbWeightless = 0.8\nhumanSLRootExploreProbWeightful = 0.0\nhumanSLPlaExploreProbWeightless = 0.0\nhumanSLPlaExploreProbWeightful = 0.0\nhumanSLOppExploreProbWeightless = 0.0\nhumanSLOppExploreProbWeightful = 0.0\nhumanSLCpuctExploration = 0.50\nhumanSLCpuctPermanent = 2.0\nrootNumSymmetriesToSample = 2\nuseLcbForSelection = false\nwinLossUtilityFactor = 1.0\nstaticScoreUtilityFactor = 0.5\ndynamicScoreUtilityFactor = 0.5\nuseUncertainty = false\nsubtreeValueBiasFactor = 0.0\nuseNoisePruning = false\nignorePreRootHistory = false\nanalysisIgnorePreRootHistory = false\n",
+    "query": {
+      "maxVisits": 2400,
+      "rules": "japanese",
+      "komi": "from game record",
+      "overrideSettings": {
+        "humanSLProfile": "per-row profile_rule"
+      }
+    },
+    "profile_rule": "humanSLProfile = rank_<clip(rank-30,1,9)>d per mover (featurize_human.profile_for_rank)",
+    "bootstrap": {
+      "reps": 2000,
+      "seed": 23,
+      "cluster": "player"
+    },
+    "engine_runtime_min": null,
+    "heads": {
+      "prior": {
+        "desc": "paper prior (perrow nll_prior)",
+        "nll": 1.4061,
+        "top1": 0.563
+      },
+      "hb_prior": {
+        "desc": "humanSL policy from the blend run (anchor)",
+        "nll": 1.3998,
+        "top1": 0.564
+      },
+      "noeng": {
+        "desc": "Matilda no-search twin (A)",
+        "nll": 1.3907,
+        "top1": 0.5682
+      },
+      "eng": {
+        "desc": "Matilda with-search (B)",
+        "nll": 1.3705,
+        "top1": 0.5762
+      },
+      "hb_visits": {
+        "desc": "KataGo human-blend, root visit distribution",
+        "nll": 1.4196,
+        "top1": 0.5679,
+        "nll_eps_sweep": {
+          "0.001": 1.4172,
+          "0.01": 1.4196,
+          "0.05": 1.4529
+        }
+      },
+      "hb_psv": {
+        "desc": "KataGo human-blend, root playSelectionValue (chosen-move distribution, T=1)",
+        "nll": 1.5992,
+        "top1": 0.5598,
+        "nll_eps_sweep": {
+          "0.001": 1.6148,
+          "0.01": 1.5992,
+          "0.05": 1.6095
+        }
+      },
+      "hb_psv_T": {
+        "desc": "KataGo human-blend, playSelectionValue with config temperature schedule",
+        "nll": 2.6835,
+        "top1": 0.5598,
+        "nll_eps_sweep": {
+          "0.001": 2.9451,
+          "0.01": 2.6835,
+          "0.05": 2.478
+        }
+      }
+    },
+    "anchor_check": {
+      "mean_abs_nll_diff": 0.11102099664110561,
+      "max_abs_nll_diff": 2.034282351948118,
+      "frac_rows_absdiff_gt_1e-2": 0.7940416476668186,
+      "top1_agree": 0.9623803009575923
+    },
+    "search_coverage": {
+      "frac_played_move_searched": 0.9975,
+      "mean_moves_searched": 25.5751,
+      "mean_child_visits": 2108.5245,
+      "mean_root_weightful_visits": 480.9414
+    },
+    "diffs": {
+      "prior_vs_hb_prior": {
+        "nll_reduction_pct": -0.449,
+        "nll_reduction_ci95": [
+          -0.677,
+          -0.242
+        ],
+        "top1_diff_pp": -0.099,
+        "top1_diff_ci95": [
+          -0.409,
+          0.194
+        ],
+        "n_clusters": 121
+      },
+      "hb_visits_vs_prior": {
+        "nll_reduction_pct": -0.956,
+        "nll_reduction_ci95": [
+          -1.388,
+          -0.508
+        ],
+        "top1_diff_pp": 0.486,
+        "top1_diff_ci95": [
+          0.185,
+          0.831
+        ],
+        "n_clusters": 121
+      },
+      "hb_psv_vs_prior": {
+        "nll_reduction_pct": -13.731,
+        "nll_reduction_ci95": [
+          -16.483,
+          -11.371
+        ],
+        "top1_diff_pp": -0.319,
+        "top1_diff_ci95": [
+          -1.066,
+          0.423
+        ],
+        "n_clusters": 121
+      },
+      "hb_psv_T_vs_prior": {
+        "nll_reduction_pct": -90.842,
+        "nll_reduction_ci95": [
+          -95.478,
+          -86.465
+        ],
+        "top1_diff_pp": -0.319,
+        "top1_diff_ci95": [
+          -1.066,
+          0.423
+        ],
+        "n_clusters": 121
+      },
+      "eng_vs_prior": {
+        "nll_reduction_pct": 2.536,
+        "nll_reduction_ci95": [
+          2.097,
+          2.938
+        ],
+        "top1_diff_pp": 1.315,
+        "top1_diff_ci95": [
+          0.87,
+          1.77
+        ],
+        "n_clusters": 121
+      },
+      "noeng_vs_prior": {
+        "nll_reduction_pct": 1.097,
+        "nll_reduction_ci95": [
+          0.885,
+          1.302
+        ],
+        "top1_diff_pp": 0.524,
+        "top1_diff_ci95": [
+          0.215,
+          0.832
+        ],
+        "n_clusters": 121
+      },
+      "eng_vs_hb_visits": {
+        "nll_reduction_pct": 3.458,
+        "nll_reduction_ci95": [
+          3.045,
+          3.883
+        ],
+        "top1_diff_pp": 0.828,
+        "top1_diff_ci95": [
+          0.423,
+          1.235
+        ],
+        "n_clusters": 121
+      },
+      "eng_vs_hb_psv": {
+        "nll_reduction_pct": 14.303,
+        "nll_reduction_ci95": [
+          12.712,
+          16.051
+        ],
+        "top1_diff_pp": 1.634,
+        "top1_diff_ci95": [
+          1.043,
+          2.254
+        ],
+        "n_clusters": 121
+      },
+      "eng_vs_hb_psv_T": {
+        "nll_reduction_pct": 48.929,
+        "nll_reduction_ci95": [
+          47.843,
+          50.011
+        ],
+        "top1_diff_pp": 1.634,
+        "top1_diff_ci95": [
+          1.043,
+          2.254
+        ],
+        "n_clusters": 121
+      },
+      "noeng_vs_hb_visits": {
+        "nll_reduction_pct": 2.033,
+        "nll_reduction_ci95": [
+          1.575,
+          2.483
+        ],
+        "top1_diff_pp": 0.038,
+        "top1_diff_ci95": [
+          -0.368,
+          0.407
+        ],
+        "n_clusters": 121
+      },
+      "noeng_vs_hb_psv": {
+        "nll_reduction_pct": 13.037,
+        "nll_reduction_ci95": [
+          11.147,
+          15.081
+        ],
+        "top1_diff_pp": 0.844,
+        "top1_diff_ci95": [
+          0.112,
+          1.614
+        ],
+        "n_clusters": 121
+      },
+      "hb_visits_vs_hb_prior": {
+        "nll_reduction_pct": -1.409,
+        "nll_reduction_ci95": [
+          -1.793,
+          -1.009
+        ],
+        "top1_diff_pp": 0.388,
+        "top1_diff_ci95": [
+          0.213,
+          0.576
+        ],
+        "n_clusters": 121
+      },
+      "hb_psv_vs_hb_prior": {
+        "nll_reduction_pct": -14.242,
+        "nll_reduction_ci95": [
+          -16.975,
+          -11.891
+        ],
+        "top1_diff_pp": -0.418,
+        "top1_diff_ci95": [
+          -1.111,
+          0.274
+        ],
+        "n_clusters": 121
+      },
+      "eng_vs_hb_prior": {
+        "nll_reduction_pct": 2.098,
+        "nll_reduction_ci95": [
+          1.6,
+          2.58
+        ],
+        "top1_diff_pp": 1.216,
+        "top1_diff_ci95": [
+          0.763,
+          1.656
+        ],
+        "n_clusters": 121
+      }
+    },
+    "top1_ci": {
+      "prior": {
+        "acc": 0.563,
+        "ci95": [
+          0.5538,
+          0.5722
+        ]
+      },
+      "hb_prior": {
+        "acc": 0.564,
+        "ci95": [
+          0.5544,
+          0.5736
+        ]
+      },
+      "noeng": {
+        "acc": 0.5682,
+        "ci95": [
+          0.5585,
+          0.578
+        ]
+      },
+      "eng": {
+        "acc": 0.5762,
+        "ci95": [
+          0.5666,
+          0.5855
+        ]
+      },
+      "hb_visits": {
+        "acc": 0.5679,
+        "ci95": [
+          0.5584,
+          0.5777
+        ]
+      },
+      "hb_psv": {
+        "acc": 0.5598,
+        "ci95": [
+          0.5496,
+          0.5702
+        ]
+      },
+      "hb_psv_T": {
+        "acc": 0.5598,
+        "ci95": [
+          0.5496,
+          0.5702
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+ "n": 1000,
+ "chunks": 50,
+ "engine": "Stockfish 17.1",
+ "hosts": [
+  "node00",
+  "node01",
+  "node02",
+  "node03",
+  "node04",
+  "node05",
+  "node06",
+  "node07",
+  "node08",
+  "node09",
+  "node10",
+  "node11",
+  "node12",
+  "node13",
+  "node14",
+  "node15",
+  "node16"
+ ],
+ "cost": {
+  "1": {
+   "mean_s": 0.1456,
+   "rel_cost": 0.0928,
+   "rel_cost_ci95": [
+    0.0882,
+    0.0982
+   ]
+  },
+  "2": {
+   "mean_s": 0.2625,
+   "rel_cost": 0.1674,
+   "rel_cost_ci95": [
+    0.1616,
+    0.1739
+   ]
+  },
+  "4": {
+   "mean_s": 0.4994,
+   "rel_cost": 0.3184,
+   "rel_cost_ci95": [
+    0.31,
+    0.327
+   ]
+  },
+  "8": {
+   "mean_s": 0.9113,
+   "rel_cost": 0.5809,
+   "rel_cost_ci95": [
+    0.5705,
+    0.5917
+   ]
+  },
+  "16": {
+   "mean_s": 1.5687,
+   "rel_cost": 1.0,
+   "rel_cost_ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "noise": {
+  "identical_results_pct": 100.0,
+  "time_repeat_ratio": 0.989
+ },
+ "settings": "depth 14 / 10 s cap, root_moves = top-k candidates, multipv = k, Threads 1, Hash 192 MB; fresh process per setting; settings paired per position on one core"
+}
