@@ -7,7 +7,7 @@
 
 **Inputs:**
 - The strict-clean benchmark, masks and engine features (`benchmark.md`).
-- The July engine-free parent `data/movehead_cache/checkpoints/base/base_h8_tc.pt`.
+- The July engine-free parent `data/movehead_cache/checkpoints/base/base_h8_tc.pt` (shipped in this repository; SHA-256 `1a2c8f8c…9766d80`). It was trained in July with `train/train_base_tc.py`. Warm-start from this file: an engine-free parent trained from scratch with `rebuttal/train_rb.py` collapses (its outputs stop depending on the candidate tokens), see `maia3_79m.md`.
 - July Lc0 800-node features `sf_sidecar_lc0`.
 
 Everything runs on the cluster from `$RUN_ROOT/code`.

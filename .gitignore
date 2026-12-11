@@ -36,6 +36,13 @@ pipeline/data/camera/*
 pipeline/data/camera/benchmark/*
 !pipeline/data/camera/benchmark/benchmark.json
 !pipeline/data/camera/ckpt/
+!pipeline/data/movehead_cache/
+pipeline/data/movehead_cache/*
+!pipeline/data/movehead_cache/checkpoints/
+pipeline/data/movehead_cache/checkpoints/*
+!pipeline/data/movehead_cache/checkpoints/base/
+pipeline/data/movehead_cache/checkpoints/base/*
+!pipeline/data/movehead_cache/checkpoints/base/base_h8_tc.pt
 go_pipeline/data/*
 !go_pipeline/data/rerank*/
 go_pipeline/data/rerank*/*
