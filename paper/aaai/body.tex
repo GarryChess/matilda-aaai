@@ -84,13 +84,15 @@ We show that a frozen policy and a UCI-compliant engine can be decoupled and
 then fused through a zero-initialized residual model. The residual model
 re-ranks over the full legal-move distribution, and a style embedding can
 modify how it fuses the two. The architecture was tested on both chess and Go.
-\item \textbf{We improve elite human-move prediction.} On
+\item \textbf{State-of-the-art elite human-move prediction.} On
 held-out blitz decisions of strictly audited accounts,
 \textsc{Matilda} improves on Maia-3 by $\NMainBlitzTwoFiveZeroZeroTwoEightZeroZeroGain\%$ at
 $2500$--$2800$, $\NMainBlitzTwoEightZeroZeroGain\%$ at $2800+$ and $\NMainBlitzThreeZeroZeroZeroGain\%$ at
 $3000+$; the identical recipe without engine features gains
 $\NControlNoengineBlitzTwoEightZeroZeroGain\%$ at $2800+$, and simpler fusions of the same engine scores
-recover about half of the gain.
+recover about half of the gain. With Maia-3 79M as the prior,
+\textsc{Matilda} has the lowest NLL of any model we evaluate in every
+elite band.
 \item \textbf{UCI engine release.} We release the model as an open-source
 UCI engine that plugs into standard chess software
 \ifanonsubmission\else(\url{https://github.com/GarryChess/matilda-uci})\fi, with the code and
@@ -370,7 +372,8 @@ same Stockfish scores, each fitted on the same clean training rows;
 Allie is scored on the same decisions matched to their full games.
 $^\dagger$An earlier, otherwise identical training recipe (three
 seeds each), comparing the set transformer with a per-candidate residual
-MLP.}
+MLP. Maia-3 79M: the larger published model alone; \textsc{Matilda} (79M
+prior): the same recipe with Maia-3 79M as the frozen prior.}
 \label{tab:baselines}
 \end{table}
 
@@ -389,7 +392,13 @@ stays below Maia-3's at $2800+$, while \textsc{Matilda} is above Maia-3 on
 the same sample. The comparison between a set transformer and a
 per-candidate residual MLP under one recipe shows no advantage for
 attention: we credit the residual interface, not the attention
-architecture.
+architecture. A stronger prior does not remove the engine's
+contribution: with Maia-3 79M as the frozen prior, the engine features
+still add $\NMSevenNineEngineMarginalTwoEightZeroZeroGain\%$
+$\NMSevenNineEngineMarginalTwoEightZeroZeroCi$ at $2800+$ (Maia-3 23M:
+$\NMSevenNineMTwoThreeEngineMarginalTwoEightZeroZeroGain\%$), and
+\textsc{Matilda} on 79M has the lowest NLL of any model we evaluate in
+every elite band.
 
 \begin{figure*}[t]
 \centering

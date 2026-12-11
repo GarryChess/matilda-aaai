@@ -1,0 +1,44 @@
+% A stronger frozen prior (supplement). Numbers: numbers.json `m79` (camera/make_numbers.py sec_m79);
+% table generated as tables/cam_m79.tex. Reproduction: release/reproduce/maia3_79m.md.
+\subsection{A stronger frozen prior: Maia-3 79M}\label{app:m79}
+Does a stronger human prior absorb what the engine adds? We rerun the camera-ready recipe with
+Maia-3 79M \citep{maia3chessformer} as the frozen prior in place of 23M. Every training and evaluation
+row is featurized again with 79M, candidates are 79M's own top-$16$, and positions whose candidate set
+differs from 23M's are searched again with the same engine protocol (the others reuse the existing
+annotation). The engine-free parent is the 23M recipe's parent with its hidden-state input layer
+re-initialized for 79M's wider hidden state; the two priors share the move vocabulary, so every other
+module carries over. Both arms, with and without engine features, then run the identical two-stage
+recipe, three seeds each. On the $\NMSevenNineRowsMatched$ blitz decisions both priors score, 79M alone
+reduces 23M's NLL by $\NMSevenNineMSevenNinePriorVsMTwoThreePriorTwoFiveZeroZeroTwoEightZeroZeroGain\%$
+at $2500$--$2800$ and $\NMSevenNineMSevenNinePriorVsMTwoThreePriorTwoEightZeroZeroGain\%$ at $2800+$.
+
+Table~\ref{tab:m79} gives the result. Over the stronger prior \textsc{Matilda} still reduces NLL by
+$\NMSevenNineVsMSevenNineTwoFiveZeroZeroTwoEightZeroZeroGain\%$ at $2500$--$2800$,
+$\NMSevenNineVsMSevenNineTwoEightZeroZeroGain\%$ $\NMSevenNineVsMSevenNineTwoEightZeroZeroCi$ at
+$2800+$ and $\NMSevenNineVsMSevenNineThreeZeroZeroZeroGain\%$ at $3000+$, and the 79M-based model is
+the better predictor in absolute terms: its NLL is
+$\NMSevenNineMSevenNineVsMTwoThreeMatildaTwoEightZeroZeroGain\%$
+$\NMSevenNineMSevenNineVsMTwoThreeMatildaTwoEightZeroZeroCi$ below the 23M-based \textsc{Matilda} at
+$2800+$. The stronger prior absorbs part of the engine's contribution but not most of it: the engine
+marginal is $\NMSevenNineEngineMarginalTwoEightZeroZeroGain\%$ $\NMSevenNineEngineMarginalTwoEightZeroZeroCi$
+at $2800+$ on 79M against $\NMSevenNineMTwoThreeEngineMarginalTwoEightZeroZeroGain\%$
+$\NMSevenNineMTwoThreeEngineMarginalTwoEightZeroZeroCi$ on 23M, on the same rows
+($\NMSevenNineEngineMarginalTwoFiveZeroZeroTwoEightZeroZeroGain\%$ against
+$\NMSevenNineMTwoThreeEngineMarginalTwoFiveZeroZeroTwoEightZeroZeroGain\%$ at $2500$--$2800$,
+$\NMSevenNineEngineMarginalThreeZeroZeroZeroGain\%$ against
+$\NMSevenNineMTwoThreeEngineMarginalThreeZeroZeroZeroGain\%$ at $3000+$). The engine-free arm gains
+only $\NMSevenNineNoengineVsMSevenNineTwoEightZeroZeroGain\%$ over 79M at $2800+$, so search remains
+the larger part of the improvement at the top of the scale. On the $3000+$ evaluation split
+($n=\NMSevenNineHiThreeKVsMSevenNineN$) the engine marginal is
+$\NMSevenNineHiThreeKEngineMarginalGain\%$ $\NMSevenNineHiThreeKEngineMarginalCi$.
+
+\begin{table}[htbp]
+\centering
+\caption{\textsc{Matilda} on Maia-3 79M features: blitz NLL reduction (\%, $95\%$ player-bootstrap
+CI; three seeds) on the strict-clean benchmark rows both priors score. \textsc{Matilda}: relative to
+its own prior. No engine: the same recipe without engine features. Engine marginal: with relative to
+without engine features, on the same prior. Last column: the 79M-based relative to the 23M-based
+\textsc{Matilda}. NLL: Maia-3 79M.}
+\label{tab:m79}
+{\footnotesize\setlength{\tabcolsep}{3pt}\input{tables/cam_m79}}
+\end{table}
