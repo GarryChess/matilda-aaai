@@ -1,5 +1,7 @@
 # Matilda: Engine-Agnostic Search with Human Policy Guidance (AAAI-27)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2606.25176-b31b1b.svg)](https://arxiv.org/abs/2606.25176)
+
 ## [paper](https://arxiv.org/abs/2606.25176) / [UCI engine](https://github.com/GarryChess/matilda-uci) / [play it](https://www.garrychess.ai/matilda) / [data & checkpoints](https://matilda-aaai27-release.s3.amazonaws.com/index.html)
 
 This repository holds everything public behind the AAAI-27 paper: the code that
