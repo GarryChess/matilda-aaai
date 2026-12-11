@@ -64,10 +64,23 @@ Quick paths:
   (club) vectors. Players are indexed by number, not by name. The re-ranker used by the engine
   (`base_3k.pt`) ships with [matilda-uci](https://github.com/GarryChess/matilda-uci). Every
   other checkpoint, the benchmark index, the engine sidecars and the per-row results are in the
-  [release bucket](https://matilda-aaai27-release.s3.amazonaws.com/index.html). Files that hold
-  per-player or per-row data are also there and not in git. One example is
+  [release bucket](https://matilda-aaai27-release.s3.amazonaws.com/index.html), with two
+  exceptions: the attention-variant checkpoints `e1_W_s{0,1,2}` are no longer available (their
+  per-row results `perrow/e1attn_s*` are released), and the Maia-3 fine-tune `runs/maia_ft_s0` is
+  not redistributed because it contains Maia-3 weights (its per-row results
+  `perrow/maia3ft.parquet` are released). Bucket keys mirror the repository layout:
+  - checkpoints under `runs/<run>/` (the docs' `$RUN_ROOT/runs/<run>/`);
+  - engine annotations as one tar per sidecar, `pipeline/data/movehead_cache/<name>.tar`;
+    extract each in place in `pipeline/data/movehead_cache/`;
+  - per-row and analysis files under `pipeline/data/camera/` (`benchmark/`, `perrow/`,
+    `analysis/`);
+  - Go under `go_pipeline/data/`.
+
+  `SHA256SUMS` at the bucket root lists every released file with its SHA-256; check a download
+  with `shasum -a 256 -c SHA256SUMS`. Files that hold per-player or per-row data are in the
+  bucket and not in git. One example is
   `pipeline/data/camera/analysis/style_support_counts.json`, which the style probe and the
-  style figures need.
+  style figures need. What is not released, and why, is in `release/DATA_AVAILABILITY.md`.
 
 Environment: Python 3.12. To install, run `bash pipeline/setup_venv.sh`, which uses
 `pipeline/requirements.txt` and pins Maia-3 to the exact revision used for featurization.

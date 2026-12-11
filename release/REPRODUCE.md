@@ -32,11 +32,34 @@ the submitted version. It is superseded for the camera-ready by the documents be
 
 ## Files that come from the release bucket
 The git repository ships `numbers.json`/`numbers.tex`, the aggregate analysis JSONs, the
-benchmark index metadata and the style checkpoints. Per-row and per-player files are in the
-release bucket (https://matilda-aaai27-release.s3.amazonaws.com/index.html) and go under the
-same paths in `pipeline/data/camera/`. One of them is `analysis/style_support_counts.json`
-(per-player support counts), which `camera/probe_style.py` and `camera/make_style_figures.py`
-read. Others are `benchmark/rows.parquet` and the per-row `perrow/` results.
+benchmark index metadata and the style checkpoints. Everything else that is released is in the
+release bucket (https://matilda-aaai27-release.s3.amazonaws.com/index.html). `SHA256SUMS` at the bucket root lists every file with its
+checksum; a file not listed there is not in the release. Bucket keys mirror the repository
+layout:
+- **Checkpoints:** `runs/<run>/...`. The documents write cluster paths as
+  `$RUN_ROOT/runs/<run>/...`; the bucket key is the same path without `$RUN_ROOT/`. Two sets are
+  not in the bucket: the attention-variant checkpoints `e1_W_s{0,1,2}` (no longer available; their
+  per-row results `perrow/e1attn_s*` are released) and the Maia-3 fine-tune `runs/maia_ft_s0`
+  (it contains Maia-3 weights; per-row results `perrow/maia3ft.parquet` are released).
+- **Engine annotations:** one tar per sidecar, `pipeline/data/movehead_cache/<name>.tar`
+  (for example `sf_sidecar_v8`, `sf_sidecar_m79`, the Lc0 sidecars, and `rp_query_sidecar_v8`,
+  `rp_early_sidecar_v8`, `otb_sidecar_v8` for the replication and over-the-board sets). Extract
+  each in place in `pipeline/data/movehead_cache/`; it unpacks to `<name>/`.
+- **Per-row and analysis files:** under `pipeline/data/camera/`: `benchmark/rows.parquet` and
+  `benchmark/row_extras.parquet`, the per-row results `perrow/*.parquet` with `perrow/models.json`,
+  and the larger analysis files in `analysis/` (row tables such as `search_alloc_rows.parquet`,
+  `search_policy_rows_s*.parquet` and `sa56_*_rows*.parquet`, plus
+  `style_support_counts.json`, which `camera/probe_style.py` and `camera/make_style_figures.py`
+  read, and `m79_prior_check.json`). The sample depth-aware models are at
+  `pipeline/data/sa56/runs/s<s>/depth_model.pt`.
+- **Go:** under `go_pipeline/data/` (see `DATA_AVAILABILITY.md` for what is released for the
+  professional games).
+
+The rows of the two withheld minor accounts are labelled `withheld_1` / `withheld_2`, and their
+game IDs (and those of games against them) are blank in `rows.parquet` and `row_extras.parquet`.
+Per-row files that are not in the bucket: the replication and over-the-board per-row tables
+(`perrow/rp_rows.parquet`, `perrow/otb_*.parquet`) were never produced; those results come from
+`analysis/replication.json` and `analysis/otb.json` in git.
 
 ## Order
 1. `reproduce/benchmark.md`: account re-query, strict masks, corrected Maia-3 inputs, engine

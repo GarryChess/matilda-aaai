@@ -85,7 +85,7 @@ sbatch --job-name=<name> --array=0-<n-1> rebuttal/cluster/cpu.sbatch rebuttal/cl
      ```
      Run it from the manip-pipeline repo.
 
-**Outputs:** `runs/<run>/` on the cluster. Small copies of the style and club checkpoints were pulled to `pipeline/data/camera/ckpt/style_s{s}.pt` and `posthoc_full_s{s}.pt`. All runs are archived in `$ARCHIVE_ROOT/matilda-rebuttal/results_20261205.tar`; the personalization runs postdate that tarball and are still on scratch.
+**Outputs:** `runs/<run>/` on the cluster. The released checkpoints have the bucket key `runs/<run>/...` (`SHA256SUMS` lists them); the attention-variant runs `e1_W_s*` are not among them (no longer available; per-row results `perrow/e1attn_s*` are released). Small copies of the style and club checkpoints were pulled to `pipeline/data/camera/ckpt/style_s{s}.pt` and `posthoc_full_s{s}.pt`. All runs are archived in `$ARCHIVE_ROOT/matilda-rebuttal/results_20261205.tar`; the personalization runs postdate that tarball and are still on scratch.
 
 **Regenerate the paper numbers:** collect the per-row dumps (`numbers_pipeline.md`, `collect_perrow.py`), then run `make_numbers.py main control engines mechanism loelo frontier style`.
 

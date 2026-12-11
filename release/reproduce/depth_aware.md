@@ -70,6 +70,14 @@ on scratch; a home directory's file-count quota is too small for runs of thousan
 
 Only the small JSON summaries are copied to the laptop bundle (`pipeline/data/camera/analysis/`).
 
+**In the release bucket:** paths written `$RUN_ROOT/runs/<run>/...` here have the bucket key
+`runs/<run>/...`. The sample depth-aware models are at
+`pipeline/data/sa56/runs/s<s>/depth_model.pt`, and the full-scale ones at
+`runs/sa56_scale_s<s>/depth_model.pt` and `runs/sa56_deep_s<s>/depth_model.pt`. The row tables
+`sa56_depth_rows_s*.parquet`, `sa56_e2e_rows_s*.parquet` and
+`sa56_depth_{sample,scale,deep}_summary_rows.parquet` are under
+`pipeline/data/camera/analysis/`. The full-scale `eval_<arm>.npz` dumps are not released.
+
 **Regenerate the paper numbers:** `make_numbers.py search_depth sa56_e2e`, then `make_tables.py`. The
 allocation figure is redrawn with `make_figures.py` once the authors decide where it goes.
 

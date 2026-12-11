@@ -27,9 +27,9 @@
    ```
    .venv/bin/python camera/make_player_table.py
    ```
-   - **Profile snapshot:** `data/camera/analysis/top3k_profiles.json`, from Lichess `/api/users`, fetched 2026-12-08.
+   - **Profile snapshot:** `data/camera/analysis/top3k_profiles.json`, from Lichess `/api/users`, fetched 2026-12-08. This file is private and not released, because it holds the account profile dump. To regenerate the table, re-query the accounts from Lichess `/api/users` into a fresh snapshot; the minors stay withheld.
    - **Stated names:** only names the account holder states on their own profile, plus Carlsen's public use of `DrNykterstein`. Informal identifications live in the script's `INFORMAL` dict, with the public basis for each.
-   - **Minors:** accounts listed in `data/camera/analysis/top3k_withhold.json` show "minor\*". Their names have been removed from the snapshot.
+   - **Minors:** accounts listed in `data/camera/analysis/top3k_withhold.json` show "minor\*". Their names have been removed from the snapshot. The withhold list is also private; in the released row tables these accounts appear as `withheld_1` and `withheld_2` (`DATA_AVAILABILITY.md`).
    - **Output:** `paper/shared/tables/cam_top3k_players.tex`. The script asserts that the account and row totals match `numbers.json`.
 4. **Engine-behaviour check:** the `e0g_behav` line in `rebuttal/cluster/runs_e0g.txt`:
    ```

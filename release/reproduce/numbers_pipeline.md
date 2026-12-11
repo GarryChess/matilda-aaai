@@ -19,7 +19,7 @@
    ```
    - `ONLY='<regex>'` refreshes only the matching models and merges `models.json`.
    - The model registry is the dict `R` in the script: final model, no-engine control, base stages, Lc0 zero-shot, attention/MLP, engine pairs, the 2500–2800 pair, style, preservation, club/k-shot (`ph_*`), parent, submitted, Maia-3 fine-tune, closed-form baselines (`bl_*`), Lc0 frontier, and Allie.
-   - Pull `camera/perrow/` to `pipeline/data/camera/perrow/`.
+   - Pull `camera/perrow/` to `pipeline/data/camera/perrow/`. The released copy is in the release bucket under `pipeline/data/camera/perrow/`; run directories `$RUN_ROOT/runs/<run>/` have the bucket key `runs/<run>/`, though only checkpoints are released there, not the per-row dumps.
 2. **Compute the numbers** (laptop, from `pipeline/`):
    ```
    .venv/bin/python camera/make_numbers.py              # all sections

@@ -52,9 +52,10 @@ for the FIDE-to-Lichess rating map. Status: complete (2026-12-09).
    `filt/filter_summary.json` + `positions_summary.json` -> `analysis/otb_data.json`.
 
 **Outputs:** `otb/filt/games.parquet` + `filter_summary.json`; `otb/fide/*.parquet`;
-`otb/linkage/{profiles.json,pairs.parquet,conversion.json}`; (Phase B) per-row parquets pulled to
-`pipeline/data/camera/perrow/otb_*.parquet` and registered in `perrow/models.json`; small JSONs
-in `pipeline/data/camera/analysis/otb_*.json`.
+`otb/linkage/{profiles.json,pairs.parquet,conversion.json}`; the summaries in git,
+`pipeline/data/camera/analysis/otb.json`, `otb_conversion.json` and `otb_data.json`, which are all
+the paper uses. Per-row parquets (`perrow/otb_*.parquet`) were never produced. The Stockfish
+sidecar is in the release bucket as `pipeline/data/movehead_cache/otb_sidecar_v8.tar`.
 
 **Regenerate the paper numbers:** `cd pipeline && .venv/bin/python camera/make_numbers.py otb`
 (`sec_otb` reads the three analysis JSONs into numbers.json `otb`).

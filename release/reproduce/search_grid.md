@@ -20,7 +20,9 @@ budget?
   Maia-3 candidate slots), the movehead cache (`cand_logit` -> each slot's Maia-3 rank),
   `pipeline/data/camera/benchmark/rows.parquet` (copied to `data/sg/benchmark_rows.parquet`).
 - Checkpoints: the final model `$RUN_ROOT/runs/e1w_W_s{0,1,2}/base_3k.pt`; the depth-aware model
-  `data/sa56/runs/s{0,1,2}/depth_model.pt` (or `DEPTH_CKPT` for the full-scale one).
+  `data/sa56/runs/s{0,1,2}/depth_model.pt` (or `DEPTH_CKPT` for the full-scale one). In the release
+  bucket these are `runs/e1w_W_s<s>/base_3k.pt`, `pipeline/data/sa56/runs/s<s>/depth_model.pt` and
+  `runs/sa56_scale_s<s>/depth_model.pt`.
 - Stockfish 17.1 at `$RUN_ROOT/env/sf/17-1/usr/games/stockfish`.
 
 **Steps** (from `$RUN_ROOT/code`; site flags from `SLURM_ACCOUNT`, `PARTITION`, `PREEMPT_COMMENT`)

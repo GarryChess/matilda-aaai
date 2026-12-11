@@ -68,6 +68,9 @@
 - `<split>_m3fix/`
 - `sf_sidecar_v7/`, `sf_sidecar_v8/`
 - `data/camera/benchmark/rows.parquet`. Its sha1 is recorded in `numbers.json` under `_provenance.rows_sha1`.
+  The copy in the release bucket is redacted, so its sha1 is `41bf22e8c290` rather than the
+  `d013066d3e65` recorded for the unredacted file. Only the player/opponent and `game_id` cells of
+  the rows of the two withheld minor accounts differ (`DATA_AVAILABILITY.md`).
 
 All are archived in `$ARCHIVE_ROOT/matilda-rebuttal/derived_data_20261205.tar` and `annotation_20261205.tar` (see `numbers_pipeline.md`).
 

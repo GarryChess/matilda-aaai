@@ -13,7 +13,7 @@ from `paper/arxiv/main.tex`; not in the AAAI supplement). Table `tab:famous10`
 - The FIDE-to-Lichess linked pairs of the over-the-board test (`$RUN_ROOT/otb/linkage/pairs.parquet`,
   see `otb.md`), used to fit the FIDE-standard -> Lichess-blitz map.
 - Frozen checkpoints: `runs/e1w_W_s{0,1,2}/base_3k.pt` (Matilda), `runs/e1w_N_s{0,1,2}/base_3k.pt`
-  (no-engine model), `runs/cam_style_s{0,1,2}/style.pt` (style projection); Maia-3 23M and 79M; Allie
+  (no-engine model), `runs/cam_style_s{0,1,2}/style.pt` (style projection; not in the release bucket, the style vectors are in git as `pipeline/data/camera/ckpt/style_s{0,1,2}.pt`); Maia-3 23M and 79M; Allie
   medium (`env/allie_weights/medium/model_only.pt`, `env/allie_venv`).
 - `analysis/style_support_counts.json` (copied to `$RUN_ROOT/famous/`), the search-allocation row
   tables and costs (see `search_alloc.md`).

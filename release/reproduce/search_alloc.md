@@ -60,7 +60,7 @@ settings. The engine costs are measured, not assumed.
 - `search_alloc_cost.json`
 - `search_alloc_lc0_cost.json`
 
-The row tables (`runs/sa14_sq_*/rows.parquet`, `camera/analysis/search_alloc_rows.parquet`) stay on the cluster scratch and should be archived with the other run outputs.
+The combined row table is in the release bucket at `pipeline/data/camera/analysis/search_alloc_rows.parquet`. The per-run tables (`runs/sa14_sq_*/rows.parquet`) are not in the bucket.
 
 **Regenerate the paper numbers (laptop):**
 ```

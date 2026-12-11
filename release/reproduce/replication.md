@@ -39,7 +39,10 @@ Common sbatch flags (written `$F` below):
 6. Score: `sbatch $F --job-name=rp_score --array=0-5 rebuttal/cluster/cpu.sbatch rebuttal/replication/rp_runs.txt`
    (`train_rb.py MODE=eval`, no training) -> `runs/rp_{W,N}_s{0,1,2}/eval_base_3k_rp_query_rp_sidecar_v8.npz`.
 7. Analyze: `../env/venv/bin/python rebuttal/replication/rp_analyze.py` ->
-   `data/camera/analysis/replication.json` (pulled to the laptop) and `../camera/perrow/rp_rows.parquet`.
+   `data/camera/analysis/replication.json` (pulled to the laptop; in git at
+   `pipeline/data/camera/analysis/replication.json`). The per-row file the script can also write
+   (`../camera/perrow/rp_rows.parquet`) was never produced for the release; the paper's numbers come
+   from `replication.json`.
 
 CPU-hours (sacct, both splits together, 2026-12-08/09): extraction 88, selection 1, Maia-3
 featurization 137, checksums 1, Stockfish tasks 11, Stockfish 3,926, scoring 30, drivers 3, analysis
@@ -66,8 +69,11 @@ leaving 4,833,185 moves. `rp_query/_sha256.json` sha256 prefix `d36bc3d8f1d7cf7b
 `replication.json` sha256 prefix `cf9c4c3c20643c06`. `numbers.json` section `replication`
 strips account names; `make_numbers.py` refuses a partial (non-six-month) file there.
 
-**Outputs:** `replication.json` (laptop `pipeline/data/camera/analysis/`), `rp_rows.parquet`
-(the cluster, release bundle), `rp_query/_sha256.json`, masks + API snapshot.
+**Outputs:** `replication.json` (in git, `pipeline/data/camera/analysis/`; also
+`replication_early.json`), `rp_query/_sha256.json`, masks + API snapshot. The Stockfish sidecars
+are in the release bucket as `pipeline/data/movehead_cache/rp_query_sidecar_v8.tar` and
+`rp_early_sidecar_v8.tar`. There is no per-row replication table (`perrow/rp_rows.parquet` was
+never produced).
 
 **Regenerate the paper numbers:** `.venv/bin/python camera/make_numbers.py replication`,
 `camera/make_tables.py` (writes `cam_replication.tex`), copy `numbers.tex` to `paper/aaai/`.

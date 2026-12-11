@@ -64,6 +64,11 @@ Collected with `camera/collect_perrow.py` (`ONLY="m79.*"`) into `pipeline/data/c
 m79_s*.parquet`, `m79_noengine_s*.parquet` (registered in `perrow/models.json`; `nll_m3` = the 79M
 prior); the prior check is saved as `pipeline/data/camera/analysis/m79_prior_check.json`.
 
+In the release bucket the checkpoints are `runs/m79_{W,N}_s{0,1,2}/{base_hi,base_3k}.pt` and the
+parent `runs/m79_P2/base_h8_tc79.pt` (bucket key = the cluster path without `$RUN_ROOT/`); the
+79M sidecar is `pipeline/data/movehead_cache/sf_sidecar_m79.tar`, and the prior check
+`pipeline/data/camera/analysis/m79_prior_check.json`. The `eval_*.npz` dumps are not released.
+
 **Regenerate the paper numbers:** `.venv/bin/python camera/make_numbers.py m79`,
 `.venv/bin/python camera/make_tables.py` (writes `cam_m79.tex`).
 

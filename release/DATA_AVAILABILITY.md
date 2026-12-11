@@ -4,9 +4,13 @@ This release contains everything needed to check every number in the paper:
 - the benchmark index (rows, players, splits and filter flags);
 - the strict account list;
 - the engine annotations;
-- the trained checkpoints;
+- the trained checkpoints, with two exceptions listed below;
 - per-row results;
 - the scripts that rebuild everything else.
+
+Files too large for git are in the release bucket
+(https://matilda-aaai27-release.s3.amazonaws.com/index.html). Its `SHA256SUMS` lists every
+file; `REPRODUCE.md` ("Files that come from the release bucket") describes the layout.
 
 A few inputs are left out on purpose. Each is listed below with the reason and how to get it.
 
@@ -16,15 +20,37 @@ The professional Go games (2014–15 and 2025) are GoGoD records, served through
 kifubara.app public API. GoGoD is a commercially licensed collection, so we do not
 redistribute the game records or full parsed games.
 
-The release includes:
-- game IDs and metadata (players, ranks, events, dates);
-- the per-decision prior and search features;
-- trained checkpoints and per-row results.
+For the amateur KGS games the release is complete: positions, the per-decision prior and
+search features, re-ranker caches, trained checkpoints, aggregates and per-row results.
 
-These are enough to verify every Go number without the games. To rebuild from the games,
-fetch them yourself with `go_pipeline/extract/fetch_pro.py` (kifubara.app API). The scripts
-then select the same games by ID. The amateur KGS records (u-go.net) are freely
-downloadable from their original source.
+For the professional games the release includes only:
+- game IDs and metadata (players, ranks, events, dates);
+- trained checkpoints;
+- aggregate metrics;
+- per-row results without the played move.
+
+Per-decision features for the professional games are not released, because they would let the
+GoGoD games be rebuilt. The per-row results are enough to verify every professional Go number
+without the games. To rebuild from the games, fetch them yourself with
+`go_pipeline/extract/fetch_pro.py` (kifubara.app API). The scripts then select the same games by
+ID. The amateur KGS records (u-go.net) are freely downloadable from their original source.
+
+## Two checkpoint sets are not in the bucket
+
+- The attention-variant checkpoints `e1_W_s{0,1,2}` (the runs behind `perrow/e1attn_s*`) are no
+  longer available. Their per-row results (`perrow/e1attn_s{0,1,2}.parquet`) are released, so the
+  numbers that use them can still be checked.
+- The Maia-3 fine-tune (`runs/maia_ft_s0`) is not redistributed because it contains Maia-3
+  weights. Its per-row results (`perrow/maia3ft.parquet`) are released, and
+  `reproduce/baselines.md` gives the recipe to retrain it.
+
+## Two accounts held by minors are withheld
+
+Two accounts in the benchmark are held by minors. They appear as `withheld_1` and `withheld_2`.
+Their game IDs, and the game IDs of games played against them, are blank in
+`benchmark/rows.parquet` and `benchmark/row_extras.parquet`. For the same reason the 3000+ account profile snapshot (`analysis/top3k_profiles.json`) and
+the withhold list are private and not released. The account table can be regenerated from a fresh
+Lichess re-query, with the minors still withheld (`reproduce/personalization_and_analyses.md`).
 
 ## Famous players' games (arXiv appendix) are not included
 

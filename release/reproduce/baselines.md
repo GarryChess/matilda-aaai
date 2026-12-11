@@ -50,10 +50,11 @@
 
 **Outputs:**
 - `runs/e3b_v8/`
-- `runs/maia_ft_s0/eval_ft_<split>.npz`
+- `runs/maia_ft_s0/eval_ft_<split>.npz` (the fine-tuned checkpoint is not redistributed because it contains Maia-3 weights; its per-row results are released as `perrow/maia3ft.parquet`)
 - `runs/allie/allie_rows.parquet`, `runs/allie_search/search_rows.parquet`
 
 The perrow collector (`numbers_pipeline.md`) turns these into the `bl_*`, `maia3ft`, `allie_policy` and `allie_search` models.
+Of the run outputs, only `runs/e3b_v8/params_sf_sidecar_v8.pt` (the fitted closed-form parameters) is in the release bucket; the per-row results of all four are released as `pipeline/data/camera/perrow/{bl_*,maia3ft,allie_policy,allie_search}.parquet`.
 
 **Regenerate the paper numbers:**
 ```
