@@ -1,0 +1,42 @@
+# Python / environments
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.env
+
+# OS / editor
+.DS_Store
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+paper/aaai/submission/
+paper/arxiv/arxiv_submission_stage/
+paper/arxiv/arxiv.zip
+
+# Large or non-redistributable data (rebuilt by script or fetched from the release bucket)
+*.npz
+*.parquet
+*.pgn
+*.pgn.zst
+*.sgf
+logs/
+pipeline/data/*
+!pipeline/data/camera/
+pipeline/data/camera/*
+!pipeline/data/camera/numbers.json
+!pipeline/data/camera/numbers.tex
+!pipeline/data/camera/analysis/
+!pipeline/data/camera/benchmark/
+pipeline/data/camera/benchmark/*
+!pipeline/data/camera/benchmark/benchmark.json
+!pipeline/data/camera/ckpt/
+go_pipeline/data/*
+!go_pipeline/data/rerank*/
+go_pipeline/data/rerank*/*
+!go_pipeline/data/rerank*/eval/
