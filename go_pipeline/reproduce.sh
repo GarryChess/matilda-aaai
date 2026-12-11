@@ -1,92 +1,61 @@
 #!/usr/bin/env bash
-# Reproduce the Go generalization results. Pulls cached artifacts from Google
-# Cloud Storage so a reviewer can verify without re-running the expensive
-# engine stages. Three modes:
+# Reproduce the Go results (history-aware KataGo prior) from the public release bucket.
 #
-#   bash reproduce.sh verify     # pull trained models + cached features, reproduce the tables/figures (~10 min, no engine)
-#   bash reproduce.sh retrain    # pull cached features, RE-TRAIN the models, reproduce (~40 min, Apple GPU)
-#   bash reproduce.sh scratch    # pull raw games, run EVERYTHING incl. the engine (several hours, needs KataGo)
+#   bash reproduce.sh verify    # download the released Go artifacts, check their SHA-256, re-score the
+#                               # KGS checkpoints and rebuild the paper's Go tables and numbers (no engine)
+#   bash reproduce.sh scratch   # run everything, engine included (KataGo; several hours on one Mac)
 #
-# Optional 2nd arg limits scope: kgs | pro | all (default all).
-# The bucket is PUBLICLY READABLE (no Google account needed): gsutil works
-# anonymously, or fetch over HTTPS from
-#   https://storage.googleapis.com/matilda-aaai-submission-2027/go/...
-# Requires: the ../pipeline/.venv, gsutil, and KataGo on PATH (scratch only).
-set -uo pipefail
+# Release bucket (public, no account needed):
+#   https://matilda-aaai27-release.s3.amazonaws.com/index.html
+# Files keep their repository paths (go_pipeline/data/...), and SHA256SUMS lists every file.
+#
+# Professional (GoGoD) game records are licensed and are NOT redistributed, and neither are the
+# per-decision professional features, from which the games could be rebuilt. For the professional
+# populations the release ships game IDs, metadata, trained checkpoints and per-row results (without
+# the played move), so `verify` checks the published professional numbers from those files. To rerun
+# the professional pipeline, fetch the games yourself (see `scratch` and ../release/DATA_AVAILABILITY.md).
+#
+# Requires: ../pipeline/.venv (bash ../pipeline/setup_venv.sh), curl, and for `scratch` KataGo v1.16.5.
+set -euo pipefail
 cd "$(dirname "$0")"
 PY=../pipeline/.venv/bin/python
-B=gs://matilda-aaai-submission-2027/go
-MODE="${1:-verify}"; SCOPE="${2:-all}"
-G() { gsutil -m -q cp "$@"; }
+URL=https://matilda-aaai27-release.s3.amazonaws.com
+MODE="${1:-verify}"
 
-pull_models()      { mkdir -p data; G "$B/models/humanv0.bin.gz" "$B/models/net_b10.txt.gz" data/; }
-pull_featurized()  { mkdir -p data
-  [ "$SCOPE" != pro ] && G -r "$B/featurized/feat" data/
-  [ "$SCOPE" != kgs ] && G -r "$B/featurized/feat_pro" data/
-  [ "$SCOPE" != kgs ] && G -r "$B/featurized/feat_pro_pre" data/
-  return 0; }
-pull_annotation()  { mkdir -p data/annotate data/annotate_pro data/annotate_pro_pre
-  [ "$SCOPE" != pro ] && G "$B/annotation/annotation_claim.parquet" "$B/annotation/annotation_mid.parquet" data/annotate/
-  [ "$SCOPE" != kgs ] && G "$B/annotation/annotation_pro.parquet" data/annotate_pro/
-  [ "$SCOPE" != kgs ] && G "$B/annotation/annotation_pro_pre.parquet" data/annotate_pro_pre/annotation_pro.parquet
-  return 0; }
-pull_select()      { mkdir -p data/positions data/positions_pro data/positions_pro_pre
-  [ "$SCOPE" != pro ] && G -r "$B/raw/kgs_select_ann/select_ann" data/positions/
-  [ "$SCOPE" != kgs ] && G -r "$B/raw/positions_pro/raw" "$B/raw/positions_pro/select" "$B/raw/positions_pro/meta.parquet" data/positions_pro/
-  [ "$SCOPE" != kgs ] && G -r "$B/raw/positions_pro_pre/raw" "$B/raw/positions_pro_pre/select" "$B/raw/positions_pro_pre/meta.parquet" data/positions_pro_pre/
-  return 0; }
-pull_checkpoints() { mkdir -p data/rerank data/rerank_pro data/rerank_pro_pre
-  [ "$SCOPE" != pro ] && G -r "$B/checkpoints/rerank/checkpoints" data/rerank/
-  [ "$SCOPE" != kgs ] && G -r "$B/checkpoints/rerank_pro/checkpoints" data/rerank_pro/
-  [ "$SCOPE" != kgs ] && G -r "$B/checkpoints/rerank_pro_pre/checkpoints" data/rerank_pro_pre/
-  return 0; }
-# scratch also needs meta.parquet: it keys players by stable ids so the
-# from-scratch split matches the published one exactly.
-pull_pro_sgf()     { mkdir -p data data/positions_pro data/positions_pro_pre
-  G -r "$B/raw/pro_games" "$B/raw/pro_games_pre" data/
-  G "$B/raw/positions_pro/meta.parquet" data/positions_pro/
-  G "$B/raw/positions_pro_pre/meta.parquet" data/positions_pro_pre/; }
-
-build_caches() {
-  [ "$SCOPE" != pro ] && $PY train/build_rerank_cache.py --dataset kgs
-  [ "$SCOPE" != kgs ] && $PY train/build_rerank_cache.py --dataset pro
-  [ "$SCOPE" != kgs ] && $PY train/build_rerank_cache.py --dataset pro --suffix _pre
-  return 0; }
-eval_caches() {
-  for c in $([ "$SCOPE" != pro ] && echo data/rerank; [ "$SCOPE" != kgs ] && echo data/rerank_pro; [ "$SCOPE" != kgs ] && [ -d data/rerank_pro_pre ] && echo data/rerank_pro_pre); do
-    $PY eval/eval_rerank.py --cache "$c"
-    $PY eval/compute_metrics.py --cache "$c"
-    $PY eval/robustness_disjoint.py --cache "$c"
-    case "$c" in data/rerank_pro*) $PY eval/eval_decomp.py --cache "$c";; esac
-    $PY figures/make_figures.py "$c"
-  done
-  # paper-facing tables + the cross-run figure (write into ../paper/shared/)
-  $PY tools/make_paper_tables.py
-  $PY figures/make_combined.py; }
+pull_release() {
+  echo ">> downloading the Go files listed in SHA256SUMS ..."
+  local sums; sums=$(mktemp)
+  curl -fsS "$URL/SHA256SUMS" | grep '  go_pipeline/' > "$sums"
+  ( cd .. && while read -r sha path; do
+      if [ -f "$path" ] && [ "$(shasum -a 256 "$path" | cut -d' ' -f1)" = "$sha" ]; then continue; fi
+      mkdir -p "$(dirname "$path")"
+      curl -fsS -o "$path" "$URL/$path"
+    done < "$sums"
+    echo ">> checking SHA-256 ..."; shasum -a 256 -c --quiet "$sums" )
+  rm -f "$sums"
+}
 
 case "$MODE" in
   verify)
-    echo ">> pulling cached features + engine annotations + trained checkpoints ..."
-    pull_featurized; pull_annotation; pull_select; pull_checkpoints
-    echo ">> assembling the training cache from cached data (no engine calls) ..."
-    build_caches
-    echo ">> scoring the trained checkpoints -> tables + figures ..."
-    eval_caches
-    ;;
-  retrain)
-    echo ">> pulling cached features + engine annotations (no checkpoints) ..."
-    pull_featurized; pull_annotation; pull_select
-    echo ">> re-training the models from the cached features ..."
-    [ "$SCOPE" != pro ] && EPOCHS_BASE=4 EPOCHS_STYLE=4 bash run_experiments.sh
-    [ "$SCOPE" != kgs ] && bash run_rerank_pro.sh
-    [ "$SCOPE" != kgs ] && TAG=_pre bash run_rerank_pro.sh
+    pull_release
+    echo ">> re-scoring the KGS checkpoints from the released features and cache ..."
+    $PY eval/eval_rerank.py --cache data/rerank_hist
+    $PY eval/compute_metrics.py --cache data/rerank_hist
+    $PY eval/robustness_disjoint.py --cache data/rerank_hist
+    echo ">> rebuilding the paper's Go tables, figures and numbers ..."
+    $PY tools/make_paper_tables.py --hist
+    $PY figures/make_combined.py --hist
+    ( cd ../pipeline && .venv/bin/python camera/make_numbers.py go )
     ;;
   scratch)
-    echo ">> pulling models + raw professional games, then running the FULL pipeline (engine included) ..."
-    pull_models
-    [ "$SCOPE" != kgs ] && { pull_pro_sgf; bash run_pro.sh; TAG=_pre MIN_YEAR=2005 MAX_PROYEAR=2015 bash run_pro.sh; }
-    [ "$SCOPE" != pro ] && echo "  (KGS from scratch: run  extract/fetch_kgs.py -> run_part0.sh -> run_experiments.sh ; see REPRODUCE.md)"
+    echo ">> KGS amateurs: fetch the u-go.net records (extract/fetch_kgs.py), then:"
+    echo "     caffeinate -i bash run_kgs_hist.sh"
+    echo ">> Professionals: fetch the GoGoD records yourself with extract/fetch_pro.py (kifubara.app API;"
+    echo "   licensed, not redistributed). The game IDs in data/positions_pro{,_pre}/meta.parquet from the"
+    echo "   release select the same games. Then:"
+    echo "     bash run_hist.sh"
+    echo ">> Steps, costs and checks: ../release/reproduce/go.md"
     ;;
-  *) echo "usage: bash reproduce.sh {verify|retrain|scratch} [kgs|pro|all]"; exit 1;;
+  *) echo "usage: bash reproduce.sh {verify|scratch}"; exit 1;;
 esac
-echo ">> done ($MODE). metrics: data/rerank*/eval/metrics.json ; figures: figures/ and figures/pro/"
+echo ">> done ($MODE)"

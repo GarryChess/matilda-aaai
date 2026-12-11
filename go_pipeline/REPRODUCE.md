@@ -1,5 +1,11 @@
 # Reproducing the Go result
 
+> **Camera-ready note.** This file describes the July submission pipeline. The camera-ready Go
+> results use the history-aware KataGo prior: run `bash reproduce.sh verify` (downloads from the
+> public release bucket, https://matilda-aaai27-release.s3.amazonaws.com/index.html) and see
+> `../release/reproduce/go.md`. The July Google Cloud mirror is no longer public. Professional
+> (GoGoD) game records are licensed and not redistributed; fetch them with `extract/fetch_pro.py`.
+
 Claims being verified: re-ranking a frozen human-move predictor with search
 evidence predicts strong human Go play better than the predictor alone — and the
 gain appears specifically for professionals (pre-AI and AI-era alike), not
@@ -11,9 +17,9 @@ so you can check the numbers without re-running the slow engine steps.
 ## Setup
 
 - Use the repo Python env: `../pipeline/.venv`.
-- Cached data: `gs://matilda-aaai-submission-2027/go/` — **publicly readable, no
-  Google account needed.** `gsutil` works anonymously; individual files are also
-  plain HTTPS at `https://storage.googleapis.com/matilda-aaai-submission-2027/go/...`.
+- Cached data: the public release bucket,
+  https://matilda-aaai27-release.s3.amazonaws.com/index.html (files keep their repository paths;
+  `SHA256SUMS` lists them). No account needed.
 - KataGo v1.16.5 on your PATH — **only** needed for the "from scratch" run.
 - Run every command below from the `go_pipeline/` directory.
 
@@ -107,7 +113,7 @@ hours of engine time).
 
 ## Cached artifacts
 
-`gs://matilda-aaai-submission-2027/go/`
+July layout, no longer public; the camera-ready files are listed in the release bucket's index.
 
 | Folder | Contents | Skips |
 |---|---|---|
