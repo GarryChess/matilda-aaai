@@ -1,0 +1,52 @@
+% Replication on June--November 2026 games (generated numbers via \NReplication... macros)
+\subsection{Replication on later games}\label{app:replication}
+The benchmark's evaluation window ends in May 2026. To test the frozen camera-ready models on
+games that did not exist when they were trained, we rebuilt the evaluation set from the next six
+monthly Lichess dumps (June--November 2026). Extraction was unchanged. Selection used the main
+benchmark's two rules: the $2500+$ pool's per-player caps and game-phase quotas, scaled to six
+months, and every $2800+$ move from players with at least 100 such moves. We dropped any
+(player, position, move) triple that also appears in a training split. Every account was
+re-checked against Lichess on 9 December 2026 with the strict rule (bot, terms-of-service flag,
+closed or missing): $\NReplicationAccountsAccountsExcluded$ of $\NReplicationAccountsAccounts$
+accounts were excluded, removing
+$\NReplicationAccountsRowsExcluded$ of the $\NReplicationManifestRows$ selected moves.
+Each model was scored exactly as trained, with no refitting: three seeds of \textsc{Matilda}, three
+seeds of the model trained without engine features, and Maia-3. Engine features came from
+Stockfish~17.1 at depth $14$ on Maia-3's top $16$ candidates, as in the main benchmark.
+
+Table~\ref{tab:replication} shows that the result holds. Below $3000$ the gains are the same as on
+the benchmark or larger: $2800+$ gives $\NReplicationBlitzMatildaTwoEightZeroZeroGain\%$ against
+$\NMainBlitzTwoEightZeroZeroGain\%$ on the benchmark, and 2500--2800 rises from
+$\NMainBlitzTwoFiveZeroZeroTwoEightZeroZeroGain\%$ to
+$\NReplicationBlitzMatildaTwoFiveZeroZeroTwoEightZeroZeroGain\%$. The gain still grows with rating
+(2800--2900: $\NReplicationBlitzMatildaTwoEightZeroZeroTwoNineZeroZeroGain\%$; 2900--3000:
+$\NReplicationBlitzMatildaTwoNineZeroZeroThreeZeroZeroZeroGain\%$). The model trained without engine
+features gains only $\NReplicationBlitzNoengineTwoEightZeroZeroGain\%$ at $2800+$, so the engine
+features account for most of the improvement
+($\NReplicationBlitzEngineMarginalTwoEightZeroZeroGain\%$ over that model). Players with no rows in
+any training split show the same pattern ($\NReplicationBlitzUnseenMatildaTwoEightZeroZeroGain\%$ at
+$2800+$, $\NReplicationBlitzUnseenMatildaTwoEightZeroZeroPlayers$ players), as do titled players
+($\NReplicationBlitzTitledMatildaTwoEightZeroZeroGain\%$). Top-1 accuracy at $2800+$ rises from
+$\NReplicationBlitzTopOneTwoEightZeroZeroMThree\%$ to $\NReplicationBlitzTopOneTwoEightZeroZeroModel\%$.
+The three seeds agree within $0.03$ points at $2800+$.
+
+The $3000+$ band is small in the later games. After the account filter only
+$\NReplicationBlitzMatildaThreeZeroZeroZeroPlayers$ accounts and
+$\NReplicationBlitzMatildaThreeZeroZeroZeroN$ blitz moves remain, because almost all
+$3000+$-rated activity in these months comes from bots and closed accounts. The gain there is
+$\NReplicationBlitzMatildaThreeZeroZeroZeroGain\%$ $\NReplicationBlitzMatildaThreeZeroZeroZeroCi$.
+That is lower than the benchmark's $\NMainBlitzThreeZeroZeroZeroGain\%$, but it is still the largest
+gain of any band. The three most active accounts contribute
+$\NReplicationTopThreeKConcentrationTopThreeRowShare\%$ of those moves; the other accounts give
+$\NReplicationTopThreeKConcentrationRestGain\%$, and titled accounts alone give
+$\NReplicationTopThreeKConcentrationTitledGain\%$.
+
+\begin{table}[htbp]
+\centering
+\caption{Blitz NLL reduction relative to Maia-3 (\%, with $95\%$ player-bootstrap CI) on the main
+benchmark and on games from June--November 2026, scored with the frozen camera-ready models.
+Engine marginal is the reduction relative to the model trained without engine features. Unseen
+players have no rows in any training split.}
+\label{tab:replication}
+{\small\input{tables/cam_replication}}
+\end{table}

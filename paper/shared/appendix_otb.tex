@@ -1,0 +1,42 @@
+% Over-the-board games (supplement). Numbers: numbers.json `otb` (camera/make_numbers.py sec_otb).
+\subsection{Over-the-board games}\label{app:otb}
+\textbf{Data.} The Lichess broadcast database relays over-the-board events with clock times on
+every move. From its monthly files for 2024-01 to 2026-11 we keep standard games with both FIDE IDs,
+a clock on every ply and at least 20 plies, classify the time control from the clocks (base
+$+\,40\times$increment: blitz below $480$\,s, rapid up to $1{,}800$\,s), and drop repeated
+broadcasts of the same game. Decisions are the moves of players rated FIDE $2400+$ on the game
+month's official rapid or blitz list, from ply $2$ on:
+$\NOtbScoresOtbBlitzZeroRows$ blitz decisions ($\NOtbScoresOtbBlitzZeroGames$ games,
+$\NOtbScoresOtbBlitzZeroPlayers$ players) and $\NOtbScoresOtbRapidZeroRows$ rapid decisions
+($\NOtbScoresOtbRapidZeroGames$ games, $\NOtbScoresOtbRapidZeroPlayers$ players). Every move is
+human by construction; this is the test the account filter cannot provide.
+
+\textbf{Rating scale.} Maia-3 and \textsc{Matilda} condition on Lichess ratings. Lichess publishes no
+link between FIDE IDs and accounts, so we pair the two only where an account holder states it: the
+profile's real name matches the FIDE record, the Lichess-verified title equals the FIDE title, and a
+stated FIDE rating, if any, lies within $100$ points of it. Over FIDE $2400$--$2900$ a linear fit of
+Lichess blitz on FIDE blitz ($n=\NOtbConversionLichessBlitzVsFideBlitzN$) gives slope
+$\NOtbConversionLichessBlitzVsFideBlitzLinearSlope$ and residual SD
+$\NOtbConversionLichessBlitzVsFideBlitzLinearResidSd$; the paired players reach FIDE blitz
+$\NOtbConversionLichessBlitzVsFideBlitzFideMax$, so the top of the scale is extrapolated. Rapid games
+use the same fit on FIDE rapid ratings. Both players are converted, and the headline uses the fitted
+map; shifting every rating by $\pm100$ and $\pm200$ Lichess points (on a fixed quarter of the games,
+where the fitted map gives $\NOtbScoresOtbBlitzZeroSensSubsetTwoFourZeroZeroMatildaVsMThreeGain\%$ for
+blitz) changes the blitz gain at FIDE $2400+$ to
+$\NOtbScoresOtbBlitzMTwoZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$,
+$\NOtbScoresOtbBlitzMOneZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$,
+$\NOtbScoresOtbBlitzPOneZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$ and
+$\NOtbScoresOtbBlitzPTwoZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$ (offsets $-200$ to $+200$).
+Rapid is more sensitive ($\NOtbScoresOtbRapidMTwoZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$ to
+$\NOtbScoresOtbRapidPTwoZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$) but positive throughout.
+
+\textbf{Results.} \ifstandalonesupplement The main paper's over-the-board table gives\else Table~\ref{tab:otb} gives\fi{} the gains by FIDE band. On blitz the gain rises with
+strength, from $\NOtbScoresOtbBlitzZeroTwoFourZeroZeroTwoFiveZeroZeroMatildaVsMThreeGain\%$ at
+$2400$--$2500$ to $\NOtbScoresOtbBlitzZeroTwoSevenZeroZeroMatildaVsMThreeGain\%$ at $2700+$ -- the
+pattern of the online benchmark -- and the engine marginal accounts for nearly all of it. On rapid,
+where Maia-3 (trained on blitz) fits less well, the gains are larger
+($\NOtbScoresOtbRapidZeroTwoFourZeroZeroMatildaVsMThreeGain\%$
+$\NOtbScoresOtbRapidZeroTwoFourZeroZeroMatildaVsMThreeCi$ at FIDE $2400+$) while the no-engine model
+is slightly worse than Maia-3 ($\NOtbScoresOtbRapidZeroTwoFourZeroZeroNoengineVsMThreeGain\%$).
+Top-1 accuracy rises from $\NOtbScoresOtbBlitzZeroTwoFourZeroZeroTopOneMThree\%$ to
+$\NOtbScoresOtbBlitzZeroTwoFourZeroZeroTopOneMatilda\%$ on blitz.

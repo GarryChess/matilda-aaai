@@ -1,0 +1,254 @@
+\section{The Go generalization: data, protocol, and full results}\label{app:go}
+The main paper's Beyond Chess: Go section reports the headline
+marginals; this appendix carries the full experiment. Everything regenerates from
+\texttt{go\_pipeline/reproduce.sh} (cached engine artifacts are public, so
+the tables and figures reproduce in minutes without an engine).
+
+\subsection{The port}
+The architecture transfers unchanged. The frozen human prior is KataGo's
+human-imitation network \texttt{b18c384nbt-humanv0}
+\citep{katagohumansl,goprior}, conditioned on the mover's rank through
+KataGo's dan-rank profiles (\texttt{rank\_1d}--\texttt{rank\_9d};
+professionals at the top profile) and given the game's move history, as
+in KataGo's own human-imitation configurations; it predicts the move a
+human of that rank would play. The search evidence comes from KataGo's
+\texttt{g170 b10c128} network \citep{katagonetworks} run as a search over
+each position's candidate moves. The re-ranker is the same residual
+design as \textsc{Matilda}: a $0.5$M-parameter network over the prior's
+top candidates whose zero-initialized head reproduces the prior exactly
+before training. Per-candidate search features are the Go analogue of the
+centipawn block: winrate, score lead, lead loss versus the best-scoring
+candidate, search rank, and a search-top-choice flag. As in chess, two
+models are trained on identical data with the same seed, differing only
+in whether the search-feature block is present; their difference -- the
+search marginal -- isolates what the search evidence contributes.
+Personalization is the same per-player embedding mechanism.
+
+\subsection{Data and split}
+\textbf{Amateurs (KGS).} u-go.net game records \citep{ugokgs}, 2005--2015:
+ranked games (KGS's rated equivalent) on the full 19$\times$19 board,
+even -- neither side receives the handicap stones that compensate a rank
+gap -- in two bands: $5$--$6$
+dan and $7$ dan$+$. The window ends before the 2016 AlphaGo match
+\citep{masteringgo}, so amateur play here predates engine influence.
+Players contribute $7$--$8$ training games on average (at most $65$).
+\textbf{Professionals.} Official tournament games from kifubara.app
+(GoGoD records) \citep{gogod,kifubara}: $5{,}000$ games played in 2025
+(AI era) and $5{,}000$ played in 2014--15 (pre-AI) -- two batches roughly
+ten years apart, cleanly on either side of the 2016 AlphaGo--Lee
+Sedol match. Per-player
+temporal selection keeps $120$ players (AI era) and $121$ (pre-AI) with
+three training games each ($\sim$$330$ training decisions per player):
+$40{,}142$ training and $13{,}625$ evaluation decisions in the AI-era
+batch, $40{,}101$ and $13{,}158$ pre-AI.
+
+\textbf{Move history.} The submitted version queried the prior without
+the moves that led to the position. Supplying them, as KataGo's
+human-imitation configurations do, makes the prior
+$\NGoProTwoZeroTwoFiveSummaryNewPriorVsOldPriorPct\%$ (2025) and
+$\NGoProTwoZeroOneFourSummaryNewPriorVsOldPriorPct\%$ (2014--15) better in
+NLL on the professional rows. Every Go number here uses the
+history-aware prior; the models were retrained on it (the same rows,
+hyperparameters and three seeds), and the search annotations of candidates
+that remain in the prior's top-$16$ were reused, since each candidate is
+searched on its own.
+
+\subsection{Results}
+Table~\ref{tab:gobands} is the full version of the main paper's Go
+figure. The with-search model beats the prior everywhere -- but so does
+the no-search control; the seed-paired difference is what separates the
+populations. The search marginal is near $0$ for both amateur bands
+($\NGoKgsMetricsEngineMarginalMidMarginal\%$
+$\NGoKgsMetricsEngineMarginalMidMarginalCi$ at $5$--$6$ dan and
+$\NGoKgsMetricsEngineMarginalClaimMarginal\%$
+$\NGoKgsMetricsEngineMarginalClaimMarginalCi$ at $7$ dan$+$, seed $0$; means over
+three seeds $\NGoKgsDerivedMidSeedMeanMarginal\%$ and
+$\NGoKgsDerivedClaimSeedMeanMarginal\%$, two of the three $5$--$6$ dan seeds
+small but significantly positive) and
+clearly positive for both professional eras:
+$\NGoProTwoZeroTwoFiveMetricsEngineMarginalProMarginal\%$
+$\NGoProTwoZeroTwoFiveMetricsEngineMarginalProMarginalCi$ in 2025 and
+$\NGoProTwoZeroOneFourMetricsEngineMarginalProMarginal\%$
+$\NGoProTwoZeroOneFourMetricsEngineMarginalProMarginalCi$ in 2014--15 (seed
+$0$; means over three seeds $\NGoProTwoZeroTwoFiveDerivedSeedMeanMarginal\%$
+and $\NGoProTwoZeroOneFourDerivedSeedMeanMarginal\%$). It is smaller than
+over the submitted, history-free prior ($+2.22\%$ and $+1.82\%$): part of
+what search supplied there, the move history supplies. The era contrast --
+the protocol-matched comparison this experiment was designed around -- is
+null. Professional convergence on
+search-approved moves is not an engine-era phenomenon; what the search
+evidence prices is professional skill itself, which the amateur bands,
+even at $7$ dan, do not reach.
+Figure~\ref{fig:gorankcond} and Figure~\ref{fig:goply} give the same
+qualitative breakdowns as the chess appendix: the gain concentrates on
+decisions where the prior's ranking was wrong, and grows through the
+game rather than living in memorized openings. The payoff concentrating
+on a few top candidates mirrors de Groot's account of expert
+investigation -- deep verification of only a handful of candidate moves
+\citep{degroot1965thought} -- now reproduced in a second game.
+
+\begin{table}[htbp]
+\centering
+\caption{Go populations: evaluation size, the frozen prior's absolute
+performance, the with-search model's gain, and the seed-paired search
+marginal ($95\%$ player-stratified bootstrap CIs, 2000 resamples).}
+\label{tab:gobands}
+{\small\setlength{\tabcolsep}{3pt}\input{tables/go_bands}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/go_rank_conditioning}
+\caption{Go professionals (AI era): re-ranking pays where the prior's
+rank of the played move was wrong -- the chess pattern reproduced.}
+\label{fig:gorankcond}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/go_ply_curves}
+\caption{Go professionals (AI era): search-evidence gain by game phase.}
+\label{fig:goply}
+\end{figure}
+
+\subsection{KataGo's human-imitating search}
+KataGo also offers its own way to add search to the human network: its
+human-imitation configuration blends the human policy into the tree
+search. We ran that configuration as distributed on every professional
+evaluation position and scored its root visit distribution as a
+prediction. It is worse than the human network inside it, by
+$\NGoProTwoZeroTwoFiveDerivedBlendLossVsOwnNetPct\%$
+(2025) and
+$\NGoProTwoZeroOneFourDerivedBlendLossVsOwnNetPct\%$
+(2014--15) in NLL, while slightly raising top-$1$ accuracy: the search
+sharpens the distribution toward its choice. The with-search re-ranker
+beats the blend by
+$\NGoProTwoZeroTwoFiveSummaryHumanBlendKatagoDefaultDiffsEngVsHbVisitsNllReductionPct\%$
+$\NGoProTwoZeroTwoFiveSummaryHumanBlendKatagoDefaultDiffsEngVsHbVisitsNllReductionCiNineFive$
+and
+$\NGoProTwoZeroOneFourSummaryHumanBlendKatagoDefaultDiffsEngVsHbVisitsNllReductionPct\%$
+$\NGoProTwoZeroOneFourSummaryHumanBlendKatagoDefaultDiffsEngVsHbVisitsNllReductionCiNineFive$,
+and the blend's own human network by
+$\NGoProTwoZeroTwoFiveSummaryHumanBlendKatagoDefaultDiffsEngVsHbPriorNllReductionPct\%$
+and $\NGoProTwoZeroOneFourSummaryHumanBlendKatagoDefaultDiffsEngVsHbPriorNllReductionPct\%$.
+The distributed configuration averages two board symmetries, so its human
+network's output is close to, but not identical with, our one-symmetry
+prior.
+
+\subsection{Mechanism slices}
+Table~\ref{tab:godecomp} repeats the chess mechanism decomposition
+(qualitative-breakdowns appendix) on the AI-era professional rows:
+the marginal split by whether the mover played the search's top choice
+and whether the prior's own top choice was refuted (here: loses
+$\geq$$1$ point of score lead against the best candidate). The chess
+pattern reproduces exactly: the whole marginal is carried by rows where
+the mover played the search's choice, largest where the prior's choice
+was refuted, and negative on deviation rows. Professionals do avoid the
+prior's refuted top choice --
+$\NGoProTwoZeroTwoFiveDerivedAvoidRefutedPct\%$ of the time versus a
+$\NGoProTwoZeroTwoFiveDerivedAvoidNotPct\%$ baseline -- but they overwhelmingly avoid it by playing the search's
+move, so the correction and the alignment bet are the same update
+(Figure~\ref{fig:goenginesplit}). The pre-AI decomposition matches
+slice for slice
+($\NGoProTwoZeroOneFourSummaryDecompLeadLossOneZeroAgreeRefutedMarginalPct\%$
+on refuted-agreement rows, negative on both
+deviation slices): the mechanism, like the marginal, does not depend on
+the era.
+
+\begin{table}[htbp]
+\centering
+\caption{AI-era professional rows: the search marginal by mechanism
+slice (prior's top choice refuted $=$ $\geq$$1$ point of score-lead loss
+versus the best candidate). Shares are of the total NLL reduction; the
+negative slices make the positive shares exceed one.}
+\label{tab:godecomp}
+{\small\setlength{\tabcolsep}{3pt}\input{tables/go_decomp}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/go_engine_split}
+\caption{Go professionals (AI era): gain split by played-move agreement
+with the search's top choice.}
+\label{fig:goenginesplit}
+\end{figure}
+
+\subsection{Annotation protocol difference (KGS vs professionals)}
+The two amateur bands and the professional bands were not annotated
+identically. The KGS bands used a single $100$-visit search per position
+shared across the prior's top-$24$ candidates, so only the candidates the
+search chose to visit receive statistics -- $35\%$ of candidates,
+ranked by visit share. The professional bands used per-candidate search:
+each of the prior's top-$16$ candidates searched separately at $150$
+visits, so every candidate is fully scored and ranked by score lead. The
+amateur-versus-professional contrast is therefore not
+annotation-matched; the clean, same-protocol comparison in this paper is
+\emph{pre-AI versus AI-era professionals}, which differ only in the era
+of the games. A second caveat cuts the same way: amateurs who calculate
+explicitly only in rare, sharp positions could hide a small real effect
+inside the tight $\sim$$0$ intervals -- a marginal confined to a few
+percent of decisions would be invisible at this scale. The amateur null
+is therefore best read as no measurable marginal under this protocol
+and budget, not as proof of absence.
+
+\subsection{Personalization}
+Per-player embeddings add nothing for professionals
+($\NGoProTwoZeroTwoFiveDerivedProIdentityPct\%$ identity marginal in 2025,
+$\NGoProTwoZeroOneFourDerivedProIdentityPct\%$ in 2014--15, personal
+versus generic on the same rows). This null is
+budget-limited -- three training games per player is far below the
+chess experiments' per-player history -- so it is not evidence against
+personalization as such. The stronger null is KGS, where players
+contribute several times more games and the identity marginal is still
+$\sim$$0$ ($\NGoKgsDerivedClaimIdentityPct\%$ at $7$ dan$+$,
+$\NGoKgsDerivedMidIdentityPct\%$ at $5$--$6$ dan): under
+this protocol, Go style does not measurably separate from Go strength.
+
+\subsection{Game overlap}
+The split is per (player, game): a game can contribute one player's
+moves to training and the opponent's to evaluation. Re-scoring only
+evaluation games never seen in training
+($\NGoProTwoZeroTwoFiveSummaryRobustnessDisjointProGameDisjointN$ of
+$\NGoProTwoZeroTwoFiveSummaryRobustnessDisjointProAllN$ AI-era and
+$\NGoProTwoZeroOneFourSummaryRobustnessDisjointProGameDisjointN$ of
+$\NGoProTwoZeroOneFourSummaryRobustnessDisjointProAllN$ pre-AI professional
+rows; $\NGoKgsRobustnessDisjointClaimGameDisjointN$ of
+$\NGoKgsRobustnessDisjointClaimAllN$ and
+$\NGoKgsRobustnessDisjointMidGameDisjointN$ of
+$\NGoKgsRobustnessDisjointMidAllN$ for the amateur bands) leaves the
+conclusions unchanged: the professional marginals hold at
+$\NGoProTwoZeroTwoFiveSummaryRobustnessDisjointProGameDisjointMarginal\%$
+$\NGoProTwoZeroTwoFiveSummaryRobustnessDisjointProGameDisjointMarginalCi$
+(2025) and
+$\NGoProTwoZeroOneFourSummaryRobustnessDisjointProGameDisjointMarginal\%$
+$\NGoProTwoZeroOneFourSummaryRobustnessDisjointProGameDisjointMarginalCi$
+(2014--15), and the amateur marginals stay small
+($\NGoKgsRobustnessDisjointClaimGameDisjointMarginal\%$
+$\NGoKgsRobustnessDisjointClaimGameDisjointMarginalCi$ and
+$\NGoKgsRobustnessDisjointMidGameDisjointMarginal\%$
+$\NGoKgsRobustnessDisjointMidGameDisjointMarginalCi$). The headline comparison is additionally immune by
+design: both models of a seed-paired pair share identical training data,
+so their difference cancels any overlap effect.
+
+\subsection{Training and hardware}
+Every Go model trains for $4$ epochs with AdamW (learning rate
+$3{\times}10^{-4}$, weight decay $10^{-4}$); each seed-paired pair
+shares its seed ($0$, $1$, $2$) for initialization, data order, and
+schedule. The
+personalization stage trains only the embedding table and projection,
+$4$ epochs at learning rate $10^{-3}$. All stages run on a single Apple
+Silicon machine -- PyTorch on the MPS backend for training and scoring,
+KataGo v1.16.5 for the featurization and search stages.
+
+\subsection{Reproduction}
+Cached artifacts (per-decision features, per-candidate annotations, trained
+checkpoints, professional game IDs) are publicly readable at
+\url{https://matilda-aaai27-release.s3.amazonaws.com/index.html} (Go section).
+The professional game records themselves are GoGoD-licensed and not
+redistributed; the release's data-availability note explains how to fetch
+them. From the repository, \texttt{bash go\_pipeline/reproduce.sh verify}
+recomputes every number and figure in this appendix in about ten
+minutes without an engine; \texttt{retrain} and \texttt{scratch} modes
+re-train the models or re-run the engine stages. Search annotation
+samples a board symmetry per query, so from-scratch numbers match cached
+ones to about two decimals; feature extraction is exact.

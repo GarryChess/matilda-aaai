@@ -1,0 +1,243 @@
+\section{Where the gains live: qualitative breakdowns}\label{app:quali}
+Every result here is a slice of the same per-row evaluations as the main
+tables (blitz decisions of the clean benchmark, \textsc{Matilda} averaged over
+three seeds, $95\%$ player-bootstrap CIs). Move tags come from one audited
+tagging pass over (position, played move) with python-chess semantics
+\citep{pythonchess}; sacrifice is deliberately untagged, since whether
+material offered is given up or won back by force depends on search depth
+and cannot be decided from the position and move alone.
+
+\subsection{Game phase and ply} \textsc{Matilda}'s gains grow through the
+opening into the middlegame and stay there (Figure~\ref{fig:plycurves}):
+at $2800+$, $\NBreakdownsPlyOneOneZeroTwoEightZeroZeroGain\%$ in plies $2$--$9$
+and $\NBreakdownsPlyFourZeroSixZeroTwoEightZeroZeroGain\%$ in plies $40$--$59$;
+below $2800$ the opening gain is near zero, where Maia-3 is strongest.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/cam_ply_curves}
+\caption{Gain over Maia-3 by ply bucket, $2500$--$2800$ and $2800+$, with
+player-bootstrap bands.}
+\label{fig:plycurves}
+\end{figure}
+
+\subsection{Conditioning on the prior's rank} Bucketing by the played move's
+rank in Maia-3's candidate list (Table~\ref{tab:rankcond},
+Figure~\ref{fig:rankcond}): below $2800$, where Maia-3 is in its domain,
+re-ranking slightly hurts when the prior was already right (rank $1$) and
+helps when it was not; at $2800+$ it helps at every rank, most at rank $2$.
+Rows whose played move lies outside the top-$16$ still gain: with no
+residual on the played move itself, the gain comes from demoting wrong
+candidates under the full-vocabulary normalization.
+
+\begin{table}[htbp]
+\centering
+\caption{Gain over Maia-3 (\%) by the played move's rank in Maia-3's
+candidate list.}
+\label{tab:rankcond}
+\input{tables/cam_rankcond}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/cam_rank_conditioning}
+\caption{Gain by the played move's rank in Maia-3's candidate list.}
+\label{fig:rankcond}
+\end{figure}
+
+\subsection{Move classes} \textsc{Matilda} is strongest on tactically pointed
+moves (Table~\ref{tab:movecls}, Figure~\ref{fig:movecls}): knight threats
+and forks, knight defenses and checks gain two to three times the band
+average at $2800+$; quiet pawn moves and castling gain about the average.
+Checkmates are rare ($\NBreakdownsMoveClassMateN$ rows) and their interval
+is wide.
+
+\begin{table}[htbp]
+\centering
+\caption{Gain over Maia-3 (\%) by move class (multi-label; python-chess
+definitions in the released tagger, self-checked). CIs at $2800+$.}
+\label{tab:movecls}
+\input{tables/cam_movecls}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/cam_move_classes}
+\caption{Gain by move class at $2800+$ (\textsc{Matilda} vs.\ Maia-3; identity:
+personal vs.\ generic style vector on the same rows).}
+\label{fig:movecls}
+\end{figure}
+
+\subsection{The mechanism}\label{app:mechanism}
+Table~\ref{tab:engdecomp} splits the $2800+$ engine marginal -- the full-scale
+model against its no-engine control -- two ways: did the human play the
+engine's top candidate, and was the prior's own favorite refuted (at least
+$100$ centipawns below the engine's best candidate)? The marginal is carried
+by the rows where the human played the engine's move: $\NMechanismPlayedEnginePriorSoundGain\%$
+when the prior's favorite was sound, $\NMechanismPlayedEnginePriorRefutedGain\%$ when
+it was refuted. Where the human played something else the engine features
+cost $\NMechanismAvoidedEnginePriorSoundGain\%$ and
+$\NMechanismAvoidedEnginePriorRefutedGain\%$. Against Maia-3, the model gains
+$\NMechanismVsMThreePlayedEngineGain\%$ on agreement rows and changes by
+$\NMechanismVsMThreeAvoidedEngineGain\%$ on the others (Figure~\ref{fig:enginesplit}).
+The model therefore bets, calibrated by rating, clock and position, on how
+often strong players converge on the engine's choice, and it pays where they
+do not. It is not only that bet: removing the engine's top move from both
+models' distributions and renormalizing, the engine-conditioned model still
+predicts the remaining choices better than its control
+($\NMechanismRenormalizedDeviationGain\%$ $\NMechanismRenormalizedDeviationCi$), so the
+features also improve the ranking among the other candidates. The same
+decomposition holds for Go professionals (Appendix~\ref{app:go}).
+
+\begin{table}[htbp]
+\centering
+\caption{The $2800+$ engine marginal (\textsc{Matilda} vs.\ the no-engine
+control, \%) by slice: did the human play the engine's top candidate, and was
+the prior's favorite refuted ($\geq$$100$ centipawns)? Shares are of the
+total NLL reduction; negative slices make the positive shares exceed $100$.
+Last row: on the rows where the human played another move, both models with
+the engine's top move removed and renormalized.}
+\label{tab:engdecomp}
+{\small\setlength{\tabcolsep}{3pt}\input{tables/cam_engdecomp}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/cam_engine_split}
+\caption{The engine marginal by slice, with row shares, and the
+renormalized-deviation test ($2800+$).}
+\label{fig:enginesplit}
+\end{figure}
+
+\textbf{Clock.} The total gain over Maia-3 is largest under severe time
+pressure, but the engine's part of it is not (Figure~\ref{fig:clock}): the
+engine marginal is $\NMechanismClockOneZeroSGain\%$ with under ten seconds
+left and $\NMechanismClockSixZeroSGain\%$ with over a minute, while the
+human's agreement with the engine's top move rises from
+$\NMechanismClockOneZeroSAgreement\%$ to $\NMechanismClockSixZeroSAgreement\%$.
+Under time pressure the gain comes from the prior side of the model --
+context, time control and the re-ranking itself; engine evidence helps where
+players have time to calculate.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/cam_clock}
+\caption{Total gain over Maia-3 and the engine marginal by the mover's
+clock ($2800+$).}
+\label{fig:clock}
+\end{figure}
+
+\subsection{Robustness of the aggregate} With at least $50$ evaluation rows
+per player, $\NMainPlayersImprovingTwoEightZeroZeroShare\%$ of the
+$\NMainPlayersImprovingTwoEightZeroZeroPlayers$ players at $2800+$ improve
+individually (median $\NMainPlayersImprovingTwoEightZeroZeroMedianGain\%$),
+all $\NMainPlayersImprovingThreeZeroZeroZeroPlayers$ such players at $3000+$,
+and $\NMainPlayersImprovingTwoFiveZeroZeroTwoEightZeroZeroShare\%$ of the
+$\NMainPlayersImprovingTwoFiveZeroZeroTwoEightZeroZeroPlayers$ players at
+$2500$--$2800$ (median $\NMainPlayersImprovingTwoFiveZeroZeroTwoEightZeroZeroMedianGain\%$).
+Seed spreads are at most $\NMainSeedRangeMaxTwoEightZeroZeroPlus$ points in any
+$2800+$ band and $\NMainSeedRangeMaxThreeZeroZeroZeroPlus$ at $3000+$.
+
+\subsection{Personalization}\label{app:personalization}
+\textbf{Elite players.} The $32$-d style vectors are trained with
+\textsc{Matilda} frozen, on the clean pool and GM-tranche training rows
+(Appendix~\ref{app:checkpoints}); the generic vector (row $0$, trained by
+embedding dropout) is the reference. On the blitz benchmark the personal
+vector adds $\NStyleIdentityBlitzTwoFiveZeroZeroTwoEightZeroZeroGain\%$
+$\NStyleIdentityBlitzTwoFiveZeroZeroTwoEightZeroZeroCi$ at $2500$--$2800$ and
+$\NStyleIdentityBlitzTwoEightZeroZeroGain\%$
+$\NStyleIdentityBlitzTwoEightZeroZeroCi$ at $2800+$, and leaves top-$1$
+accuracy unchanged. The submitted version reported larger identity gains in
+the grandmaster bands ($+1.1$ to $+1.5\%$); among accounts in good standing
+they do not reappear.
+
+\textbf{Rating leakage.} A ridge probe (L2-normalized vectors, $5$-fold
+cross-validation) predicts a player's mean rating from the vector of each of
+the $\NStyleProbeTokenN$ elite players with at least $100$ clean training
+decisions with $R^2{=}\NStyleProbeTokenRTwo$ (shuffled ratings:
+$\NStyleProbeTokenShuffledControl$), and from the post-hoc club vectors with
+$R^2{=}\NStyleProbeClubRTwo$. The space is high-dimensional: the top four
+principal components hold $\NStyleProbeTokenTopFourVar\%$ of the elite
+vectors' variance.
+
+\textbf{Club players.} With \textsc{Matilda} and the style projection
+frozen, new rows fitted for $1000$--$2500$ players on their earlier games
+gain $\NStyleClubIdentityOneZeroZeroZeroTwoFiveZeroZeroGain\%$
+$\NStyleClubIdentityOneZeroZeroZeroTwoFiveZeroZeroCi$ over the generic vector
+on their later games (Table~\ref{tab:club}).
+
+\begin{table}[htbp]
+\centering
+\caption{Post-hoc club vectors: gain of the personal over the generic vector
+(\%, all time controls, three seeds) by rating band.}
+\label{tab:club}
+\input{tables/cam_club}
+\end{table}
+
+\textbf{New players (k-shot).} For players held out from all training, a
+vector fitted on each player's first $k$ decisions and scored on the rest
+changes NLL by $\NStyleKshotZeroOneZeroGain\%$ at $k{=}10$,
+$\NStyleKshotZeroOneZeroZeroGain\%$ at $k{=}100$ and
+$\NStyleKshotZeroFiveZeroZeroGain\%$ at $k{=}500$
+(Figure~\ref{fig:kshot}). Initializing new rows at the $250$-Elo-band
+centroid of the fitted club vectors (Maia4All-style prototypes \citep{tang2025maia4all}; held-out
+players never contribute) removes the small-$k$ cost: $\NStyleKshotProtoZeroGain\%$ before any
+fitting, $\NStyleKshotProtoOneZeroGain\%$ at $k{=}10$,
+$\NStyleKshotProtoOneZeroZeroGain\%$ at $k{=}100$ and
+$\NStyleKshotProtoFiveZeroZeroGain\%$ at $k{=}500$. A fresh vector
+overfits a player's first few dozen decisions; the prototype gives it a
+starting point that is already reasonable for the player's rating.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/cam_kshot}
+\caption{k-shot learning curve on fully held-out players: zero-initialized
+and prototype-initialized vectors, with player-bootstrap intervals.}
+\label{fig:kshot}
+\end{figure}
+
+\textbf{Case studies.} Table~\ref{tab:famous} and Figure~\ref{fig:famous} follow five grandmaster
+accounts whose real-world attribution is public through the stages of the
+recipe, on each account's held-out rows (including the earlier $3000+$
+window, where the personal vector was not scored). Rows are correlated within
+a player; these are illustrations, not population estimates.
+
+\begin{table}[htbp]
+\centering
+\caption{Publicly attributed grandmaster accounts: gain over Maia-3 (\%) of
+the no-engine model, the \textsc{Base} stage and \textsc{Matilda}, and the
+personal vector's gain over the generic vector.}
+\label{tab:famous}
+{\small\setlength{\tabcolsep}{3pt}\input{tables/cam_famous}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/cam_famous}
+\caption{The accounts of Table~\ref{tab:famous}. Left: gain over Maia-3 of
+the no-engine model, the \textsc{Base} stage and \textsc{Matilda} on each
+account's held-out rows ($n$ = rows). Right: their vectors in the $2500+$
+style space shown in the main paper (\ifstandalonesupplement Figure~2\else Figure~\ref{fig:stylespace}\fi; seed $0$). Carlsen's account has
+fewer than $100$ clean training decisions, so it has no trained vector.}
+\label{fig:famous}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Absolute performance across the ladder}
+Table~\ref{tab:e8} reports absolute NLL and top-$1$ accuracy across the
+tested ladder ($1000$--$4000$). Our baseline is consistent with Maia-3's
+published move-matching ($56.6\%$ for the 23M model, aggregated over their
+full ladder; on our $1000$--$2500$ evaluation its top-$1$ is
+$\NLoeloTopOneMThree\%$). Below $2500$ the model has no engine features and
+moves neither metric; at $3000+$ it moves top-$1$ from
+$\NMainBlitzTopOneThreeZeroZeroZeroMThree\%$ to
+$\NMainBlitzTopOneThreeZeroZeroZeroModel\%$.
+
+\begin{table}[htbp]
+\centering
+\caption{Absolute performance on held-out decisions (full legal-move
+scoring; blitz above $2500$, the anonymous evaluation below).}
+\label{tab:e8}
+\input{tables/cam_e8}
+\end{table}

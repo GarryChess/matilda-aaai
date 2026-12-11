@@ -1,0 +1,368 @@
+% References formatted for aaai2027.bst (AAAI Press house style).
+% Conventions: full author names as published, "and"-separated; titles in
+% title case with proper nouns and acronyms brace-protected; conference papers
+% use the inproceedings type with an AAAI-style "Proceedings of ..." booktitle;
+% arXiv-only works use the misc type with eprint and archivePrefix (per the
+% AAAI-27 author kit); software, data and web resources use the misc type with
+% howpublished, year and an access date in note.
+
+% ---------------------------------------------------------------------------
+% Search engines and game-playing systems
+% ---------------------------------------------------------------------------
+
+@article{campbell2002deepblue,
+  author    = {Murray Campbell and Hoane, Jr., A. Joseph and Hsu, Feng-hsiung},
+  title     = {{Deep Blue}},
+  journal   = {Artificial Intelligence},
+  volume    = {134},
+  number    = {1--2},
+  pages     = {57--83},
+  year      = {2002},
+  publisher = {Elsevier},
+  doi       = {10.1016/S0004-3702(01)00129-1}
+}
+
+@article{masteringgo,
+  author    = {David Silver and Aja Huang and Chris J. Maddison and Arthur Guez and
+               Laurent Sifre and George van den Driessche and Julian Schrittwieser and
+               Ioannis Antonoglou and Veda Panneershelvam and Marc Lanctot and
+               Sander Dieleman and Dominik Grewe and John Nham and Nal Kalchbrenner and
+               Ilya Sutskever and Timothy Lillicrap and Madeleine Leach and
+               Koray Kavukcuoglu and Thore Graepel and Demis Hassabis},
+  title     = {Mastering the Game of {Go} with Deep Neural Networks and Tree Search},
+  journal   = {Nature},
+  volume    = {529},
+  number    = {7587},
+  pages     = {484--489},
+  year      = {2016},
+  doi       = {10.1038/nature16961}
+}
+
+@article{silver2017alphazero,
+  author    = {David Silver and Thomas Hubert and Julian Schrittwieser and
+               Ioannis Antonoglou and Matthew Lai and Arthur Guez and Marc Lanctot and
+               Laurent Sifre and Dharshan Kumaran and Thore Graepel and
+               Timothy Lillicrap and Karen Simonyan and Demis Hassabis},
+  title     = {A General Reinforcement Learning Algorithm That Masters Chess, Shogi, and {Go}
+               through Self-Play},
+  journal   = {Science},
+  volume    = {362},
+  number    = {6419},
+  pages     = {1140--1144},
+  year      = {2018},
+  doi       = {10.1126/science.aar6404}
+}
+
+@misc{goprior,
+  author        = {David J. Wu},
+  title         = {Accelerating Self-Play Learning in {Go}},
+  year          = {2019},
+  eprint        = {1902.10565},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/1902.10565}
+}
+
+@misc{monroe2024transformer,
+  author        = {Daniel Monroe and Philip A. Chalmers},
+  title         = {Mastering Chess with a Transformer Model},
+  year          = {2024},
+  eprint        = {2409.12272},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2409.12272}
+}
+
+@inproceedings{ruoss2024grandmaster,
+  author    = {Anian Ruoss and Gr{\'e}goire Del{\'e}tang and Sourabh Medapati and
+               Jordi Grau-Moya and Li Kevin Wenliang and Elliot Catt and John Reid and
+               Cannada A. Lewis and Joel Veness and Tim Genewein},
+  title     = {Amortized Planning with Large-Scale Transformers: A Case Study on Chess},
+  booktitle = {Advances in Neural Information Processing Systems 37 ({NeurIPS} 2024)},
+  pages     = {65765--65790},
+  year      = {2024},
+  publisher = {Curran Associates, Inc.},
+  doi       = {10.52202/079017-2102}
+}
+
+@book{botvinnik1970,
+  author    = {Mikhail M. Botvinnik},
+  title     = {Computers, Chess and Long-Range Planning},
+  year      = {1970},
+  address   = {New York},
+  publisher = {Springer},
+  doi       = {10.1007/978-1-4684-6245-6}
+}
+
+% ---------------------------------------------------------------------------
+% Human move prediction and human-like play
+% ---------------------------------------------------------------------------
+
+@inproceedings{mcilroyyoung2020maia,
+  author    = {Reid McIlroy-Young and Siddhartha Sen and Jon Kleinberg and Ashton Anderson},
+  title     = {Aligning Superhuman {AI} with Human Behavior: Chess as a Model System},
+  booktitle = {Proceedings of the 26th {ACM} {SIGKDD} International Conference on
+               Knowledge Discovery and Data Mining ({KDD} '20)},
+  pages     = {1677--1687},
+  year      = {2020},
+  publisher = {ACM},
+  doi       = {10.1145/3394486.3403219}
+}
+
+@inproceedings{mcilroyyoung2022stylometry,
+  author    = {Reid McIlroy-Young and Yu Wang and Siddhartha Sen and Jon Kleinberg and
+               Ashton Anderson},
+  title     = {Detecting Individual Decision-Making Style: Exploring Behavioral Stylometry
+               in Chess},
+  booktitle = {Advances in Neural Information Processing Systems 34 ({NeurIPS} 2021)},
+  pages     = {24482--24497},
+  year      = {2021},
+  publisher = {Curran Associates, Inc.}
+}
+
+@inproceedings{mcilroyyoung2022individual,
+  author    = {Reid McIlroy-Young and Russell Wang and Siddhartha Sen and Jon Kleinberg and
+               Ashton Anderson},
+  title     = {Learning Models of Individual Behavior in Chess},
+  booktitle = {Proceedings of the 28th {ACM} {SIGKDD} Conference on Knowledge Discovery
+               and Data Mining ({KDD} '22)},
+  pages     = {1253--1263},
+  year      = {2022},
+  publisher = {ACM},
+  doi       = {10.1145/3534678.3539367}
+}
+
+@inproceedings{tang2024maia2,
+  author    = {Zhenwei Tang and Difan Jiao and Reid McIlroy-Young and Jon Kleinberg and
+               Siddhartha Sen and Ashton Anderson},
+  title     = {{Maia-2}: A Unified Model for Human-{AI} Alignment in Chess},
+  booktitle = {Advances in Neural Information Processing Systems 37 ({NeurIPS} 2024)},
+  pages     = {20919--20944},
+  year      = {2024},
+  publisher = {Curran Associates, Inc.},
+  doi       = {10.52202/079017-0659}
+}
+
+@article{tang2025maia4all,
+  author    = {Zhenwei Tang and Difan Jiao and Eric Xue and Reid McIlroy-Young and
+               Jon Kleinberg and Siddhartha Sen and Ashton Anderson},
+  title     = {Learning to Imitate with Less: Efficient Individual Behavior Modeling
+               in Chess},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=iw4kjcw319}
+}
+
+@inproceedings{zhang2025allie,
+  author    = {Yiming Zhang and Athul Paul Jacob and Vivian Lai and Daniel Fried and
+               Daphne Ippolito},
+  title     = {Human-Aligned Chess with a Bit of Search},
+  booktitle = {Proceedings of the Thirteenth International Conference on Learning
+               Representations ({ICLR} 2025)},
+  year      = {2025},
+  publisher = {OpenReview.net},
+  url       = {https://openreview.net/forum?id=bc2H72hGxB}
+}
+
+@inproceedings{maia3chessformer,
+  author    = {Daniel Monroe and George Eilender and Philip Chalmers and Zhenwei Tang and
+               Ashton Anderson},
+  title     = {{Chessformer}: A Unified Architecture for Chess Modeling},
+  booktitle = {Proceedings of the Fourteenth International Conference on Learning
+               Representations ({ICLR} 2026)},
+  year      = {2026},
+  publisher = {OpenReview.net},
+  url       = {https://openreview.net/forum?id=2ltBRzEHyd}
+}
+
+@misc{zhong2025ngram,
+  author        = {Daren Zhong and Dingcheng Huang and Clayton Greenberg},
+  title         = {Predicting Human Chess Moves: An {AI} Assisted Analysis of Chess Games
+                   Using Skill-Group Specific $n$-Gram Language Models},
+  year          = {2025},
+  eprint        = {2512.01880},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2512.01880}
+}
+
+@inproceedings{regan2011intrinsic,
+  author    = {Kenneth W. Regan and Guy McC. Haworth},
+  title     = {Intrinsic Chess Ratings},
+  booktitle = {Proceedings of the Twenty-Fifth {AAAI} Conference on Artificial
+               Intelligence ({AAAI}-11)},
+  pages     = {834--839},
+  year      = {2011},
+  publisher = {AAAI Press},
+  doi       = {10.1609/aaai.v25i1.7951}
+}
+
+@article{anderson2017assessing,
+  author    = {Ashton Anderson and Jon Kleinberg and Sendhil Mullainathan},
+  title     = {Assessing Human Error Against a Benchmark of Perfection},
+  journal   = {{ACM} Transactions on Knowledge Discovery from Data},
+  volume    = {11},
+  number    = {4},
+  pages     = {45:1--45:25},
+  year      = {2017},
+  doi       = {10.1145/3046947}
+}
+
+@inproceedings{jacob2022pikl,
+  author    = {Athul Paul Jacob and David J. Wu and Gabriele Farina and Adam Lerer and
+               Hengyuan Hu and Anton Bakhtin and Jacob Andreas and Noam Brown},
+  title     = {Modeling Strong and Human-Like Gameplay with {KL}-Regularized Search},
+  booktitle = {Proceedings of the 39th International Conference on Machine Learning
+               ({ICML} 2022)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {162},
+  pages     = {9695--9728},
+  year      = {2022},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v162/jacob22a.html}
+}
+
+% ---------------------------------------------------------------------------
+% Cognitive science of chess expertise
+% ---------------------------------------------------------------------------
+
+@book{degroot1965thought,
+  author    = {Adriaan D. de Groot},
+  title     = {Thought and Choice in Chess},
+  edition   = {2nd},
+  year      = {1978},
+  address   = {The Hague},
+  publisher = {Mouton Publishers}
+}
+
+@article{chase1973perception,
+  author    = {William G. Chase and Herbert A. Simon},
+  title     = {Perception in Chess},
+  journal   = {Cognitive Psychology},
+  volume    = {4},
+  number    = {1},
+  pages     = {55--81},
+  year      = {1973},
+  doi       = {10.1016/0010-0285(73)90004-2}
+}
+
+% ---------------------------------------------------------------------------
+% Methods
+% ---------------------------------------------------------------------------
+
+@inproceedings{agarwal2021deep,
+  author    = {Rishabh Agarwal and Max Schwarzer and Pablo Samuel Castro and
+               Aaron Courville and Marc G. Bellemare},
+  title     = {Deep Reinforcement Learning at the Edge of the Statistical Precipice},
+  booktitle = {Advances in Neural Information Processing Systems 34 ({NeurIPS} 2021)},
+  pages     = {29304--29320},
+  year      = {2021},
+  publisher = {Curran Associates, Inc.}
+}
+
+@inproceedings{lee2019settransformer,
+  author    = {Juho Lee and Yoonho Lee and Jungtaek Kim and Adam R. Kosiorek and
+               Seungjin Choi and Yee Whye Teh},
+  title     = {Set Transformer: A Framework for Attention-Based Permutation-Invariant
+               Neural Networks},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning
+               ({ICML} 2019)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {97},
+  pages     = {3744--3753},
+  year      = {2019},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v97/lee19d.html}
+}
+
+% ---------------------------------------------------------------------------
+% Software, data and web resources
+% ---------------------------------------------------------------------------
+
+@misc{stockfish,
+  author       = {{The Stockfish developers}},
+  title        = {Stockfish},
+  howpublished = {\url{https://stockfishchess.org}},
+  year         = {2026},
+  note         = {Accessed: 2026-12-07}
+}
+
+@misc{lc0,
+  author       = {{The LCZero developers}},
+  title        = {{Leela Chess Zero}},
+  howpublished = {\url{https://lczero.org}},
+  year         = {2026},
+  note         = {Accessed: 2026-12-07}
+}
+
+@misc{lichessdb,
+  author       = {{Lichess.org}},
+  title        = {{Lichess} Open Database},
+  howpublished = {\url{https://database.lichess.org}},
+  year         = {2026},
+  note         = {Accessed: 2026-12-07}
+}
+
+@misc{pythonchess,
+  author       = {Niklas Fiekas},
+  title        = {python-chess: A Chess Library for {Python}},
+  howpublished = {\url{https://github.com/niklasf/python-chess}},
+  year         = {2026},
+  note         = {Accessed: 2026-12-07}
+}
+
+@misc{katagohumansl,
+  author       = {David J. Wu},
+  title        = {Human-Like Play and Analysis},
+  howpublished = {{KataGo} release v1.15.0, \url{https://github.com/lightvector/KataGo/releases/tag/v1.15.0}},
+  year         = {2024},
+  note         = {Network \texttt{b18c384nbt-humanv0}. Accessed: 2026-12-07}
+}
+
+@misc{katagonetworks,
+  author       = {David J. Wu},
+  title        = {{KataGo} Neural Network Distributions},
+  howpublished = {\url{https://katagotraining.org/}},
+  year         = {2020},
+  note         = {Network \texttt{g170 b10c128}. Accessed: 2026-12-07}
+}
+
+@misc{ugokgs,
+  author       = {{u-go.net}},
+  title        = {{KGS} 19x19 Game Records},
+  howpublished = {\url{https://u-go.net/gamerecords/}},
+  year         = {2016},
+  note         = {Accessed: 2026-12-07}
+}
+
+@misc{gogod,
+  author       = {T. Mark Hall and John Fairbairn},
+  title        = {Games of {Go} on Disk ({GoGoD})},
+  howpublished = {\url{https://gogodonline.co.uk/}},
+  year         = {2024},
+  note         = {Accessed: 2026-12-07}
+}
+
+@misc{kifubara,
+  author       = {{Kifubara}},
+  title        = {{Kifubara} Professional Game Database},
+  howpublished = {\url{https://kifubara.app/}},
+  year         = {2026},
+  note         = {Accessed: 2026-12-07}
+}
+
+@misc{chesscom2025best,
+  author       = {{ColinStapczynski}},
+  title        = {The 10 Best Chess Players of All Time},
+  howpublished = {Chess.com, \url{https://www.chess.com/article/view/best-chess-players-of-all-time}},
+  year         = {2025},
+  note         = {Updated 2025-12-01. Accessed: 2026-12-09}
+}
+
+@misc{chessgames,
+  author       = {{Chessgames.com}},
+  title        = {Chessgames.com Online Chess Database},
+  howpublished = {\url{https://www.chessgames.com}},
+  year         = {2026},
+  note         = {Accessed: 2026-12-09}
+}

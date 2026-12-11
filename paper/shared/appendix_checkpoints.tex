@@ -1,0 +1,55 @@
+\section{Models Referenced in This Supplement}
+\label{app:checkpoints}
+All models share the main paper's architecture and differ only in training
+data, engine features and starting point. Every trained model has three
+seeds ($0$, $1$, $2$), each seed controlling initialization, shard order and
+batch order; reported numbers use the per-row NLL averaged over the seeds.
+Code names in parentheses match the released checkpoints. All training and
+evaluation rows pass the strict account filter of the main paper (BOT, TOS,
+closed and missing accounts excluded).
+
+\begin{description}\itemsep2pt
+\item[Maia-3 (frozen).] The 23M-parameter Chessformer human-move prior
+\citep{maia3chessformer}, used unmodified throughout; it reads the position,
+the last eight positions, and both players' ratings.
+\item[Engine-free parent (\texttt{base\_h8\_tc}).] The time-control-conditioned
+re-ranker without engine features, trained in an earlier stage on the $2500+$ pool
+and pool remainder. It was trained before the account audit, on rows that
+include excluded accounts; it serves only as the initialization of the models
+below, and on its own it gains $\NBreakdownsParentOnCleanTwoEightZeroZeroGain\%$ over
+Maia-3 at $2800+$ on the clean benchmark.
+\item[\textsc{Matilda} (\texttt{matilda\_s\{0,1,2\}}).] The main paper's model.
+Warm-started from the parent with zero-initialized engine columns, trained
+four epochs on the clean $2500+$ pool, pool remainder, GM tranche and anonymous
+low-Elo training rows (the \textsc{Base} stage), then three epochs on the clean
+$3000+$ tranche with a $10\%$ replay of that mix.
+\item[No-engine model (\texttt{noengine\_s\{0,1,2\}}).] The identical recipe
+from the identical starting point with the five engine features set to zero
+in training and evaluation: the full-scale control.
+\item[Engine-family pairs (\texttt{twin\{A,B,C\}\_s\{0,1,2\}}).] The
+reduced-scale models of the engine-family table: from the parent, three
+epochs on the $2800+$ rows of the pool and its remainder, with no engine
+features (A), Stockfish \citep{stockfish} features (B) or Lc0 \citep{lc0} features (C).
+\item[$2500$--$2800$ pair (\texttt{e6twin\{A,B\}\_s\{0,1,2\}}).] The same
+pair recipe on $2500$--$2800$ rows.
+\item[Attention and MLP comparison (\texttt{e1attn}, \texttt{e1mlp}).] An earlier
+full recipe trained from scratch on the clean data with the first round of
+engine annotations; identical except that \texttt{e1mlp} replaces the two
+attention layers with per-candidate residual MLP blocks of the same width.
+\item[Style vectors (\texttt{style\_s\{0,1,2\}}).] The $32$-d per-player
+embedding table and its zero-initialized projection, trained on the frozen
+\textsc{Matilda} of the same seed over the clean pool and GM-tranche
+training rows (embedding dropout $0.1$ trains the generic row).
+\item[Post-hoc club embeddings and k-shot variants.] New embedding rows for
+$1000$--$2500$ players fitted with \textsc{Matilda} and the style projection
+frozen; the k-shot variants fit on only the first $k$ decisions of fully
+held-out players.
+\item[Baselines.] Closed-form fusions fitted on the same clean training rows,
+Maia-3 fine-tuned on clean $2800+$ data (\texttt{maia3ft}), and Allie
+\citep{zhang2025allie} (Appendix~\ref{app:baselines}).
+\item[Submitted checkpoint.] The model of the submitted version, trained
+before the account audit; re-scored on the clean benchmark for reference only.
+\end{description}
+
+Every checkpoint is released with the camera-ready bundle (Appendix~\ref{app:repro}),
+which also holds every model's per-row evaluation on the benchmark rows.

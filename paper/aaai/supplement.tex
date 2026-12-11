@@ -1,0 +1,47 @@
+% Technical Supplement (AAAI 2027) — self-built PDF, <=10MB.
+% The main paper is self-contained; this carries the extended appendices.
+% Shares source with the arXiv version via ../shared/appendix_*.tex.
+\documentclass[letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,amssymb,xcolor}
+\usepackage[section]{placeins}
+% keep floats near their text: relax the article-class float limits
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{4}\setcounter{totalnumber}{8}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\newcommand{\piKL}{\ensuremath{\pi_{\mathrm{KL}}}}  % Jacob et al. 2022 ("piKL")
+\input{numbers}
+\input{numbers_pending}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+% Standalone supplement: duplicate the main paper's engine-family table so
+% this PDF is self-contained. The combined arXiv build sets this false and
+% keeps only the main text's copy (avoids the tab:engines duplicate label).
+\newif\ifstandalonesupplement
+\standalonesupplementtrue
+\title{Matilda: Engine-Agnostic Search with Human Policy Guidance\\ \large Technical Supplement}
+\author{Jason Carlson\\ New York University\\ \texttt{j.carlson@nyu.edu}}
+\date{}
+\setlength{\intextsep}{16pt plus 4pt minus 2pt}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\begin{document}
+\maketitle
+\noindent The main paper is self-contained; this supplement carries the
+extended results, audits, and reproduction details supporting it.
+\appendix
+\input{../shared/appendix_checkpoints}
+\input{../shared/appendix_quali}
+\input{../shared/appendix_audits}
+\input{../shared/appendix_searchgrid}
+\input{../shared/appendix_otb}
+\input{../shared/appendix_replication}
+\input{../shared/appendix_training}
+\input{../shared/appendix_baselines}
+\input{../shared/appendix_go}
+\bibliographystyle{plainnat}
+\bibliography{../shared/references}
+\end{document}

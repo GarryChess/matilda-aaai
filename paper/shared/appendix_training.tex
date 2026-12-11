@@ -1,0 +1,72 @@
+\section{Training Methodology}
+\label{app:training}
+The main text reports one model, \textsc{Matilda}, and its full-scale control
+without engine features. This appendix documents the recipe, the stages it
+passes through, and the infrastructure.
+
+\subsection{Recipe}
+Data density collapses with rating: after the strict account filter the
+$2500+$ pool holds millions of decisions, but the dedicated $3000+$ tranche
+keeps only $\NAuditMasksPerSplitKeptHiThreeKSupport$ training decisions --
+$\NAuditMasksPerSplitPctExcludedHiThreeKSupport\%$ of its raw rows belong to
+BOT, TOS-flagged, closed or missing accounts. Training therefore proceeds in
+two stages from the engine-free parent (Appendix~\ref{app:checkpoints}),
+whose candidate projection is widened with zero-initialized columns for the
+five engine features so that the starting model equals the parent exactly.
+\begin{description}\itemsep2pt
+\item[Stage 1 (\textsc{Base}).] Four epochs, learning rate $3\cdot10^{-4}$,
+AdamW (weight decay $10^{-4}$), batch $256$, on the clean pool,
+pool remainder, GM-tranche and anonymous low-Elo training rows. Rapid
+decisions are drawn four times per epoch: rapid is about $6\%$ of the pool
+and outside blitz-trained Maia-3's domain, and four-fold repetition
+brings it to roughly a fifth of the training stream.
+\item[Stage 2 (\textsc{Matilda}).] Three epochs at learning rate $10^{-4}$
+on the clean $3000+$ tranche plus every tenth shard of the stage-1 mix, so
+the specialization does not erase the broader model.
+\end{description}
+The no-engine control runs both stages identically with the engine features
+set to zero. Each run checkpoints its full state (model, optimizer, both
+random-number generators, shard order and position within the epoch) every
+five minutes, so a preempted run resumes bit for bit.
+
+\subsection{What each stage adds}
+Table~\ref{tab:basevsmatilda} compares the two stages on the clean benchmark.
+Stage 1 carries almost all of the gain; stage 2 adds a little at the top
+($\NBreakdownsBaseStageThreeZeroZeroZeroGain\%\to\NMainBlitzThreeZeroZeroZeroGain\%$
+at $3000+$, blitz) and nothing is lost below. During stage 2 a
+fixed subset of the $2500+$ evaluation split was re-scored after every epoch
+to watch for regression on the broad bands; none occurred. The anonymous
+low-Elo evaluation ($1000$--$2500$, no engine features) holds for the final
+checkpoint (main text), so one checkpoint serves every rating.
+
+\begin{table}[htbp]
+\centering
+{\small\input{tables/cam_basevsmatilda}}
+\caption{Gain over Maia-3 (\%, blitz, three seeds) after stage 1
+(\textsc{Base}) and stage 2 (\textsc{Matilda}), and of the submitted
+checkpoint -- trained before the account audit -- scored on the same clean
+rows.}
+\label{tab:basevsmatilda}
+\end{table}
+
+\textbf{Relation to the submitted version.} The submitted model was trained
+on data whose account filter missed closed accounts. Scored on the clean
+benchmark it gains $\NBreakdownsSubmittedOnCleanTwoEightZeroZeroGain\%$ at
+$2800+$ and $\NBreakdownsSubmittedOnCleanThreeZeroZeroZeroGain\%$ at $3000+$
+(Table~\ref{tab:basevsmatilda}); the retrained model is better in every band,
+most of all below $2800$, where the camera-ready recipe also has engine
+features for every decision.
+
+\subsection{Computing infrastructure}
+Engine annotation: the first annotation waves ran on Google Cloud Run
+(single-vCPU containers, up to $195$ concurrent Stockfish workers;
+$100$-way-parallel Lc0 workers), the remaining $2500$--$2800$ decisions and
+the corrected $3000+$ tranche on preemptible CPU nodes of a compute
+cluster; all Stockfish annotation uses Stockfish 17.1 (depth $14$ / $10$\,s,
+one thread per position), and Lc0 uses v0.31.2 with the BLAS CPU backend and
+the t1-256x10 distilled network. Training, featurization and evaluation of the
+camera-ready models ran on the same cluster's preemptible CPU nodes (Intel Xeon
+Sapphire Rapids, $28$--$32$ cores and $96$\,GB per run) with PyTorch 2.9.1
+under Python 3.12; earlier stages, the Go experiments (KataGo v1.16.5; \citealp{katagohumansl}) and the
+dual-depth and search-allocation analyses ran on Apple Silicon (M5 Max,
+$128$\,GB, PyTorch on the MPS backend).

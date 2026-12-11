@@ -1,0 +1,124 @@
+\section{How Much Search}\label{app:searchgrid}
+The production setting searches all $16$ of the prior's candidates to depth
+$14$. Here we ask how that budget compares with every other way of spending
+search: shallower or deeper search, searching only the prior's top few
+candidates, or a fixed time limit.
+
+\textbf{Setup.} We re-search \NSearchGridPositions{} held-out blitz positions
+(\NSearchGridPlayers{} players) under $24$ settings and score each with the
+final model (three seeds) given that setting's evidence:
+\begin{itemize}
+\item depth $6$, $10$, $14$ or $21$, restricted to the prior's top $1$, $2$,
+$4$, $8$ or all $16$ candidates (\texttt{searchmoves}, one line per
+searched candidate), with the production caps;
+\item a fixed time of $0.05$, $0.2$, $0.5$ or $2$\,s, all $16$ candidates.
+\end{itemize}
+Candidates a setting does not search get the not-searched encoding the model
+already handles. Every search is actually run and timed: Stockfish~17.1, one
+thread, a fresh hash before each search, on one CPU core of the same class of
+node. Positions are stratified over Elo band and ply. The $2800+$ positions
+come from the search-allocation probe's held-out players
+(Appendix~\ref{app:searchalloc}), who are also held out from the depth-aware
+model below. The $2500$--$2800$ positions (\NSearchGridFinalByBandTwoFiveZeroZeroTwoEightZeroZeroPositions{},
+\NSearchGridFinalByBandTwoFiveZeroZeroTwoEightZeroZeroPlayers{} players) come from
+the main benchmark's evaluation split; those players' earlier games are in
+training, so this band is held out in time rather than by player. CIs are
+$95\%$ player bootstrap ($2{,}000$ resamples).
+
+\textbf{Results.} Table~\ref{tab:searchgrid} lists every setting and
+Figure~\ref{fig:searchgrid} plots NLL against measured time. The best
+accuracy for a given budget (the lower envelope, reachable by mixing the two
+settings at either end of a segment) is formed only by settings that search
+all $16$ candidates, the deepest of them depth \NSearchGridFinalFrontierDeepest{};
+no top-$k$ setting reaches it. Searching only the prior's top candidate is
+worth nothing ($\NSearchGridFinalDOneFourKOneVsNonePct\%$ over no search, against
+$\NSearchGridFinalDOneFourKOneSixVsNonePct\%$ for all $16$ at the same depth),
+and the top $8$ at depth $14$ falls $\NSearchGridFinalDOneFourKEightVsDOneFourPct\%$
+$\NSearchGridFinalDOneFourKEightVsDOneFourCi$ short of all $16$. Depth $10$ is
+$\NSearchGridFinalDOneZeroKOneSixVsDOneFourPct\%$
+$\NSearchGridFinalDOneZeroKOneSixVsDOneFourCi$ from depth $14$ at
+$\NSearchGridSecDOneZeroKOneSixMean$ rather than $\NSearchGridSecDOneFourKOneSixMean$\,s
+per position, and a $0.5$\,s limit is statistically tied with depth $14$
+($\NSearchGridFinalTFiveZeroZeroMsVsDOneFourPct\%$ $\NSearchGridFinalTFiveZeroZeroMsVsDOneFourCi$)
+at about a quarter of its cost. Depth $21$, at
+$\NSearchGridSecDTwoOneKOneSixMean$\,s, is no better and slightly worse
+($\NSearchGridFinalDTwoOneKOneSixVsDOneFourPct\%$ $\NSearchGridFinalDTwoOneKOneSixVsDOneFourCi$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/cam_search_grid}
+\caption{Accuracy vs.\ measured search time for all $24$ settings (final model,
+three seeds). Dark blue: depth $6$/$10$/$14$/$21$ over all $16$ candidates;
+light blue: the same depths over only the prior's top $1$/$2$/$4$/$8$ (larger
+marker = more candidates); green: time limits. The line connects the
+settings on the best frontier.}
+\label{fig:searchgrid}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Every search setting on the same held-out positions: measured time
+per position, NLL of the final model (three seeds), change against the
+production setting (depth $14$, all $16$; positive = better), and whether the
+setting lies on the best frontier.}
+\label{tab:searchgrid}
+{\small\input{tables/cam_search_grid}}
+\end{table}
+
+\textbf{By rating and by ply.} The picture holds within each band: depth $21$
+against depth $14$ is $\NSearchGridFinalByBandTwoFiveZeroZeroTwoEightZeroZeroDTwoOneKOneSixVsDOneFourPct\%$
+at $2500$--$2800$ and $\NSearchGridFinalByBandTwoEightZeroZeroThreeZeroZeroZeroDTwoOneKOneSixVsDOneFourPct\%$
+at $2800$--$3000$ (the $3000+$ cell, \NSearchGridFinalByBandThreeZeroZeroZeroPlayers{}
+players, is too small to read). Opening preparation would predict that deep
+search helps most in the first moves. In plies $1$--$6$ the whole engine gain
+is small (no search is only $\NSearchGridFinalByPlybinOneSixNoneVsDOneFourPct\%$
+from depth $14$), and depth $21$ adds $\NSearchGridFinalByPlybinOneSixDTwoOneKOneSixVsDOneFourPct\%$
+over depth $14$; by plies $7$--$12$ the engine is worth
+$\NSearchGridFinalByPlybinSevenOneTwoNoneVsDOneFourPct\%$ and depth $21$ again
+gives nothing ($\NSearchGridFinalByPlybinSevenOneTwoDTwoOneKOneSixVsDOneFourPct\%$).
+
+\textbf{A depth-aware model.} The final model was trained on depth-$14$
+evidence, so deeper evidence could be unfamiliar to it rather than useless.
+A variant fine-tuned from the final model with an indicator of the
+depth that produced each candidate's score (added with zero weights, so it
+starts identical to the final model), on positions searched at depths $6$ to
+$21$, gives the same answer: its best frontier
+again uses only full searches of all $16$ candidates, the deepest at depth
+\NSearchGridDepthFrontierDeepest{}.
+At full scale (every benchmark position, \NSearchDepthFullRows{} positions
+from \NSearchDepthFullPlayers{} players, each searched at depths $6$, $10$,
+$14$ and $21$; three seeds), the depth-aware model's NLL with depth-$21$
+evidence differs from depth $14$ by
+$\NSearchDepthFullVsDOneFourDepthDTwoOnePct\%$
+$\NSearchDepthFullVsDOneFourDepthDTwoOneCi$ (positive = deeper is better).
+The opening is the one place deeper search registers, and only barely:
+$\NSearchDepthFullPlyOneSixDTwoOneVsDOneFourDepthPct\%$
+$\NSearchDepthFullPlyOneSixDTwoOneVsDOneFourDepthCi$ in plies $1$--$6$ and
+$\NSearchDepthFullPlySevenOneTwoDTwoOneVsDOneFourDepthPct\%$
+$\NSearchDepthFullPlySevenOneTwoDTwoOneVsDOneFourDepthCi$ in plies $7$--$12$.
+It is largest in plies $13$--$18$ at positions seen in training, a proxy
+for known theory:
+$\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourDepthPct\%$
+$\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourDepthCi$
+(\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourDepthN{}
+positions). From ply $31$ on, and under time pressure, deeper evidence
+predicts slightly worse. On a stratified subsample searched to depth $28$
+(half in plies $1$--$30$; \NSearchDepthDeepRows{} positions), depth $28$
+against depth $14$ is $\NSearchDepthDeepVsDOneFourDepthDTwoEightPct\%$
+$\NSearchDepthDeepVsDOneFourDepthDTwoEightCi$ overall,
+$\NSearchDepthDeepPlyOneSixDTwoEightVsDOneFourDepthPct\%$
+$\NSearchDepthDeepPlyOneSixDTwoEightVsDOneFourDepthCi$ in plies $1$--$6$ and
+$\NSearchDepthDeepPlySevenOneTwoDTwoEightVsDOneFourDepthPct\%$
+$\NSearchDepthDeepPlySevenOneTwoDTwoEightVsDOneFourDepthCi$ in plies
+$7$--$12$. Outside that small slice of known positions, whatever opening
+preparation deep search might capture moves these predictions by hundredths
+of a percent.
+
+\textbf{Reading.} The human-relevant evidence saturates at moderate depth:
+most of it is in hand by depth $10$, and more depth or time adds nothing,
+while dropping candidates from the search always costs more than it saves.
+This fits de Groot's account of strong players as selective calculators who
+verify a few candidates to modest depth rather than search exhaustively, but
+it is a statement about which engine evidence predicts their moves, not about
+how deeply they calculate; engine depth and human depth are not comparable
+units, and we offer the connection as a hypothesis.

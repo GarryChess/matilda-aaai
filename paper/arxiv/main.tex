@@ -1,0 +1,71 @@
+% arXiv version: the AAAI-27 camera-ready (same preamble, body, figures, tables, numbers and
+% references) followed by the technical supplement as appendices in one PDF.
+% Shares every source file with paper/aaai/camera_ready.tex and paper/aaai/supplement.tex, so
+% the versions cannot drift. Build the upload with ./build_arxiv_zip.sh.
+\documentclass[letterpaper]{article}
+\usepackage{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{placeins}
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+\setcounter{secnumdepth}{2}
+\nocopyright  % preprint: AAAI's copyright line appears only in the proceedings version
+
+\newcommand{\suppref}[2]{Appendix~\ref{#1}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\piKL}{\ensuremath{\pi_{\mathrm{KL}}}}  % Jacob et al. 2022 ("piKL")
+\input{numbers}
+\newif\ifanonsubmission
+\anonsubmissionfalse
+% one document: the appendix skips its duplicate of the engine-family table
+\newif\ifstandalonesupplement
+\standalonesupplementfalse
+
+\title{Matilda: Engine-Agnostic Search with\\ Human Policy Guidance}
+\author{
+    Jason Carlson
+}
+\affiliations{
+    New York University\\
+    j.carlson@nyu.edu\\[0.6em]
+    \textit{Accepted to AAAI-27 (Main Technical Track). Extended version with the technical supplement.}
+}
+
+\begin{document}
+\maketitle
+
+\input{../aaai/body}
+
+\input{../shared/acknowledgments}
+
+\bibliography{references}
+
+% ---- technical supplement (identical content to paper/aaai/supplement.pdf)
+\onecolumn
+\appendix
+\begin{center}
+{\Large\bfseries Technical Supplement}
+\end{center}
+\noindent The main paper above is self-contained; these appendices carry the
+extended results, audits, and reproduction details supporting it.
+\input{../shared/appendix_checkpoints}
+\input{../shared/appendix_quali}
+\input{../shared/appendix_audits}
+\input{../shared/appendix_searchgrid}
+\input{../shared/appendix_otb}
+\input{../shared/appendix_replication}
+\input{../shared/appendix_training}
+\input{../shared/appendix_baselines}
+\input{../shared/appendix_go}
+\input{../shared/appendix_famous}
+\end{document}
