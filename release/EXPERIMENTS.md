@@ -122,7 +122,7 @@ Style vectors (32-d) are trained with Matilda frozen, 3 seeds.
 
 1. **One bundle.** `pipeline/data/camera/` holds:
    - `benchmark/rows.parquet`, the row attributes;
-   - `perrow/*.parquet`, per-row NLL and top-1 for all 134 scored models;
+   - `perrow/*.parquet`, per-row NLL and top-1 for all 140 scored models;
    - `perrow/models.json`, each model's source run and checksum;
    - `ckpt/`, the final checkpoints;
    - `analysis/`, small JSONs computed on the cluster.

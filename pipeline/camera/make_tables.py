@@ -52,6 +52,9 @@ COLS = ("2500-2800", "2800+", "3000+")
 items = [("temperature", B["temp"]), ("temperature (context)", B["temp_ctx"]),
          ("engine-bet", B["engine_bet"]), ("conditional logit", B["cond_logit"]),
          ("$\\pi_{\\mathrm{KL}}$ form", B["pikl"]), ("Maia-3 fine-tuned", B["maia3ft"]), ("Allie (policy)", B["allie_policy"])]
+M79 = N.get("m79", {})
+if M79.get("m79prior_vs_m23prior"):
+    items.append(("Maia-3 79M", M79["m79prior_vs_m23prior"]))
 def two(name, d, ci=True):
     r = f"{name} & " + " & ".join(v(d.get(k)) for k in COLS) + " \\\\"
     if ci:
@@ -60,6 +63,8 @@ def two(name, d, ci=True):
 rows = [two(n, d) for n, d in items] + ["\\midrule",
         two("residual MLP$^\\dagger$", B["e1mlp"], ci=False), two("set transformer$^\\dagger$", B["e1attn"], ci=False),
         two("\\textsc{Matilda}", B["matilda"])]
+if M79.get("m79_vs_m23prior"):
+    rows.append(two("\\textsc{Matilda} (79M prior)", M79["m79_vs_m23prior"]))
 write("cam_baselines", "\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}lrrr@{}}\n\\toprule\n"
       "method & 2500--2800 & 2800$+$ & 3000$+$ \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular*}\n")
 
@@ -195,11 +200,13 @@ if M79:
             continue
         sep = "\\midrule\n" if b == "2800+" else ""
         rows.append(sep + f"{lab(b)} & {x['players']:,} & {x['nll_ref']:.3f} & {g(x)} & {g(M79['noengine_vs_m79'].get(b), ci=False)} & "
-                    f"{g(M79['engine_marginal'].get(b))} & {g(M79['m23_vs_m23'].get(b), ci=False)} & {g(M79['m79_vs_m23matilda'].get(b))} \\\\")
-    write("cam_m79", "\\begin{tabular}{lrrrrrrr}\n\\toprule\n"
-          " & & \\multicolumn{4}{c}{prior: Maia-3 79M} & 23M prior & \\\\\n"
-          "Elo band & players & NLL 79M & \\textsc{Matilda} gain & no engine & engine marginal & \\textsc{Matilda} gain & 79M vs.\\ 23M \\textsc{Matilda} \\\\\n\\midrule\n"
-          + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+                    f"{g(M79['engine_marginal'].get(b))} & {g(M79['m23_vs_m23'].get(b), ci=False)} & "
+                    f"{g(M79['m23_engine_marginal'].get(b))} & {g(M79['m79_vs_m23matilda'].get(b))} \\\\")
+    write("cam_m79", "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrrr@{}}\n\\toprule\n"
+          " & & \\multicolumn{4}{c}{prior: Maia-3 79M} & \\multicolumn{2}{c}{prior: Maia-3 23M} & \\\\\n"
+          "\\cmidrule(lr){3-6}\\cmidrule(lr){7-8}\n"
+          "Elo band & players & NLL & \\textsc{Matilda} & no engine & engine marginal & \\textsc{Matilda} & engine marginal & 79M vs.\\ 23M \\\\\n\\midrule\n"
+          + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular*}\n")
 
 
 # ---- arXiv appendix: ten famous players (chessgames.com collections; aggregates only) ----------------

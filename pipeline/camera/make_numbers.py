@@ -567,21 +567,26 @@ def sec_m79():
     (rebuttal/m79/, release/reproduce/maia3_79m.md). Per-row m79_s*/m79_noengine_s* carry the
     79M prior as nll_m3. Reported on blitz main-benchmark rows that both priors scored:
     gain over Maia-3 79M, the engine marginal (with vs without engine features, both on 79M),
-    and the 23M-based Matilda on the same rows (gain over its own prior, and absolute NLL)."""
+    and the 23M-based Matilda on the same rows (gain over its own prior, its own engine marginal,
+    and absolute NLL). The 79M parent is base_h8_tc with he.0 re-initialized (make_parent_m79.py)."""
     if not all(os.path.exists(f"{C}/perrow/{p}_s{s}.parquet") for p in ("m79", "m79_noengine") for s in range(3)):
         return
     w, wfr = seeded("m79"); n, _ = seeded("m79_noengine", cols=("nll",))
     m23, _ = seeded("matilda", cols=("nll", "nll_m3"))
+    n23, _ = seeded("noengine", cols=("nll",))
     d = w.merge(n.rename(columns={"nll": "nll_n79"}), on=KEY, how="inner")
     d = d.merge(m23.rename(columns={"nll": "nll_23", "nll_m3": "nll_m3_23"}), on=KEY, how="inner")
+    d = d.merge(n23.rename(columns={"nll": "nll_n23"}), on=KEY, how="inner")
     d = attach(d); m = MAIN(d) & BLITZ(d)
     out = {"rows_matched": int(m.sum()),
            "vs_m79": by_band(d[m], ref="nll_m3", col="nll"),
            "noengine_vs_m79": by_band(d[m], ref="nll_m3", col="nll_n79"),
            "engine_marginal": by_band(d[m], ref="nll_n79", col="nll"),
            "m23_vs_m23": by_band(d[m], ref="nll_m3_23", col="nll_23", ci=False),
-           "m79prior_vs_m23prior": by_band(d[m], ref="nll_m3_23", col="nll_m3", ci=False),
+           "m79prior_vs_m23prior": by_band(d[m], ref="nll_m3_23", col="nll_m3"),
+           "m79_vs_m23prior": by_band(d[m], ref="nll_m3_23", col="nll"),
            "m79_vs_m23matilda": by_band(d[m], ref="nll_23", col="nll"),
+           "m23_engine_marginal": by_band(d[m], ref="nll_n23", col="nll_23"),
            "seeds": {name: seed_spread(wfr, lambda f, lo=lo, hi=hi: MAIN(f) & BLITZ(f) & band_mask(f, lo, hi))
                      for name, lo, hi in BANDS if name in ("2500-2800", "2800+", "3000+")}}
     h = d[(d["split"] == "hi3k_query") & d["keep_v2"]]

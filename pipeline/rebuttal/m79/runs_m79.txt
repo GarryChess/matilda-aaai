@@ -1,10 +1,13 @@
 # Maia-3 79M prior (item 3 of the camera-ready audit). FULL camera-ready recipe (reported).
+# Parent: the 23M recipe's engine-free parent base_h8_tc with the hidden-state input layer he.0
+# re-initialized for 79M's 1024-wide hidden state (make_parent_m79.py -> runs/m79_P2/base_h8_tc79.pt);
+# a from-scratch parent (line 0, m79_P) collapses in the current trainer for both priors and is not used.
 # (Reduced variant: add POOL=hi2800 to every line -> base_hi on the 2800+ pool only.) Line 0: engine-free parent (base_hi only, fresh init); lines 1-6: the chain
 # warm-started from it, with (W) and without (N) engine features, 3 seeds.
 m79_P SCRIPT=rebuttal/m79/train_m79.py STOP_AFTER=base_hi MODE=chain NO_ENGINE=1 SEED=0 SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
-m79_W_s0 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=0 WARM=../runs/m79_P/base_hi.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
-m79_W_s1 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=1 WARM=../runs/m79_P/base_hi.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
-m79_W_s2 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=2 WARM=../runs/m79_P/base_hi.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
-m79_N_s0 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=0 NO_ENGINE=1 WARM=../runs/m79_P/base_hi.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
-m79_N_s1 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=1 NO_ENGINE=1 WARM=../runs/m79_P/base_hi.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
-m79_N_s2 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=2 NO_ENGINE=1 WARM=../runs/m79_P/base_hi.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
+m79_W_s0 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=0 WARM=../runs/m79_P2/base_h8_tc79.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
+m79_W_s1 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=1 WARM=../runs/m79_P2/base_h8_tc79.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
+m79_W_s2 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=2 WARM=../runs/m79_P2/base_h8_tc79.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
+m79_N_s0 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=0 NO_ENGINE=1 WARM=../runs/m79_P2/base_h8_tc79.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
+m79_N_s1 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=1 NO_ENGINE=1 WARM=../runs/m79_P2/base_h8_tc79.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
+m79_N_s2 SCRIPT=rebuttal/m79/train_m79.py MODE=chain SEED=2 NO_ENGINE=1 WARM=../runs/m79_P2/base_h8_tc79.pt SIDECAR=sf_sidecar_m79 EVAL_SIDECARS=sf_sidecar_m79
