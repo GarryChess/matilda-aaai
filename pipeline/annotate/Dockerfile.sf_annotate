@@ -1,0 +1,8 @@
+FROM python:3.11-slim
+ENV PYTHONUNBUFFERED=1
+ENV STOCKFISH_PATH=/usr/games/stockfish
+RUN apt-get update && apt-get install -y --no-install-recommends stockfish && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+RUN python -m pip install --no-cache-dir google-cloud-storage pyarrow python-chess pandas
+COPY website_data_mining_experiments/player_style/v2/sf_annotate_worker.py /app/sf_annotate_worker.py
+ENTRYPOINT ["python", "/app/sf_annotate_worker.py"]

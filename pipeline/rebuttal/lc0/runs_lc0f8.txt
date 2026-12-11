@@ -1,0 +1,4 @@
+# Interim: twin C on the 800-node re-annotations (CPU-blas = July backend; GPU-cuda, 785/794 chunks = "p").
+lc0f8_C_s0 MODE=eval WORKERS=4 INIT=$RUN_ROOT/runs/twin_C_s0/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_n800,sf_sidecar_lc0_gpu800p
+lc0f8_C_s1 MODE=eval WORKERS=4 INIT=$RUN_ROOT/runs/twin_C_s1/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_n800,sf_sidecar_lc0_gpu800p
+lc0f8_C_s2 MODE=eval WORKERS=4 INIT=$RUN_ROOT/runs/twin_C_s2/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_n800,sf_sidecar_lc0_gpu800p

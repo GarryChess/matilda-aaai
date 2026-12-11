@@ -1,0 +1,20 @@
+# Lc0 v0.31.2 with BOTH backends in one binary: cuda (GPU frontier) and blas (the July
+# Cloud Run backend, for the exact reproduction check). Same tag/net as annotate/Dockerfile.lc0_annotate.
+#   apptainer build --fakeroot lc0.sif lc0.def
+Bootstrap: docker
+From: nvidia/cuda:12.4.1-devel-ubuntu22.04
+
+%setup
+    mkdir -p ${APPTAINER_ROOTFS}/scratch   # bind-mount point(s) for your site's filesystems
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update && apt-get install -y --no-install-recommends git ninja-build g++ \
+        libopenblas-dev zlib1g-dev wget ca-certificates python3 python3-pip python3-venv
+    python3 -m pip install --no-cache-dir meson==1.3.2 chess==1.11.2 numpy pandas pyarrow
+    git clone --depth 1 --branch v0.31.2 https://github.com/LeelaChessZero/lc0.git /lc0
+    cd /lc0 && ./build.sh release -Dblas=true -Dplain_cuda=true -Dcudnn=false -Dgtest=false \
+        -Dcc_cuda=80
+    cp /lc0/build/release/lc0 /usr/local/bin/lc0
+    mkdir -p /nets && wget -q https://storage.lczero.org/files/networks-contrib/t1-256x10-distilled-swa-2432500.pb.gz -O /nets/net.pb.gz
+    apt-get clean && rm -rf /var/lib/apt/lists/*

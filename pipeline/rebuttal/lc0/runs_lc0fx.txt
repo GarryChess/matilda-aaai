@@ -1,0 +1,2 @@
+# Check that MODE=eval on the July sidecar reproduces the twin's own dump (same rows, same NLLs).
+lc0fx_C_s0 MODE=eval WORKERS=4 INIT=$RUN_ROOT/runs/twin_C_s0/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0

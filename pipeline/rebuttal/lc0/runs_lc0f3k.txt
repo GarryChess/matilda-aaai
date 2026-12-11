@@ -1,0 +1,8 @@
+# 3000+ sub-frontier: the 1,569 strict 3000+ rows re-annotated at 100/800/3200/12800 nodes (10-row chunks, July order),
+# twins scored zero-shot.
+lc0f3k_C_s0 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_C_s0/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_3k_n100,sf_sidecar_lc0_3k_n800,sf_sidecar_lc0_3k_n3200,sf_sidecar_lc0_3k_n12800
+lc0f3k_C_s1 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_C_s1/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_3k_n100,sf_sidecar_lc0_3k_n800,sf_sidecar_lc0_3k_n3200,sf_sidecar_lc0_3k_n12800
+lc0f3k_C_s2 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_C_s2/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_3k_n100,sf_sidecar_lc0_3k_n800,sf_sidecar_lc0_3k_n3200,sf_sidecar_lc0_3k_n12800
+lc0f3k_B_s0 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_B_s0/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_3k_n100,sf_sidecar_lc0_3k_n800,sf_sidecar_lc0_3k_n3200,sf_sidecar_lc0_3k_n12800
+lc0f3k_B_s1 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_B_s1/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_3k_n100,sf_sidecar_lc0_3k_n800,sf_sidecar_lc0_3k_n3200,sf_sidecar_lc0_3k_n12800
+lc0f3k_B_s2 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_B_s2/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_3k_n100,sf_sidecar_lc0_3k_n800,sf_sidecar_lc0_3k_n3200,sf_sidecar_lc0_3k_n12800

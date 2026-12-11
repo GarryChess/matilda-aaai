@@ -1,0 +1,9 @@
+# E1: full recipe (base_hi -> base_3k) on strict-masked data, with (W) / without (N)
+# engine features, 3 seeds; E3-5: the same recipe without cross-candidate attention.
+e1_W_s0   MODE=chain SEED=0 EVAL_SIDECARS=sf_sidecar,sf_sidecar_lc0
+e1_W_s1   MODE=chain SEED=1 EVAL_SIDECARS=sf_sidecar,sf_sidecar_lc0
+e1_W_s2   MODE=chain SEED=2 EVAL_SIDECARS=sf_sidecar,sf_sidecar_lc0
+e1_N_s0   MODE=chain SEED=0 NO_ENGINE=1
+e1_N_s1   MODE=chain SEED=1 NO_ENGINE=1
+e1_N_s2   MODE=chain SEED=2 NO_ENGINE=1
+e3_mlp_s0 MODE=chain SEED=0 NOATTN=1

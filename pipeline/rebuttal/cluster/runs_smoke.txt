@@ -1,0 +1,5 @@
+# pipeline test: 3 shards per split, all three recipes, both engine arms
+smoke_chain_W  MODE=chain SMOKE=3 SEED=0
+smoke_chain_N  MODE=chain SMOKE=3 SEED=0 NO_ENGINE=1
+smoke_twin_B   MODE=twin SMOKE=3 SEED=0 EVAL_SIDECARS=sf_sidecar,sf_sidecar_lc0
+smoke_mlp_W    MODE=chain SMOKE=3 SEED=0 NOATTN=1

@@ -1,0 +1,9 @@
+# E1': both arms warm-start from the engine-free parent base_h8_tc (engine columns zero-init),
+# then the full base_hi -> base_3k recipe on strict-clean data; v8 = July + wave-7 engine
+# features with hi3k re-featurized by Maia-3 (_m3fix) and re-annotated. 3 seeds per arm.
+e1w_W_s0 MODE=chain SEED=0 WARM=data/movehead_cache/checkpoints/base/base_h8_tc.pt SIDECAR=sf_sidecar_v8 HI3K_SUFFIX=_m3fix EVAL_SIDECARS=sf_sidecar_v8,sf_sidecar_lc0
+e1w_W_s1 MODE=chain SEED=1 WARM=data/movehead_cache/checkpoints/base/base_h8_tc.pt SIDECAR=sf_sidecar_v8 HI3K_SUFFIX=_m3fix EVAL_SIDECARS=sf_sidecar_v8,sf_sidecar_lc0
+e1w_W_s2 MODE=chain SEED=2 WARM=data/movehead_cache/checkpoints/base/base_h8_tc.pt SIDECAR=sf_sidecar_v8 HI3K_SUFFIX=_m3fix EVAL_SIDECARS=sf_sidecar_v8,sf_sidecar_lc0
+e1w_N_s0 MODE=chain SEED=0 WARM=data/movehead_cache/checkpoints/base/base_h8_tc.pt SIDECAR=sf_sidecar_v8 HI3K_SUFFIX=_m3fix NO_ENGINE=1
+e1w_N_s1 MODE=chain SEED=1 WARM=data/movehead_cache/checkpoints/base/base_h8_tc.pt SIDECAR=sf_sidecar_v8 HI3K_SUFFIX=_m3fix NO_ENGINE=1
+e1w_N_s2 MODE=chain SEED=2 WARM=data/movehead_cache/checkpoints/base/base_h8_tc.pt SIDECAR=sf_sidecar_v8 HI3K_SUFFIX=_m3fix NO_ENGINE=1

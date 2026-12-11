@@ -1,0 +1,4 @@
+# Interim: twin C on the 100-node re-annotation.
+lc0f1_C_s0 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_C_s0/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_n100
+lc0f1_C_s1 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_C_s1/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_n100
+lc0f1_C_s2 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_C_s2/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_n100

@@ -1,0 +1,10 @@
+# Replication (rp_) step 5, split rp_query (all six months; the paper's numbers): score the FROZEN
+# camera-ready checkpoints (rebuttal/train_rb.py MODE=eval; per-row dumps
+# eval_base_3k_rp_query_rp_query_sidecar_v8.npz). Same sbatch flags as the other rp_ steps:
+#   sbatch $F --job-name=rp_score --array=0-5 rebuttal/cluster/cpu.sbatch rebuttal/replication/rp_runs.txt
+rp_query_W_s0 MODE=eval SEED=0 INIT=$RUN_ROOT/runs/e1w_W_s0/base_3k.pt TAG=base_3k EVAL_SETS=rp_query SIDECAR=rp_query_sidecar_v8 EVAL_SIDECARS=rp_query_sidecar_v8 MASK_DIR=data/movehead_cache/rp_query_masks
+rp_query_W_s1 MODE=eval SEED=1 INIT=$RUN_ROOT/runs/e1w_W_s1/base_3k.pt TAG=base_3k EVAL_SETS=rp_query SIDECAR=rp_query_sidecar_v8 EVAL_SIDECARS=rp_query_sidecar_v8 MASK_DIR=data/movehead_cache/rp_query_masks
+rp_query_W_s2 MODE=eval SEED=2 INIT=$RUN_ROOT/runs/e1w_W_s2/base_3k.pt TAG=base_3k EVAL_SETS=rp_query SIDECAR=rp_query_sidecar_v8 EVAL_SIDECARS=rp_query_sidecar_v8 MASK_DIR=data/movehead_cache/rp_query_masks
+rp_query_N_s0 MODE=eval SEED=0 NO_ENGINE=1 INIT=$RUN_ROOT/runs/e1w_N_s0/base_3k.pt TAG=base_3k EVAL_SETS=rp_query SIDECAR=rp_query_sidecar_v8 EVAL_SIDECARS=rp_query_sidecar_v8 MASK_DIR=data/movehead_cache/rp_query_masks
+rp_query_N_s1 MODE=eval SEED=1 NO_ENGINE=1 INIT=$RUN_ROOT/runs/e1w_N_s1/base_3k.pt TAG=base_3k EVAL_SETS=rp_query SIDECAR=rp_query_sidecar_v8 EVAL_SIDECARS=rp_query_sidecar_v8 MASK_DIR=data/movehead_cache/rp_query_masks
+rp_query_N_s2 MODE=eval SEED=2 NO_ENGINE=1 INIT=$RUN_ROOT/runs/e1w_N_s2/base_3k.pt TAG=base_3k EVAL_SETS=rp_query SIDECAR=rp_query_sidecar_v8 EVAL_SIDECARS=rp_query_sidecar_v8 MASK_DIR=data/movehead_cache/rp_query_masks

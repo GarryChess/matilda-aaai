@@ -1,0 +1,4 @@
+# Interim: twin C on the 3000+ rows at 100/800/3200 nodes.
+lc0f3kx_C_s0 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_C_s0/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_3k_n100,sf_sidecar_lc0_3k_n800,sf_sidecar_lc0_3k_n3200
+lc0f3kx_C_s1 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_C_s1/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_3k_n100,sf_sidecar_lc0_3k_n800,sf_sidecar_lc0_3k_n3200
+lc0f3kx_C_s2 MODE=eval WORKERS=2 INIT=$RUN_ROOT/runs/twin_C_s2/twin.pt TAG=lc0f EVAL_SIDECARS=sf_sidecar_lc0_3k_n100,sf_sidecar_lc0_3k_n800,sf_sidecar_lc0_3k_n3200

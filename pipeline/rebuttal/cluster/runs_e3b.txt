@@ -1,0 +1,5 @@
+# E2/E3 closed-form baselines (temperature, engine-only, piKL, conditional logit, engine-bet)
+# fit on strict-clean support rows; per-row dumps for the same query rows as Matilda.
+e3b_sf  SCRIPT=rebuttal/baselines_rb.py SIDECAR=sf_sidecar
+e3b_v7  SCRIPT=rebuttal/baselines_rb.py SIDECAR=sf_sidecar_v7
+e3b_v8  SCRIPT=rebuttal/baselines_rb.py SIDECAR=sf_sidecar_v8 HI3K_SUFFIX=_m3fix

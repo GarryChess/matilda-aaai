@@ -1,0 +1,2 @@
+# the engine-free parent (base_h8_tc) on the full strict-clean benchmark.
+e0e_parent MODE=eval INIT=data/movehead_cache/checkpoints/base/base_h8_tc.pt EXPAND=1 NO_ENGINE=1 TAG=parent EVAL_SIDECARS=sf_sidecar

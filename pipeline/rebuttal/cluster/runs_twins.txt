@@ -1,0 +1,11 @@
+# E5: engine twins on strict-masked 2800+ rows, 3 seeds. A = no engine, B = Stockfish,
+# C = Lc0. B and C are also evaluated with the other engine's features (zero-shot swap).
+twin_A_s0 MODE=twin SEED=0 NO_ENGINE=1
+twin_A_s1 MODE=twin SEED=1 NO_ENGINE=1
+twin_A_s2 MODE=twin SEED=2 NO_ENGINE=1
+twin_B_s0 MODE=twin SEED=0 EVAL_SIDECARS=sf_sidecar,sf_sidecar_lc0
+twin_B_s1 MODE=twin SEED=1 EVAL_SIDECARS=sf_sidecar,sf_sidecar_lc0
+twin_B_s2 MODE=twin SEED=2 EVAL_SIDECARS=sf_sidecar,sf_sidecar_lc0
+twin_C_s0 MODE=twin SEED=0 SIDECAR=sf_sidecar_lc0 EVAL_SIDECARS=sf_sidecar_lc0,sf_sidecar
+twin_C_s1 MODE=twin SEED=1 SIDECAR=sf_sidecar_lc0 EVAL_SIDECARS=sf_sidecar_lc0,sf_sidecar
+twin_C_s2 MODE=twin SEED=2 SIDECAR=sf_sidecar_lc0 EVAL_SIDECARS=sf_sidecar_lc0,sf_sidecar

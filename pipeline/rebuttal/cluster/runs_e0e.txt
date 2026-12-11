@@ -1,0 +1,7 @@
+# E0e: the submitted checkpoints re-scored on strict-clean rows, no training. Per-row dumps
+# for every engine (zero-shot swap; v7 = July + wave-7 annotations).
+e0e_matilda  MODE=eval INIT=data/movehead_cache/checkpoints/base_elite/base_3k.pt TAG=matilda EVAL_SIDECARS=sf_sidecar,sf_sidecar_lc0,sf_sidecar_v7
+e0e_base     MODE=eval INIT=data/movehead_cache/checkpoints/base_hi/base_hi.pt TAG=base EVAL_SIDECARS=sf_sidecar,sf_sidecar_lc0,sf_sidecar_v7
+e0e_twinA    MODE=eval INIT=data/movehead_cache/checkpoints/base_hi/sf_smoke_twinA.pt TAG=twinA EVAL_SIDECARS=sf_sidecar NO_ENGINE=1
+e0e_twinB    MODE=eval INIT=data/movehead_cache/checkpoints/base_hi/sf_smoke_twinB.pt TAG=twinB EVAL_SIDECARS=sf_sidecar,sf_sidecar_lc0
+e0e_twinBlc0 MODE=eval INIT=data/movehead_cache/checkpoints/base_hi/sf_smoke_twinB_lc0.pt TAG=twinBlc0 EVAL_SIDECARS=sf_sidecar_lc0,sf_sidecar

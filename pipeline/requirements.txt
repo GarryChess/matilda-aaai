@@ -1,0 +1,15 @@
+# paper-2 pipeline environment (Python 3.12; torch nightly for MPS — a stable
+# torch >= 2.6 also works). Recreate with:  bash pipeline/setup_venv.sh
+numpy==2.4.4
+pandas==3.0.3
+pyarrow==24.0.0
+chess==1.11.2
+matplotlib==3.10.9
+rliable==1.2.0
+scipy==1.17.1
+absl-py==2.4.0
+seaborn==0.13.2
+torch  # ==2.13.0.dev20260511 nightly in the reference env; any MPS-capable build works
+maia2==0.9
+# Maia-3, pinned to the exact revision used for all featurization:
+maia3 @ git+https://github.com/CSSLab/maia3.git@1e13597c42d4858b7cfd7cfdae01e297263364b2

@@ -1,0 +1,8 @@
+# E6 (preliminary, wave-7 rows annotated so far): the engine gate moved to 2500-2800, on
+# the rows the merged sidecar annotated (identical rows for both arms), 3 seeds.
+e6p_A_s0 MODE=twin SEED=0 TWIN_LO=2500 TWIN_HI=2800 REQUIRE_SF=sf_sidecar_v7 SIDECAR=sf_sidecar_v7 NO_ENGINE=1
+e6p_A_s1 MODE=twin SEED=1 TWIN_LO=2500 TWIN_HI=2800 REQUIRE_SF=sf_sidecar_v7 SIDECAR=sf_sidecar_v7 NO_ENGINE=1
+e6p_A_s2 MODE=twin SEED=2 TWIN_LO=2500 TWIN_HI=2800 REQUIRE_SF=sf_sidecar_v7 SIDECAR=sf_sidecar_v7 NO_ENGINE=1
+e6p_B_s0 MODE=twin SEED=0 TWIN_LO=2500 TWIN_HI=2800 REQUIRE_SF=sf_sidecar_v7 SIDECAR=sf_sidecar_v7
+e6p_B_s1 MODE=twin SEED=1 TWIN_LO=2500 TWIN_HI=2800 REQUIRE_SF=sf_sidecar_v7 SIDECAR=sf_sidecar_v7
+e6p_B_s2 MODE=twin SEED=2 TWIN_LO=2500 TWIN_HI=2800 REQUIRE_SF=sf_sidecar_v7 SIDECAR=sf_sidecar_v7

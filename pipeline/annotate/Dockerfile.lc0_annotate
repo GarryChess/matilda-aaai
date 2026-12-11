@@ -1,0 +1,27 @@
+# Lc0 annotation worker: same worker script, different engine family
+# (MCTS + policy/value net vs Stockfish's alpha-beta + NNUE).
+# Build:  gcloud builds submit --config=cloudbuild snippet in REPRODUCE §4b
+FROM python:3.11-slim AS build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git meson ninja-build g++ libopenblas-dev zlib1g-dev wget ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+# pinned lc0 (CPU/openblas backend)
+RUN git clone --depth 1 --branch v0.31.2 https://github.com/LeelaChessZero/lc0.git /lc0 \
+    && cd /lc0 && ./build.sh release -Dblas=true -Dgtest=false
+# pinned network (strong small distilled net; override NET_URL at build time)
+ARG NET_URL=https://storage.lczero.org/files/networks-contrib/t1-256x10-distilled-swa-2432500.pb.gz
+RUN wget -q "$NET_URL" -O /net.pb.gz
+
+FROM python:3.11-slim
+ENV PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends libopenblas0 zlib1g \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=build /lc0/build/release/lc0 /usr/local/bin/lc0
+COPY --from=build /net.pb.gz /nets/net.pb.gz
+ENV ENGINE_PATH=/usr/local/bin/lc0
+ENV LC0_ARGS="--weights=/nets/net.pb.gz --backend=blas"
+ENV LIMIT_NODES=800
+WORKDIR /app
+RUN python -m pip install --no-cache-dir google-cloud-storage pyarrow python-chess pandas
+COPY sf_annotate_worker.py /app/sf_annotate_worker.py
+ENTRYPOINT ["python", "/app/sf_annotate_worker.py"]

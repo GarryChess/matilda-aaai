@@ -1,0 +1,12 @@
+# E9: eval-only re-scores. loelo_eval = the paper's 1000-2500 preservation check, now for the
+# strict-clean retrains (e9_matilda reproduces the paper's +0.02% as a pipeline check).
+# The style/hi2800 re-scores add the engine-move log-probs (lpe3/lpeb) the E1 / MLP dumps
+# predate, so analyze_mech.py can compare attention vs no-attention on the same rows.
+e9_matilda MODE=eval INIT=data/movehead_cache/checkpoints/base_elite/base_3k.pt TAG=matilda EVAL_SETS=loelo_eval
+e9_W_s0    MODE=eval INIT=../runs/e1_W_s0/base_3k.pt TAG=e1W EVAL_SETS=loelo_eval,style_query,hi2800_query
+e9_W_s1    MODE=eval INIT=../runs/e1_W_s1/base_3k.pt TAG=e1W EVAL_SETS=loelo_eval,style_query,hi2800_query
+e9_W_s2    MODE=eval INIT=../runs/e1_W_s2/base_3k.pt TAG=e1W EVAL_SETS=loelo_eval,style_query,hi2800_query
+e9_mlp_s0  MODE=eval INIT=../runs/e3_mlp_s0/base_3k.pt TAG=mlp NOATTN=1 EVAL_SETS=loelo_eval,style_query,hi2800_query
+e9w_W_s0   MODE=eval INIT=../runs/e1w_W_s0/base_3k.pt TAG=e1wW EVAL_SETS=loelo_eval
+e9w_W_s1   MODE=eval INIT=../runs/e1w_W_s1/base_3k.pt TAG=e1wW EVAL_SETS=loelo_eval
+e9w_W_s2   MODE=eval INIT=../runs/e1w_W_s2/base_3k.pt TAG=e1wW EVAL_SETS=loelo_eval
