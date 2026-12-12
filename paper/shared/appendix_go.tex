@@ -1,8 +1,9 @@
 \section{The Go generalization: data, protocol, and full results}\label{app:go}
 The main paper's Beyond Chess: Go section reports the headline
-marginals; this appendix carries the full experiment. Everything regenerates from
-\texttt{go\_pipeline/reproduce.sh} (cached engine artifacts are public, so
-the tables and figures reproduce in minutes without an engine).
+marginals; this appendix carries the full experiment. Everything regenerates from the scripts in \texttt{go\_pipeline/}:
+\texttt{run\_kgs\_hist.sh} and \texttt{run\_hist.sh} run the full pipeline, and
+\texttt{reproduce.sh verify} rebuilds the tables from the released per-move results without an
+engine (reproduction details at the end of this appendix).
 
 \subsection{The port}
 The architecture transfers unchanged. The frozen human prior is KataGo's
@@ -18,7 +19,8 @@ design as \textsc{Matilda}: a $0.5$M-parameter network over the prior's
 top candidates whose zero-initialized head reproduces the prior exactly
 before training. Per-candidate search features are the Go analogue of the
 centipawn block: winrate, score lead, lead loss versus the best-scoring
-candidate, search rank, and a search-top-choice flag. As in chess, two
+candidate, search rank, a search-top-choice flag, the candidate's share of search visits, and a flag
+marking whether it was searched. As in chess, two
 models are trained on identical data with the same seed, differing only
 in whether the search-feature block is present; their difference -- the
 search marginal -- isolates what the candidate features contribute.
@@ -31,7 +33,7 @@ even -- neither side receives the handicap stones that compensate a rank
 gap -- in two bands: $5$--$6$
 dan and $7$ dan$+$. The window ends before the 2016 AlphaGo match
 \citep{masteringgo}, so amateur play here predates engine influence.
-Players contribute $7$--$8$ training games on average (at most $65$).
+Players contribute $7$--$8$ training games on average (at most $51$).
 \textbf{Professionals.} Official tournament games from kifubara.app,
 GoGoD records \citep{gogod,kifubara}: $5{,}000$ games played in 2025
 (AI era) and $5{,}000$ played in 2014--15 (pre-AI) -- two batches roughly
@@ -247,9 +249,10 @@ IDs and metadata for all populations) are publicly readable at
 \url{https://matilda-aaai27-release.s3.amazonaws.com/index.html} (Go section).
 The professional game records themselves are GoGoD-licensed and not
 redistributed; the release's data-availability note explains how to fetch
-them. From the repository, \texttt{bash go\_pipeline/reproduce.sh verify}
-recomputes every number and figure in this appendix in about ten
-minutes without an engine; \texttt{retrain} and \texttt{scratch} modes
-re-train the models or re-run the engine stages. Search annotation
+them. From the repository, \texttt{bash go\_pipeline/reproduce.sh verify} downloads the released
+per-move results, recomputes the metrics from them, checks them against the released summaries and
+rebuilds this appendix's tables, without an engine; \texttt{retrain} re-trains the KGS models from the
+released caches, and \texttt{scratch} runs \texttt{run\_kgs\_hist.sh} and \texttt{run\_hist.sh},
+engine included. Search annotation
 samples a board symmetry per query, so from-scratch numbers match cached
 ones to about two decimals; feature extraction is exact.

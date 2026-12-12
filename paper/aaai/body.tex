@@ -93,8 +93,8 @@ by $\NMainBlitzTwoFiveZeroZeroTwoEightZeroZeroGain\%$ NLL at $2500$--$2800$
 Lichess Elo, $\NMainBlitzTwoEightZeroZeroGain\%$ at $2800+$ and
 $\NMainBlitzThreeZeroZeroZeroGain\%$ at $3000+$; an ablation arm without
 engine features gains $\NControlNoengineBlitzTwoEightZeroZeroGain\%$ at
-$2800+$, and simpler replacements for the re-ranker recover about half of
-the gain. With Maia-3 79M as the prior, \textsc{Matilda} has the lowest
+$2800+$, and simpler replacements for the re-ranker recover at most
+$\NBaselinesRecoveredPctPiklTwoEightZeroZero\%$ of the gain. With Maia-3 79M as the prior, \textsc{Matilda} has the lowest
 NLL of any arm we tried in every elite Elo band.
 \item \textbf{UCI engine release.} We release the model as an open-source
 UCI engine.\ifanonsubmission\else{} See the links on the first page.\fi
@@ -227,8 +227,8 @@ style vector. Only the embedding table and projection train, with
 their rows. The context token combines Maia-3's policy logits, pooled
 hidden state and board attention, the time control, and the optional
 style vector (technical supplement). We use Maia-3 23M
-throughout; it reaches over $99\%$ of the 79M variant's accuracy at a
-fraction of the cost.
+throughout; it reaches $\NMSevenNineTopOneRatioPctTwoEightZeroZeroFourZeroZeroZeroBlitz\%$ of the 79M variant's top-1 accuracy at
+$2800+$ at a fraction of the cost.
 
 \subsection{Data and Account Audit}
 All data come from the public Lichess monthly dumps \citep{lichessdb},
@@ -242,7 +242,7 @@ deduplication against every evaluation split. Every $2500+$ move is
 scored by Stockfish 17.1 on the $16$ candidates only (\texttt{searchmoves},
 \texttt{multipv}$=$$16$, depth $14$ / $10$\,s). The base model trains on the pool, pool remainder, GM tranche
 and the anonymous low-Elo training rows, then continues on the $3000+$
-tranche while replaying every tenth shard of the original mix to prevent
+tranche while replaying every tenth shard of the original $2500+$ mix to prevent
 regressions below $3000$ Elo.
 
 \begin{table}[t]
@@ -337,7 +337,7 @@ gains $\NOtbScoresOtbBlitzZeroTwoFourZeroZeroMatildaVsMThreeGain\%$ on blitz
 moves of FIDE $2400+$ players and
 $\NOtbScoresOtbBlitzZeroTwoSevenZeroZeroMatildaVsMThreeGain\%$ at $2700+$,
 almost all of it from the engine features (technical supplement). On an anonymous
-$432$k-move evaluation across $1000$--$2500$, where we did not
+$\NLoeloBandsOneZeroZeroZeroTwoFiveZeroZeroN$-move evaluation across $1000$--$2500$, where we did not
 compute engine features, \textsc{Matilda} tracks Maia-3
 ($\NLoeloBandsOneZeroZeroZeroTwoFiveZeroZeroGain\%$ overall), so one checkpoint
 serves the whole rating range.
@@ -399,7 +399,7 @@ every elite band.
 whether the prior's top choice was sound or refuted (a loss of at least $100$ centipawns),
 over all moves, and with the engine's move removed from both models. (b) Gain over Maia-3 by
 move class at $2800+$; the dashed line is the gain over all moves. (c) Gain over Maia-3 by ply
-and Elo band (three seeds; bands with fewer than $20$ players merged into $2900+$).}
+and Elo band (three seeds; $2900+$ pools all higher ratings, and cells with fewer than $20$ players are left blank).}
 \label{fig:mechanism}
 \end{figure*}
 
@@ -480,7 +480,7 @@ $2800+$, without changing top-1 accuracy (Table~\ref{tab:mainbands}); among
 accounts in good standing, personalization is a minor contributor at the
 top. Freezing everything and fitting only new rows for
 club players ($1000$--$2500$), the style space learned at the top
-transfers: the identity gain is $\NStyleClubIdentityOneZeroZeroZeroTwoFiveZeroZeroGain\%$
+transfers: the identity gain is $\NStyleClubIdentityBlitzOneZeroZeroZeroTwoFiveZeroZeroGain\%$
 overall and grows as rating falls, where the space of reasonable moves is
 widest (Figure~\ref{fig:identityelo}). For players held out from all training, a vector fitted on a
 player's first $k$ moves costs a little for small $k$ and breaks even
@@ -527,7 +527,7 @@ search over each position's candidates \citep{goprior} as the source of candidat
 and train seed-paired $\pm$search models on KGS amateur games
 from 2005--2015 \citep{ugokgs} and on professional games from 2014--15 and
 2025 \citep{gogod,kifubara}. The search marginal is near zero for amateurs but clearly positive
-for professionals of both eras, about $1.4\%$ each
+for professionals of both eras, $\NGoProTwoZeroOneFourMetricsEngineMarginalProMarginal\%$ and $\NGoProTwoZeroTwoFiveMetricsEngineMarginalProMarginal\%$
 (Table~\ref{tab:gomarginal}). The two professional eras, before and after
 AlphaGo, are statistically indistinguishable, so the marginal does not
 depend on players having studied engine moves; professional games are

@@ -21,7 +21,8 @@ moves are drawn four times per epoch: rapid is about $6\%$ of the pool
 and outside blitz-trained Maia-3's domain, and four-fold repetition
 brings it to roughly a fifth of the training stream.
 \item[Stage 2 (\textsc{Matilda}).] Three epochs at learning rate $10^{-4}$
-on the clean $3000+$ tranche plus every tenth shard of the stage-1 mix, so
+on the clean $3000+$ tranche plus every tenth shard of the stage-1 $2500+$ data (pool, pool
+remainder and GM tranche; the low-Elo rows are not replayed), so
 the specialization does not erase the broader model.
 \end{description}
 The no-engine control runs both stages identically with the engine features
@@ -51,7 +52,7 @@ checkpoint (main text), so one checkpoint serves every rating.
 \begin{table}[htbp]
 \centering
 {\small\input{tables/cam_basevsmatilda}}
-\caption{Gain over Maia-3 (\%, blitz, three seeds) after stage 1
+\caption{Gain over Maia-3 (\%, blitz; three seeds, one for the submitted checkpoint) after stage 1
 (\textsc{Base}) and stage 2 (\textsc{Matilda}), and of the submitted
 checkpoint -- trained before the account audit -- scored on the same clean
 rows.}

@@ -3,7 +3,8 @@
 All models share the main paper's architecture and differ only in training
 data, engine features and starting point. Every trained model has three
 seeds ($0$, $1$, $2$), each seed controlling initialization, shard order and
-batch order; reported numbers use the per-row NLL averaged over the seeds.
+batch order, except the parent, the submitted checkpoint and the fine-tuned Maia-3, which have one
+each; reported numbers use the per-row NLL averaged over the seeds.
 Code names in parentheses match the released checkpoints. All training and
 evaluation rows pass the strict account filter of the main paper (BOT, TOS,
 closed and missing accounts excluded).
@@ -22,7 +23,7 @@ Maia-3 at $2800+$ on the clean benchmark.
 Warm-started from the parent with zero-initialized engine columns, trained
 four epochs on the clean $2500+$ pool, pool remainder, GM tranche and anonymous
 low-Elo training rows (the \textsc{Base} stage), then three epochs on the clean
-$3000+$ tranche with a $10\%$ replay of that mix.
+$3000+$ tranche with a $10\%$ replay of the $2500+$ part of that mix (the low-Elo rows are not replayed).
 \item[No-engine model (\texttt{noengine\_s\{0,1,2\}}).] The identical recipe
 from the identical starting point with the five engine features set to zero
 in training and evaluation: the full-scale control.

@@ -19,8 +19,9 @@ Lichess blitz on FIDE blitz ($n=\NOtbConversionLichessBlitzVsFideBlitzN$) gives 
 $\NOtbConversionLichessBlitzVsFideBlitzLinearSlope$ and residual SD
 $\NOtbConversionLichessBlitzVsFideBlitzLinearResidSd$; the paired players reach FIDE blitz
 $\NOtbConversionLichessBlitzVsFideBlitzFideMax$, so the top of the scale is extrapolated. Rapid games
-use the same fit on FIDE rapid ratings. Both players are converted, and the headline uses the fitted
-map; shifting every rating by $\pm100$ and $\pm200$ Lichess points (on a fixed quarter of the games,
+use a separate fit of Lichess blitz on FIDE rapid ($n=\NOtbConversionLichessBlitzVsFideRapidN$, slope
+$\NOtbConversionLichessBlitzVsFideRapidLinearSlope$). Both players are converted, and the headline uses the fitted
+map; shifting every rating by $\pm100$ and $\pm200$ Lichess points (on a fixed subset of $\NOtbDataPositionsBlitzSensGames$ blitz games,
 where the fitted map gives $\NOtbScoresOtbBlitzZeroSensSubsetTwoFourZeroZeroMatildaVsMThreeGain\%$ for
 blitz) changes the blitz gain at FIDE $2400+$ to
 $\NOtbScoresOtbBlitzMTwoZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$,

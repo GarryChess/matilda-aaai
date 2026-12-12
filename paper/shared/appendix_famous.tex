@@ -27,7 +27,7 @@ scale with a linear fit on players with both a verified Lichess account and a FI
 (Lichess blitz $= \NFamousConversionStandardSlope \times$ FIDE $+ \NFamousConversionStandardIntercept$,
 $n = \NFamousConversionStandardN$ players, residual SD $\NFamousConversionStandardResidSd$ points).
 Most games before 1970 carry no rating; there we assign the listed player the FIDE-2700 equivalent and
-the opponent the FIDE-2500 equivalent. Shifting every rating by $\pm 200$ points changes
+the opponent the FIDE-2500 equivalent. Shifting every rating by $\pm 200$ points, on a fixed quarter of the games, changes
 \textsc{Matilda}'s gain over Maia-3 on fast games from $\NFamousSensitivityFastZeroSameGamesGain\%$
 to $\NFamousSensitivityFastMTwoZeroZeroGain\%$ and $\NFamousSensitivityFastPTwoZeroZeroGain\%$
 (classical: $\NFamousSensitivityClassicalZeroSameGamesGain\%$, $\NFamousSensitivityClassicalMTwoZeroZeroGain\%$,
@@ -48,8 +48,8 @@ cells with fewer than $300$ moves are omitted.
 moves, and top-1 accuracy from Maia-3 23M (M3) to \textsc{Matilda} (M). Fast games (blitz, rapid,
 online) are closest to the models' training data; classical games are out of domain. The style
 column is computed on the later half of each player's games. \textsc{Matilda} (79M) is reported on
-fast games only. Lasker, Capablanca and Alekhine have too few recorded fast games (under $300$ moves)
-and appear only under classical games.}
+fast games only (see text). Lasker, Capablanca and Alekhine have too few recorded fast games (under $300$ moves), and Botvinnik
+none, so they appear only under classical games.}
 \label{tab:famous10}
 {\small\setlength{\tabcolsep}{3pt}\input{tables/cam_famous10}}
 \end{table*}
@@ -58,11 +58,11 @@ and appear only under classical games.}
 \textsc{Matilda} improves on Maia-3 23M by $\NFamousPooledFastMatildaGain\%$
 $\NFamousPooledFastMatildaCi$ over all ten players, from $\NFamousTalFastMatildaGain\%$ for Tal to
 $\NFamousCarlsenFastMatildaGain\%$ for Carlsen, above the larger Maia-3 79M for every player
-($\NFamousTalFastMThreeSevenNineMGain$ to $\NFamousCarlsenFastMThreeSevenNineMGain\%$), and the gain
+($\NFamousTalFastMThreeSevenNineMGain\%$ to $\NFamousCarlsenFastMThreeSevenNineMGain\%$), and the gain
 is stable when every rating is shifted by $\pm200$ points (above). On the Maia-3 79M prior,
 \textsc{Matilda} gains $\NFamousPooledFastMatildaSevenNineGain\%$ $\NFamousPooledFastMatildaSevenNineCi$
-on fast games, the best of any model for every player; we do not report it on classical games, which
-lie outside the time controls it was trained for. Allie, a blitz model given its
+on fast games, the best of any model for every player. On classical games, outside both models'
+training time controls, it does not improve on its own prior, so we report it on fast games only. Allie, a blitz model given its
 unknown time-control token outside blitz, is below Maia-3 23M throughout (for example
 $\NFamousCarlsenFastAllieGain\%$ on Carlsen's fast games). On classical games the picture is weaker
 and less certain: \textsc{Matilda} gains $\NFamousPooledClassicalMatildaGain\%$

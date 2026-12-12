@@ -1,31 +1,8 @@
 \section{Verification, audits, and reproduction}\label{app:audits}
-\subsection{Baseline validation} Maia-3 (23M) is the anchor; the choice over
-Maia-2 \citep{tang2024maia2} and over the 79M variant, and a check of our Maia-3 integration against the accuracies
-published on the ALLIE test set \citep{zhang2025allie}, are summarized in
-Table~\ref{tab:maia2-vs-maia3}.
-\begin{table}[htbp]
-\centering
-\caption{Top-1 move-matching accuracy by rating: Maia-2 rapid vs.\ Maia-3
-(23M/79M), same held-out moves with reconstructed 8-ply history. Our Maia-3
-numbers bracket the accuracies \citet{maia3chessformer} report on the {ALLIE}
-\citep{zhang2025allie} blitz test set ($56.6\%$ for 23M, $57.1\%$ for 79M; their protocol removes the
-first 10 plies and sub-30s-clock moves, ours does not), validating our Maia-3 integration.
-Note Maia-3 is trained on blitz games only and Maia-2's released model
-is rapid-trained, while these moves are rapid -- both baselines are
-therefore partially out-of-domain here, in opposite directions.}
-\label{tab:maia2-vs-maia3}
-\begin{tabular}{lccc}
-\toprule
-rating bucket & Maia-2 & Maia3-23M & Maia3-79M \\
-\midrule
-900--1200  & 0.487 & 0.519 & 0.521 \\
-1500--1800 & 0.513 & 0.546 & 0.551 \\
-2100--2300 & 0.518 & 0.568 & 0.588 \\
-2500--2800 & 0.520 & 0.588 & 0.612 \\
-2800+      & 0.485 & 0.568 & \textbf{0.580} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\subsection{Baseline validation} Maia-3 23M is the anchor. On our benchmark it reaches
+$\NMSevenNineTopOneRatioPctTwoEightZeroZeroFourZeroZeroZeroBlitz\%$ of the 79M variant's top-1 accuracy at
+$2800+$ (blitz) at a fraction of the cost; Appendix~\ref{app:m79} reports \textsc{Matilda} with the 79M
+variant as its frozen prior.
 
 Every headline number is re-verified empirically before reporting; the
 checks below are automated and run as part of the reproduction pipeline.
@@ -101,8 +78,9 @@ public use by Magnus Carlsen. A separate column gives informal
 identifications, each resting on a public basis recorded in the generating
 script: \texttt{Ediz\_Gurel} is the name of the GM and carries a verified GM
 title, and \texttt{howitzer14} is David Howell's public Chess.com handle. We
-found no public basis for the remaining accounts and leave them blank. Nine
-of the sixteen carry a FIDE title that Lichess verified; the other seven are
+found no public basis for the remaining accounts and leave them blank.
+$\NControlTopThreeKConcentrationTitledAccounts$ of the $\NMainBlitzThreeZeroZeroZeroPlayers$ carry a FIDE title that Lichess verified; the other
+$\NControlTopThreeKConcentrationUntitledAccounts$ are
 untitled accounts in good standing, which the filter cannot certify as
 human (Limitations).
 
@@ -165,7 +143,9 @@ can train while the other side's moves from the same game are evaluated. A
 game-identity re-extraction, verified row-identical to the original tranches,
 lets us exclude every evaluation row whose game contributed any training row
 from either side: $\NBreakdownsGameOverlapFreeTwoEightZeroZeroGain\%$ at
-$2800+$. Too few $3000+$ rows survive this filter for a separate estimate.
+$2800+$. At $3000+$ only $\NBreakdownsGameOverlapFreeThreeZeroZeroZeroN$ moves from
+$\NBreakdownsGameOverlapFreeThreeZeroZeroZeroPlayers$ players survive, giving
+$\NBreakdownsGameOverlapFreeThreeZeroZeroZeroGain\%$ $\NBreakdownsGameOverlapFreeThreeZeroZeroZeroCi$.
 Maia-3's published protocol \citep{maia3chessformer} drops the opening and
 positions under time pressure; approximating it as ply $\geq10$ and mover
 clock $\geq30$\,s gives $\NBreakdownsMatchedProtocolTwoEightZeroZeroGain\%$ at
@@ -186,16 +166,18 @@ $\NAnalysisChronoNoengineUnseenGain\%$). Leakage would make the seen players gai
 \subsection{Rating-input handling (no clipping above our range)} Because
 the top bands are where our gains concentrate, we verify Maia-3 receives
 high ratings faithfully. Its rating pathway clamps inputs to $[0,5000]$ --
-far above our $3300$ maximum -- and embeds them by continuous linear
+far above the highest rating we evaluate ($\NBreakdownsMaxEloEval$) -- and embeds them by continuous linear
 interpolation between two learned endpoint embeddings; there is no
 inference-time binning, and our pipeline feeds exact integer ratings, so
 $3000+$ rows are conditioned on their true ratings. A deterministic probe
 (\texttt{eval/probe\_elo\_response.py}: three fixed positions, both
 ratings swept $2400$--$3200$) shows the learned response does continue to
-move above $2600$ -- total-variation distance from the $2600$ output grows
-to $0.05$--$0.10$ by $3200$ in the opening and endgame positions -- but the
+move above $2600$ -- total-variation distance from the $2600$ output reaches
+$\NBreakdownsEloProbeOpeningThreeTwoZeroZeroTv$ by $3200$ in the opening position and
+$\NBreakdownsEloProbeEndgameThreeTwoZeroZeroTv$ in the endgame -- but the
 movement can be poorly grounded: in the middlegame position the top-move
-probability collapses from $0.65$ to $0.27$ at $3200$ (TV $0.39$), a swing
+probability collapses from $\NBreakdownsEloProbeMiddlegameTwoSixZeroZeroPTop$ to
+$\NBreakdownsEloProbeMiddlegameThreeTwoZeroZeroPTop$ at $3200$ (TV $\NBreakdownsEloProbeMiddlegameThreeTwoZeroZeroTv$), a swing
 the training signal cannot support: Maia-3 balances its training data
 over $100$-point rating bins up to $2600$, and all higher-rated games
 share one final bin under the same per-bin quota -- the entire $2600+$
@@ -230,7 +212,8 @@ re-annotate the same rows with Lc0 at $100$ to $12{,}800$ nodes and score
 the Lc0-trained model on them zero-shot (Table~\ref{tab:frontier}). At $2800+$
 the two engines are tied at every budget. At $3000+$ the gap to Stockfish
 shrinks from $\NFrontierThreeZeroZeroZeroNEightZeroZeroLcZeroMinusSf$
-$\NFrontierThreeZeroZeroZeroNEightZeroZeroCi$ at $800$ nodes to
+$\NFrontierThreeZeroZeroZeroNEightZeroZeroCi$ at $800$ nodes (on these re-annotated rows; the main
+table's $\NEnginesTableFourDiffThreeZeroZeroZeroSfMinusLcZero$ uses the original Lc0 features) to
 $\NFrontierThreeZeroZeroZeroNThreeTwoZeroZeroLcZeroMinusSf$
 $\NFrontierThreeZeroZeroZeroNThreeTwoZeroZeroCi$ at $3{,}200$, no longer
 significant, and stays there at $12{,}800$; as the model was trained on
@@ -257,7 +240,8 @@ moves, $\NSearchAllocPlayers$ players) with no candidate features and with
 engine features for only the prior's top $k$ candidates ($k \in \{1,2,4,8,16\}$;
 the others get the not-searched encoding the model already handles). With all
 $16$ it reproduces the main table row for row; that full search lowers NLL by
-$\NSearchAllocFullSearchGainPct\%$ over no search on these rows.
+$\NSearchAllocFullSearchGainPct\%$ over no search on these rows (all evaluation moves, so the
+figure differs from the search grid's stratified sample in Appendix~\ref{app:searchgrid}).
 
 \textbf{Measured costs and partial searches.} Costs are timed, not assumed:
 each setting runs in its own fresh Stockfish~17.1 process with the annotation
@@ -269,8 +253,7 @@ Repeated searches in fresh processes return identical moves and scores on
 $\NSearchAllocNoiseIdenticalPct\%$ of positions. Applied to every position,
 searching the top $k$ recovers little more than its cost share of the full
 gain: $\NSearchAllocTopkCaptureTwo\%$, $\NSearchAllocTopkCaptureFour\%$ and
-$\NSearchAllocTopkCaptureEight\%$ for $k = 2$, $4$ and $8$, and almost nothing
-($\NSearchAllocTopkCaptureOne\%$) for $k = 1$. The engine's value comes from
+$\NSearchAllocTopkCaptureEight\%$ for $k = 2$, $4$ and $8$, and almost nothing for $k = 1$. The engine's value comes from
 comparing candidates, not from scoring the prior's favourite alone; the search
 grid (Appendix~\ref{app:searchgrid}) confirms that no partial search is ever
 the best use of a given budget.
@@ -295,7 +278,8 @@ per model seed ($\NSaFiveSixETwoEPlayersPerSeed$ players), and lets a pre-search
 policy choose a depth per position. Measured costs are
 $\NSaFiveSixETwoEMeanSecDSix$, $\NSaFiveSixETwoEMeanSecDOneZero$,
 $\NSaFiveSixETwoEMeanSecDOneFour$ and $\NSaFiveSixETwoEMeanSecDTwoOne$\,s per
-position. At its own measured cost ($\NSaFiveSixETwoEMeanPolicySec$\,s, about
+position (timed on an Apple Silicon laptop; the search grid's timings, on a cluster CPU, are about
+$10\%$ higher). At its own measured cost ($\NSaFiveSixETwoEMeanPolicySec$\,s, about
 half of depth $14$) the policy keeps $\NSaFiveSixETwoEMeanCapturedPct\%$ of the
 depth-$14$ gain and beats a none/depth-$14$ mixture by
 $\NSaFiveSixETwoEMeanVsMixPct\%$, but compared with the best fixed mixture of
@@ -333,8 +317,8 @@ Appendix~\ref{app:searchgrid}.}
 the qualitative-breakdown appendix hard-asserts its own consistency (checkmate
 $\subseteq$ check; quiet-pawn $\cap$ check $=\emptyset$; castling moves a
 king; the rank-1 share must match Maia-3's independently-measured top-1
-accuracy) and records class base rates (castling $2.8\%$ of moves, mates
-$0.13\%$) in a provenance file checked by the conformance suite.
+accuracy) and records class base rates (on the clean blitz $2500+$ moves, castling is $\NBreakdownsClassRatePctCastle\%$ of moves and mates
+$\NBreakdownsClassRatePctMate\%$) in a provenance file checked by the conformance suite.
 
 \subsection{Reproduction}\label{app:repro}
 \begin{sloppypar}
@@ -348,7 +332,7 @@ the \LaTeX{} macros the text cites; \texttt{camera/make\_tables.py} and
 recomputes the rebuttal-period numbers as a consistency check. The bundle,
 the checkpoints of every model in Appendix~\ref{app:checkpoints}, the engine
 annotations, the strict account list and the code are released; the Maia-3
-featurization of the raw positions (about $290$\,GB) is not shipped but is
+featurization of the raw positions (about $240$\,GB) is not shipped but is
 regenerated from the public Lichess dumps by the released scripts, which print
 per-shard checksums of the Maia-3 outputs so a regenerated cache can be
 checked row for row. CIs are $95\%$ player bootstrap ($2{,}000$ resamples,

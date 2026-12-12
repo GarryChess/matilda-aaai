@@ -382,6 +382,14 @@ def sec_breakdowns(dm):
     tags = ["quiet_pawn", "castle", "check", "mate", "rook_open", "rook_semiopen", "knight_threat", "knight_fork", "knight_defend"]
     out["move_class"] = {t: {"n": int((m & dm[t].fillna(False).astype(bool)).sum()),
                              **by_band(dm[m & dm[t].fillna(False).astype(bool)], bands=[x for x in BANDS if x[0] in ("2500-2800", "2800+")])} for t in tags if t in dm}
+    # class base rates on the clean blitz 2500+ rows (supplement, move-tag provenance) and the highest
+    # evaluated rating (supplement, rating-input handling)
+    out["class_rate_pct"] = {t: round(100 * float((m & dm[t].fillna(False).astype(bool)).sum()) / int(m.sum()), 3)
+                             for t in tags if t in dm}
+    out["max_elo_eval"] = int(dm.loc[m, "elo_self"].max())
+    pr = json.load(open("data/movehead_cache/elo_response_probe.json"))
+    out["elo_probe"] = {pos: {e: {"p_top": v["p_top"], "tv": v["tv_vs_2600"]} for e, v in pr[pos]["by_elo"].items()}
+                        for pos in ("opening", "middlegame", "endgame")}
     out["seen_key"] = {k: by_band(dm[m & (dm["seen_key"].fillna(False).astype(bool) == v)], bands=[x for x in BANDS if x[0] in ("2800+", "3000+", "2500+")]) for k, v in (("seen", True), ("unseen", False))}
     out["seen_key_share"] = {name: round(100 * float(dm.loc[m & band_mask(dm, lo, hi), "seen_key"].fillna(False).astype(bool).mean()), 1) for name, lo, hi in BANDS}
     out["game_overlap_free"] = by_band(dm[m & ~dm["game_overlap"].fillna(False).astype(bool)], bands=[x for x in BANDS if x[0] in ("2800+", "3000+", "2500+")])
@@ -595,6 +603,9 @@ def sec_m79():
     pc = f"{C}/analysis/m79_prior_check.json"
     if os.path.exists(pc):
         out["prior_check"] = json.load(open(pc))
+        # Maia-3 23M top-1 as a share of Maia-3 79M's (blitz), quoted in Section 4.2
+        out["top1_ratio_pct"] = {b: round(100 * c["m23"]["top1"] / c["m79"]["top1"], 1)
+                                 for b, c in out["prior_check"].items() if b.endswith("blitz")}
     N["m79"] = out
 
 

@@ -8,7 +8,7 @@ the same evaluation rows.
 Each is one residual form over the legal moves -- off-candidate logits scaled
 by $a$, candidate logits $a\ell_i+\delta_i$, normalized over all legal
 moves -- fitted by L-BFGS on the NLL of the played move, with parameters per
-$100$-Elo band from $2500$ to $2900$ and one band above $3000$:
+$100$-Elo band from $2500$ to $3000$ and one band above $3000$:
 \begin{description}\itemsep2pt
 \item[Temperature.] $a=1/T$ with one $T$; per band; or $\log a$ linear in
 rating, time control and their interaction (``context''); optionally plus a

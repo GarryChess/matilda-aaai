@@ -13,6 +13,8 @@
   - The release ships game IDs, metadata, per-decision features and per-row results; see `../DATA_AVAILABILITY.md`.
 - **Prior configuration:** `go_pipeline/featurize/human_feat_hist.cfg`, with the rank profile `rank_<d>d`, `ignorePreRootHistory=false`, 1 symmetry and `nnRandomize=false`.
 
+**Quick check (no engine, minutes):** `bash go_pipeline/reproduce.sh verify` downloads the released per-move results, summaries and checkpoints (checked against `SHA256SUMS`), recomputes `metrics.json` for every cache and seed from the per-move results, asserts it matches the released copy, and rebuilds `go_bands.tex`, `go_decomp.tex` and the Go figure. `retrain` re-trains the KGS seeds from the released caches (professional caches are not released); `scratch` runs the two scripts below.
+
 **Steps** (from `go_pipeline/`; every stage skips existing outputs):
 1. **Professionals, both eras:**
    ```
