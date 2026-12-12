@@ -110,7 +110,8 @@ tools/scrub_check.py      fails if private identifiers or non-redistributable fi
 ```
 
 `pipeline/REPRODUCE.md`, `pipeline/RESULTS.md` and `pipeline/PIPELINE.md` describe the
-July submission pipeline. The `release/` documents supersede them for the camera-ready.
+July submission pipeline and are kept for reference; its data mirror is offline. The camera-ready
+results are reproduced from the `release/` documents and the public release bucket.
 
 ## What is not here
 

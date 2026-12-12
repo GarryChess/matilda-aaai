@@ -1,7 +1,7 @@
 # Reproducing the paper
 
 > **Camera-ready note.** Parts 0–2 below describe the July submission. Its Google Cloud mirror
-> (`fetch_mirror.py`, the `gsutil` commands) is no longer public, and the ~290 GB featurized caches are
+> (`fetch_mirror.py`, the `gsutil` commands) is no longer public, and the ~240 GB featurized caches are
 > rebuilt by script rather than downloaded. The camera-ready reproduction is `../release/REPRODUCE.md`,
 > with released files at https://matilda-aaai27-release.s3.amazonaws.com/index.html.
 

@@ -16,8 +16,9 @@ Every number in the camera-ready paper, the technical supplement and the arXiv v
 macro generated from one file, `pipeline/data/camera/numbers.json`. This index says which
 document reproduces which part of that file. Each `reproduce/*.md` gives exact commands in order.
 
-The July submission pipeline (`pipeline/REPRODUCE.md`, `pipeline/RESULTS.md`) still reproduces
-the submitted version. It is superseded for the camera-ready by the documents below.
+The July submission pipeline (`pipeline/REPRODUCE.md`, `pipeline/RESULTS.md`) is kept for
+reference only: its data mirror is offline, so it no longer runs end to end. The camera-ready
+results are reproduced by the documents below.
 
 ## Hardware and software
 - **Chess:** the cluster, preemptible CPU nodes (Slurm, `$PARTITION`). Jobs are resumable and
