@@ -16,7 +16,7 @@ import json
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BLUE, GREEN, GRAY, LIGHT, INK = "#2B5D95", "#2E8B57", "#8A94A1", "#7FA5CB", "#1A1A1A"
+BLUE, GREEN, GRAY, LIGHT, INK = "#1F3A68", "#A8322D", "#8C8279", "#C99A2E", "#1A1A1A"
 plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
                      "legend.fontsize": 6.5})
 NJ = json.load(open("data/camera/numbers.json"))
@@ -24,7 +24,7 @@ G, D = NJ["search_grid"], NJ["search_depth"]
 SEC = G["sec"]
 DEPTHS = (6, 10, 14, 21)
 KS = (1, 2, 4, 8, 16)
-KCOL = {1: "#C9D9EA", 2: "#A6C1DD", 4: "#7FA5CB", 8: "#4F7FB0", 16: BLUE}
+KCOL = {1: "#C5CCDA", 2: "#97A5C0", 4: "#6B7EA2", 8: "#425983", 16: BLUE}
 LEFT = 0.012
 
 
@@ -38,7 +38,7 @@ def main():
         a.plot(xs, ys, "-o", color=KCOL[k], ms=3.2 if k < 16 else 4, lw=1.1 if k < 16 else 1.5,
                label=("all 16 candidates" if k == 16 else f"prior's top {k}"), zorder=3 if k == 16 else 2)
         a.annotate("all 16" if k == 16 else f"top {k}", (xs[-1], ys[-1]), xytext=(8, 0), textcoords="offset points",
-                   va="center", fontsize=6.5, color=KCOL[k] if k > 2 else "#7FA5CB")
+                   va="center", fontsize=6.5, color=KCOL[k] if k > 2 else "#6B7EA2")
     keys = [f"d{d}k16" for d in DEPTHS]
     a.plot([SEC[x]["mean"] for x in keys], [R[x]["nll"] for x in keys], "--", color=INK, lw=0.9,
            label="depth-aware retrained, all 16", zorder=4)

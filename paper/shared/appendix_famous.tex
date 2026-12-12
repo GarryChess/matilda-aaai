@@ -5,17 +5,17 @@
 How well do the models predict the moves of the strongest players in history? We take the ten
 players of a chess.com all-time ranking \citep{chesscom2025best} -- Lasker, Capablanca, Alekhine, Botvinnik, Tal, Fischer,
 Karpov, Kasparov, Kramnik and Carlsen -- and score every one of their recorded moves with the frozen
-camera-ready models, without retraining anything. This section is illustrative: the games are
+\textsc{Matilda} models, without retraining anything. This section is illustrative: the games are
 outside the models' training domain in several ways, and we list them below.
 
 \textbf{Data.} Game collections for the ten players come from chessgames.com \citep{chessgames} (downloaded with a
-paid membership on 2026-12-09); we do not redistribute them in any form and report aggregates only.
+paid membership on December 9, 2026); we do not redistribute them in any form and report aggregates only.
 We keep games from the standard starting position between two individual players (dropping
 set-up positions, Chess960, odds and consultation games), read only the main line, drop games that
 do not parse, are unfinished or are shorter than ten moves, and remove duplicates within a
 collection. Only the listed player's own moves are scored, and a game between two of them is
 scored once from each side. This leaves $\NFamousCleanPooledGames$ games and
-$\NFamousCleanPooledDecisions$ decisions. Event names determine the game type: blitz, rapid and
+$\NFamousCleanPooledDecisions$ moves. Event names determine the game type: blitz, rapid and
 online games form the \emph{fast} group, which is closest to the online blitz the models were
 trained on; everything else is \emph{classical}. Simultaneous exhibitions and blindfold games are
 excluded from the results.
@@ -33,13 +33,13 @@ to $\NFamousSensitivityFastMTwoZeroZeroGain\%$ and $\NFamousSensitivityFastPTwoZ
 (classical: $\NFamousSensitivityClassicalZeroSameGamesGain\%$, $\NFamousSensitivityClassicalMTwoZeroZeroGain\%$,
 $\NFamousSensitivityClassicalPTwoZeroZeroGain\%$).
 
-\textbf{Models.} All are scored on identical decisions: Maia-3 23M (the reference), Maia-3 79M,
+\textbf{Models.} All are scored on identical moves: Maia-3 23M (the reference), Maia-3 79M,
 Allie (policy only; its time-control input knows blitz controls only, so rapid and classical games
-get its unknown token), \textsc{Matilda} (three seeds, Stockfish 17.1 depth-14 features on the prior's top 16
-candidates), \textsc{Matilda} with a personal style vector fitted on the earlier half of each
+get its unknown token), \textsc{Matilda} on the Maia-3 23M prior (three seeds, Stockfish 17.1 depth-14 features on the prior's top 16
+candidates), \textsc{Matilda} with a style vector fitted on the earlier half of each
 player's games and scored on the later half, and the depth-aware variant described below. Gains are relative NLL improvements over Maia-3 23M
 with $95\%$ game-bootstrap intervals for \textsc{Matilda} (games resampled, 2{,}000 draws);
-cells with fewer than $300$ decisions are omitted.
+cells with fewer than $300$ moves are omitted.
 
 \begin{table*}[htbp]
 \centering
@@ -65,7 +65,7 @@ engine-free variant loses ground everywhere (a 90+30 time control lies outside i
 range), and the classical result moves by several points when the ratings are shifted. The pre-war
 players have almost no fast games, so their rows rest on this out-of-domain setting alone.
 
-The personal style vector behaves differently in the two settings. On fast games it adds little
+The style vector behaves differently in the two settings. On fast games it adds little
 over the generic vector on the same later-half games (Carlsen $\NFamousCarlsenFastIdentityLateGain\%$,
 Kasparov $\NFamousKasparovFastIdentityLateGain\%$, Kramnik $\NFamousKramnikFastIdentityLateGain\%$),
 as for the online players in the main text. On classical games it adds far more
@@ -75,9 +75,9 @@ training data -- here the classical time control and the assigned ratings -- so 
 classical gains as adaptation to an unfamiliar setting rather than as a measure of individual style.
 
 The ``$+$d21$+$style'' column gives the depth-aware model of the search-depth experiments, which is told how deep
-each engine search went, with depth-21 evidence and the personal vector, on the later half of the fast
+each engine search went, with depth-21 candidate features and the style vector, on the later half of the fast
 games. It improves on the style model (Carlsen $\NFamousCarlsenFastMatildaDepthTwoOneStyleGain\%$ vs.\
 $\NFamousCarlsenFastDTwoOneRowsStyleGain\%$ on the same moves), but the same model given the usual
-depth-14 evidence does as well (Carlsen $\NFamousCarlsenFastDepthOneFourStyleGain\%$, Karpov
+depth-14 candidate features does as well (Carlsen $\NFamousCarlsenFastDepthOneFourStyleGain\%$, Karpov
 $\NFamousKarpovFastDepthOneFourStyleGain\%$ vs.\ $\NFamousKarpovFastMatildaDepthTwoOneStyleGain\%$ at depth 21):
 the improvement comes from the depth-aware training, not from searching deeper.

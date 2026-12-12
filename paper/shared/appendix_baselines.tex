@@ -25,8 +25,8 @@ engine evaluations \citep{regan2011intrinsic,anderson2017assessing}, here on
 top of the human prior.
 \item[\piKL{} form.] $a=\alpha$, $\delta_i=\beta\,Q(c_i)$ with $Q$ the engine
 score mapped to a win probability by a logistic curve: the closed-form
-one-step KL-regularized policy $\propto P_H^{\alpha}\exp(\beta Q)$
-\citep{jacob2022pikl}, per band.
+one-step KL-regularized policy of \citet{jacob2022pikl},
+$\propto P_H^{\alpha}\exp(\beta Q)$, per band.
 \end{description}
 
 \subsection{Maia-3 fine-tuned on elite data}
@@ -43,8 +43,8 @@ the residual starts at zero.
 \subsection{Allie}
 Allie \citep{zhang2025allie} reads the full move sequence from the start of
 the game, both ratings and a time-control token. We fetched the full game of
-every evaluation decision at $2800+$ and of a $2500$--$2800$ sample through the
-Lichess game export, matched each decision to its game, ply and players
+every evaluation move at $2800+$ and of a $2500$--$2800$ sample through the
+Lichess game export, matched each move to its game, ply and players
 (blitz games only, the time controls Allie was trained on), and scored the
 released ICLR-2025 model: the policy's probability of the played move,
 normalized over legal moves, from one causal forward pass per game. Allie 2.0
@@ -52,37 +52,9 @@ is not used: its training data overlap our evaluation months. With its
 adaptive search -- Monte Carlo tree search with a budget set by the predicted
 pondering time -- the output is a chosen move rather than a calibrated
 distribution, so we report top-$1$ accuracy on a stratified sample
-($\NBaselinesAllieSearchTwoEightZeroZeroN$ decisions at $2800+$): there the
+($\NBaselinesAllieSearchTwoEightZeroZeroN$ moves at $2800+$): there the
 search raises Allie's top-$1$ from $\NBaselinesAllieSearchTwoEightZeroZeroTopOnePolicy\%$
 to $\NBaselinesAllieSearchTwoEightZeroZeroTopOne\%$, against
 $\NBaselinesAllieSearchTwoEightZeroZeroTopOneMThree\%$ for Maia-3 and
 $\NBaselinesAllieSearchTwoEightZeroZeroTopOneMatilda\%$ for \textsc{Matilda}
-on the same decisions.
-
-\section{Glossary}\label{app:glossary}
-\begin{description}\itemsep1pt
-\item[Blitz, rapid.] Lichess time controls by estimated game duration
-$b+40i$ for base time $b$ and increment $i$ seconds: blitz under $8$ minutes,
-rapid $8$ to $25$.
-\item[Elo band.] A range of the mover's Lichess rating at the time of the move.
-Lichess ratings run higher than FIDE ratings for the same player.
-\item[Centipawn (cp).] An engine's evaluation unit: a hundredth of a pawn. A
-move's centipawn loss is how much worse the engine scores it than its best
-candidate.
-\item[Engine, search, node budget.] Stockfish searches a game tree to a set
-depth; Lc0 runs Monte Carlo tree search for a set number of nodes. A deeper
-search or larger budget is a stronger evaluation.
-\item[UCI.] The Universal Chess Interface, the standard protocol through which
-engines report per-move scores.
-\item[BOT, TOS, closed.] Lichess marks engine accounts with the BOT title and
-accounts found to violate its terms of service (including engine use) with a
-TOS flag; a closed account has been disabled by its owner or by Lichess.
-\item[FIDE-titled account.] A Lichess account carrying a title (GM, IM, \dots)
-that Lichess has verified against the player's FIDE identity.
-\item[NLL, top-1.] The negative log-probability a model assigns to the move
-actually played (lower is better), and whether its most probable move is the
-one played.
-\item[Ply.] One move by one side; a game's first move by White is ply $1$.
-\item[Dan, professional (Go).] Amateur Go ranks run from kyu to dan
-($1$--$9$); professionals hold separate ranks and play over the board.
-\end{description}
+on the same moves.

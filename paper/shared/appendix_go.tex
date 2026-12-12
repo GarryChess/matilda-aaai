@@ -11,7 +11,7 @@ human-imitation network \texttt{b18c384nbt-humanv0}
 KataGo's dan-rank profiles (\texttt{rank\_1d}--\texttt{rank\_9d};
 professionals at the top profile) and given the game's move history, as
 in KataGo's own human-imitation configurations; it predicts the move a
-human of that rank would play. The search evidence comes from KataGo's
+human of that rank would play. The candidate features come from KataGo's
 \texttt{g170 b10c128} network \citep{katagonetworks} run as a search over
 each position's candidate moves. The re-ranker is the same residual
 design as \textsc{Matilda}: a $0.5$M-parameter network over the prior's
@@ -21,7 +21,7 @@ centipawn block: winrate, score lead, lead loss versus the best-scoring
 candidate, search rank, and a search-top-choice flag. As in chess, two
 models are trained on identical data with the same seed, differing only
 in whether the search-feature block is present; their difference -- the
-search marginal -- isolates what the search evidence contributes.
+search marginal -- isolates what the candidate features contribute.
 Personalization is the same per-player embedding mechanism.
 
 \subsection{Data and split}
@@ -32,14 +32,14 @@ gap -- in two bands: $5$--$6$
 dan and $7$ dan$+$. The window ends before the 2016 AlphaGo match
 \citep{masteringgo}, so amateur play here predates engine influence.
 Players contribute $7$--$8$ training games on average (at most $65$).
-\textbf{Professionals.} Official tournament games from kifubara.app
-(GoGoD records) \citep{gogod,kifubara}: $5{,}000$ games played in 2025
+\textbf{Professionals.} Official tournament games from kifubara.app,
+GoGoD records \citep{gogod,kifubara}: $5{,}000$ games played in 2025
 (AI era) and $5{,}000$ played in 2014--15 (pre-AI) -- two batches roughly
 ten years apart, cleanly on either side of the 2016 AlphaGo--Lee
 Sedol match. Per-player
 temporal selection keeps $120$ players (AI era) and $121$ (pre-AI) with
-three training games each ($\sim$$330$ training decisions per player):
-$40{,}142$ training and $13{,}625$ evaluation decisions in the AI-era
+three training games each ($\sim$$330$ training moves per player):
+$40{,}142$ training and $13{,}625$ evaluation moves in the AI-era
 batch, $40{,}101$ and $13{,}158$ pre-AI.
 
 \textbf{Move history.} The submitted version queried the prior without
@@ -76,12 +76,12 @@ over the submitted, history-free prior ($+2.22\%$ and $+1.82\%$): part of
 what search supplied there, the move history supplies. The era contrast --
 the protocol-matched comparison this experiment was designed around -- is
 null. Professional convergence on
-search-approved moves is not an engine-era phenomenon; what the search
-evidence prices is professional skill itself, which the amateur bands,
+search-approved moves is not an engine-era phenomenon; what the candidate
+features price is professional skill itself, which the amateur bands,
 even at $7$ dan, do not reach.
 Figure~\ref{fig:gorankcond} and Figure~\ref{fig:goply} give the same
 qualitative breakdowns as the chess appendix: the gain concentrates on
-decisions where the prior's ranking was wrong, and grows through the
+moves where the prior's ranking was wrong, and grows through the
 game rather than living in memorized openings. The payoff concentrating
 on a few top candidates mirrors de Groot's account of expert
 investigation -- deep verification of only a handful of candidate moves
@@ -91,14 +91,14 @@ investigation -- deep verification of only a handful of candidate moves
 \centering
 \caption{Go populations: evaluation size, the frozen prior's absolute
 performance, the with-search model's gain, and the seed-paired search
-marginal ($95\%$ player-stratified bootstrap CIs, 2000 resamples).}
+marginal ($95\%$ player-stratified bootstrap CIs, $2{,}000$ resamples).}
 \label{tab:gobands}
 {\small\setlength{\tabcolsep}{3pt}\input{tables/go_bands}}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.72\linewidth]{figures/go_rank_conditioning}
+\includegraphics[width=3.3in]{figures/go_rank_conditioning}
 \caption{Go professionals (AI era): re-ranking pays where the prior's
 rank of the played move was wrong -- the chess pattern reproduced.}
 \label{fig:gorankcond}
@@ -106,8 +106,8 @@ rank of the played move was wrong -- the chess pattern reproduced.}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.8\linewidth]{figures/go_ply_curves}
-\caption{Go professionals (AI era): search-evidence gain by game phase.}
+\includegraphics[width=3.3in]{figures/go_ply_curves}
+\caption{Go professionals (AI era): candidate-feature gain by game phase.}
 \label{fig:goply}
 \end{figure}
 
@@ -167,7 +167,7 @@ negative slices make the positive shares exceed one.}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/go_engine_split}
+\includegraphics[width=2.35in]{figures/go_engine_split}
 \caption{Go professionals (AI era): gain split by played-move agreement
 with the search's top choice.}
 \label{fig:goenginesplit}
@@ -187,15 +187,15 @@ annotation-matched; the clean, same-protocol comparison in this paper is
 of the games. A second caveat cuts the same way: amateurs who calculate
 explicitly only in rare, sharp positions could hide a small real effect
 inside the tight $\sim$$0$ intervals -- a marginal confined to a few
-percent of decisions would be invisible at this scale. The amateur null
+percent of moves would be invisible at this scale. The amateur null
 is therefore best read as no measurable marginal under this protocol
 and budget, not as proof of absence.
 
 \subsection{Personalization}
 Per-player embeddings add nothing for professionals
 ($\NGoProTwoZeroTwoFiveDerivedProIdentityPct\%$ identity marginal in 2025,
-$\NGoProTwoZeroOneFourDerivedProIdentityPct\%$ in 2014--15, personal
-versus generic on the same rows). This null is
+$\NGoProTwoZeroOneFourDerivedProIdentityPct\%$ in 2014--15, the player's style vector
+versus the generic vector on the same rows). This null is
 budget-limited -- three training games per player is far below the
 chess experiments' per-player history -- so it is not evidence against
 personalization as such. The stronger null is KGS, where players
@@ -241,8 +241,8 @@ Silicon machine -- PyTorch on the MPS backend for training and scoring,
 KataGo v1.16.5 for the featurization and search stages.
 
 \subsection{Reproduction}
-Cached artifacts (per-decision features and per-candidate annotations for
-the KGS populations; trained checkpoints, per-decision results, and game
+Cached artifacts (per-move features and per-candidate annotations for
+the KGS populations; trained checkpoints, per-move results, and game
 IDs and metadata for all populations) are publicly readable at
 \url{https://matilda-aaai27-release.s3.amazonaws.com/index.html} (Go section).
 The professional game records themselves are GoGoD-licensed and not

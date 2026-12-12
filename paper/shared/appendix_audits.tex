@@ -6,12 +6,12 @@ Table~\ref{tab:maia2-vs-maia3}.
 \begin{table}[htbp]
 \centering
 \caption{Top-1 move-matching accuracy by rating: Maia-2 rapid vs.\ Maia-3
-(23M/79M), same held-out decisions with reconstructed 8-ply history. Our Maia-3
+(23M/79M), same held-out moves with reconstructed 8-ply history. Our Maia-3
 numbers bracket the accuracies \citet{maia3chessformer} report on the {ALLIE}
 \citep{zhang2025allie} blitz test set ($56.6\%$ for 23M, $57.1\%$ for 79M; their protocol removes the
 first 10 plies and sub-30s-clock moves, ours does not), validating our Maia-3 integration.
 Note Maia-3 is trained on blitz games only and Maia-2's released model
-is rapid-trained, while these decisions are rapid -- both baselines are
+is rapid-trained, while these moves are rapid -- both baselines are
 therefore partially out-of-domain here, in opposite directions.}
 \label{tab:maia2-vs-maia3}
 \begin{tabular}{lccc}
@@ -32,7 +32,7 @@ checks below are automated and run as part of the reproduction pipeline.
 
 \subsection{Tranche selection details} The main paper's tranche table
 compresses the selection rules; this is the full set. Named-player tranches keep
-only players with enough history ($\geq600$ decisions for the pool,
+only players with enough history ($\geq600$ moves for the pool,
 $\geq100$ for GM and $3000+$, $\geq300$ for club, whose players are first
 hash-sampled $1$-in-$500$). Per-player caps then bound contributions: a
 $1{,}500$-row total across the window for the pool, keeping it broad;
@@ -45,7 +45,7 @@ loaders, before all training and evaluation (Table~\ref{tab:audit}).
 
 \subsection{Account audit}\label{app:audit}
 Every account we train or evaluate on was resolved against the Lichess \citep{lichessdb} users
-API, first in July 2026 and again on 2026-10-25 ($\NAuditRequeryN$ accounts).
+API, first in July 2026 and again on October 25, 2026 ($\NAuditRequeryN$ accounts).
 The API returns the BOT title and the Terms-of-Service flag only for open
 accounts; for a closed account it returns only that the account is
 disabled. A filter on titles and flags alone -- the filter of the submitted
@@ -78,7 +78,7 @@ removes humans who left: the filter is conservative, not targeted.
 \centering
 \caption{Engine behavior by account group: median share of moves matching
 Stockfish's top candidate (\%) and median centipawn loss, $2800+$
-decisions of all accounts before filtering.}
+moves of all accounts before filtering.}
 \label{tab:behavior}
 \input{tables/cam_behavior}
 \end{table}
@@ -87,16 +87,16 @@ decisions of all accounts before filtering.}
 is not proof of unaided play. We therefore report three narrower populations
 (main text): FIDE-titled open accounts, whose identities Lichess verifies
 ($\NMainTitledTwoEightZeroZeroGain\%$ at $2800+$, $\NMainTitledTwoEightZeroZeroPlayers$
-players); games whose opponent also passes the filter
+players); games where the opponent also passes the filter
 ($\NMainOppCleanOppOpenTwoEightZeroZeroGain\%$; opponents are known for the
-decisions matched to their full games); and Go professionals, whose games are
+moves matched to their full games); and Go professionals, whose games are
 played over the board.
 
 \textbf{The $3000+$ accounts.} Table~\ref{tab:top3k} lists every account
 behind the $3000+$ blitz evaluation rows of the main table. Accounts are
 given by their public Lichess username. A real name appears only where the
 account holder states it publicly: the name field of their own Lichess
-profile (read on 2026-12-08) or, for \texttt{DrNykterstein}, the account's
+profile (read on December 8, 2026) or, for \texttt{DrNykterstein}, the account's
 public use by Magnus Carlsen. A separate column gives informal
 identifications, each resting on a public basis recorded in the generating
 script: \texttt{Ediz\_Gurel} is the name of the GM and carries a verified GM
@@ -108,7 +108,7 @@ human (Limitations).
 
 The band is concentrated: the three accounts with the most rows, all
 untitled and without any public identification, supply
-$\NControlTopThreeKConcentrationTopThreeRowShare\%$ of its decisions. On them
+$\NControlTopThreeKConcentrationTopThreeRowShare\%$ of its moves. On them
 \textsc{Matilda} gains $\NControlTopThreeKConcentrationTopThreeVsMThreeGain\%$
 $\NControlTopThreeKConcentrationTopThreeVsMThreeCi$ over Maia-3 with an engine
 marginal of $\NControlTopThreeKConcentrationTopThreeEngineMarginalGain\%$
@@ -130,7 +130,7 @@ assistance would also produce, which the filter cannot rule out.
 \begin{table}[htbp]
 \centering
 \caption{Accounts behind the $3000+$ blitz evaluation rows (strict filter),
-by number of evaluation decisions. Title: Lichess-verified FIDE title.
+by number of evaluation moves. Title: Lichess-verified FIDE title.
 Stated name: from the account holder's own public profile or public
 self-attribution. $^*$The account holder states their name publicly but is
 a minor, so we print neither the name nor the account. Informal identification: not stated by the
@@ -142,7 +142,7 @@ account holder; basis in the text.}
 \subsection{No label injection} Candidates are Maia-3's own top-$16$; the
 played move is never added. On the clean benchmark the played move is among
 them on $\NMainTopOneSixCoveragePctTwoFiveZeroZeroTwoEightZeroZero\%$ of
-$2500$--$2800$ decisions and $\NMainTopOneSixCoveragePctThreeZeroZeroZero\%$ at
+$2500$--$2800$ moves and $\NMainTopOneSixCoveragePctThreeZeroZeroZero\%$ at
 $3000+$ -- genuine misses that pattern with Maia-3's out-of-domain error, where
 an injected set would read exactly $100\%$. On those outside rows the model
 still gains $\NBreakdownsOutsideTopOneSixTwoFiveZeroZeroGain\%$, through the
@@ -207,7 +207,7 @@ clipped, but the learned mapping there is thin -- exactly the regime the
 engine features repair.
 
 \subsection{Engine-signal robustness}
-\textbf{Depth.} A sample of evaluation-side decisions was annotated at both the
+\textbf{Depth.} A sample of evaluation-side moves was annotated at both the
 production setting (depth $14$ / $10$\,s) and depth $21$ / $30$\,s
 ($\NAnalysisDualDepthSZeroNDualRows$ clean rows; the $3000+$ tranche is left out
 because its candidates changed when it was re-featurized). The two depths
@@ -252,8 +252,8 @@ system can search none, some or all of the prior's candidates, at any engine
 budget. We ask whether the right choice is predictable before searching. This
 is a feasibility probe, not a search controller, and its answer is mostly
 negative once cheap searches are among the options. The final model (three
-seeds) re-scores every main-benchmark evaluation decision ($\NSearchAllocRows$
-decisions, $\NSearchAllocPlayers$ players) with no engine evidence and with
+seeds) re-scores every main-benchmark evaluation move ($\NSearchAllocRows$
+moves, $\NSearchAllocPlayers$ players) with no candidate features and with
 engine features for only the prior's top $k$ candidates ($k \in \{1,2,4,8,16\}$;
 the others get the not-searched encoding the model already handles). With all
 $16$ it reproduces the main table row for row; that full search lowers NLL by
@@ -280,7 +280,7 @@ regressor predicts the NLL gain over no search from strictly pre-search
 features: rating, ply, phase, clock and time control, the prior's top-$16$
 probabilities, its entropy and top-$1$ margin, and the numbers of legal moves
 and candidates. It is fitted on half of the players and evaluated on the other
-half ($\NSearchAllocBinaryNTest$ decisions, $\NSearchAllocBinaryPlayersTest$
+half ($\NSearchAllocBinaryNTest$ moves, $\NSearchAllocBinaryPlayersTest$
 players, three player splits $\times$ three model seeds). Choosing per
 position between no search and a full depth-$14$ search, gradient-boosted
 trees keep $\NSearchAllocBinaryGbmCapturedPct\%$ of the full-search gain at half
@@ -307,7 +307,7 @@ three seeds. A cheap fixed search captures most of the gain; deciding per
 position adds nothing measurable on top.
 
 \textbf{Lc0 node budgets.} On the Lc0 node-budget rows ($2800+$,
-$\NSearchAllocLcZeroRows$ decisions), measured costs relative to $800$ nodes are
+$\NSearchAllocLcZeroRows$ moves), measured costs relative to $800$ nodes are
 $\NSearchAllocLcZeroCostOneZeroZeroRel$ ($100$), $\NSearchAllocLcZeroCostThreeTwoZeroZeroRel$
 ($3{,}200$) and $\NSearchAllocLcZeroCostOneTwoEightZeroZeroRel$ ($12{,}800$),
 from $\NSearchAllocLcZeroCostN$ timed positions in the Lc0 0.31.2 container on
@@ -315,9 +315,9 @@ the July network and backend. Almost all of Lc0's gain comes from searching at
 all: $100$ nodes nearly match $3{,}200$, and learned allocation does not beat
 random mixing (boosted trees $\NSearchAllocLcZeroGbmVsChordPct\%$).
 
-\begin{figure}[htbp]
+\begin{figure*}[tb]
 \centering
-\includegraphics[width=\linewidth]{figures/cam_search_alloc}
+\includegraphics[width=\textwidth]{figures/cam_search_alloc}
 \caption{Search-allocation probe: NLL against measured search cost on held-out
 players (one player split and model seed; the text gives all nine). (a)~Stockfish:
 choosing per position among no search and searching the prior's top-$k$
@@ -327,7 +327,7 @@ policy beats random mixing for Stockfish but not for Lc0, and stays well short
 of the ceiling. Cheaper fixed depths, absent here, are compared in
 Appendix~\ref{app:searchgrid}.}
 \label{fig:searchpolicy}
-\end{figure}
+\end{figure*}
 
 \subsection{Move-tag conformance} The tagging pass behind
 the qualitative-breakdown appendix hard-asserts its own consistency (checkmate
@@ -340,7 +340,7 @@ $0.13\%$) in a provenance file checked by the conformance suite.
 \begin{sloppypar}
 Every number in the paper and this supplement is generated from one bundle
 by one script. The bundle holds the benchmark row index (each held-out
-decision with its attributes and the strict account mask), every model's
+move with its attributes and the strict account mask), every model's
 per-row evaluation on those rows, and the analysis outputs. The script
 \texttt{camera/make\_numbers.py} turns them into \texttt{numbers.json} and
 the \LaTeX{} macros the text cites; \texttt{camera/make\_tables.py} and

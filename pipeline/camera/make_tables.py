@@ -40,7 +40,7 @@ for b in BL + POOL:
                 f"{g(ident, ci=False)} & {t.get('m3', 0):.1f} $\\to$ {t.get('model', 0):.1f}"
                 + (f" $\\to$ {tp:.1f}" if tp else "") + " \\\\")
 write("cam_mainbands", "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrr@{}}\n\\toprule\n"
-      "Elo band & players & NLL M3 & \\textsc{Matilda} gain \\% [95\\% CI] & no engine & $+$personal & top-1 M3 $\\to$ M $\\to$ $+$p \\\\\n\\midrule\n"
+      "Elo band & players & Maia-3 (NLL) & \\textsc{Matilda} gain \\% [95\\% CI] & $-$engine & $+$style & top-1 M3 $\\to$ M $\\to$ $+$s \\\\\n\\midrule\n"
       + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular*}\n")
 
 # ---- Table: baselines (same rows, same candidates and engine features) ------------------
@@ -144,7 +144,7 @@ write("cam_e8", "\\begin{tabular}{lrrrr}\n\\toprule\n & \\multicolumn{2}{c}{NLL}
 # ---- Table: tranches after the strict account filter -------------------------------------
 K = N["audit"]["masks"]["per_split_kept"]
 f = lambda v: f"{v / 1e6:.2f}M" if v >= 1e5 else f"{v / 1e3:.0f}k"
-tr = [("pool", "both $\\geq2500$", "style"), ("pool remainder", "not selected", None),
+tr = [("pool", "both $\\geq2500$", "style"), ("pool remainder", "rest of pool", None),
       ("GM", "mover $\\geq2800$", "hi2800"), ("$3000+$ (24\\,mo)", "mover $\\geq3000$", "hi3k"),
       ("club", "mover $1000$--$2500$", "lostyle")]
 rows = []
@@ -166,7 +166,7 @@ if F:
     rows = [f"{v['name']} & \\texttt{{{a.replace('_', chr(92) + '_')}}} & {v['n']:,} & {v['elo']} & {sg(v['noengine'])} & "
             f"{sg(v['base'])} & {sg(v['matilda'])} & {sg(v.get('identity'))} \\\\" for a, v in F.items() if v.get("n")]
     write("cam_famous", "\\begin{tabular}{llrrcccc}\n\\toprule\n"
-          "player & account & $n$ & Elo & no engine & \\textsc{Base} & \\textsc{Matilda} & $+$personal \\\\\n\\midrule\n"
+          "player & account & $n$ & Elo & $-$engine & \\textsc{Base} & \\textsc{Matilda} & $+$style \\\\\n\\midrule\n"
           + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
 
 # ---- Table: post-hoc club vectors (supplement) -----------------------------------------
@@ -174,7 +174,7 @@ CL = N.get("style", {}).get("club_identity", {})
 if CL:
     rows = [f"{lab(b)} & {x['players']:,} & {g(x)} \\\\" for b, x in CL.items() if b != "1000-2500"]
     rows.append("\\midrule\n" + f"{lab('1000-2500')} & {CL['1000-2500']['players']:,} & {g(CL['1000-2500'])} \\\\")
-    write("cam_club", "\\begin{tabular}{lrr}\n\\toprule\nElo band & players & personal vs.\\ generic \\% [95\\% CI] \\\\\n\\midrule\n"
+    write("cam_club", "\\begin{tabular}{lrr}\n\\toprule\nElo band & players & style vs.\\ generic \\% [95\\% CI] \\\\\n\\midrule\n"
           + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
 
 # ---- Table: prospective replication, June-November 2026 games (supplement / main draft) --
@@ -205,7 +205,7 @@ if M79:
     write("cam_m79", "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrrr@{}}\n\\toprule\n"
           " & & \\multicolumn{4}{c}{prior: Maia-3 79M} & \\multicolumn{2}{c}{prior: Maia-3 23M} & \\\\\n"
           "\\cmidrule(lr){3-6}\\cmidrule(lr){7-8}\n"
-          "Elo band & players & NLL & \\textsc{Matilda} & no engine & engine marginal & \\textsc{Matilda} & engine marginal & 79M vs.\\ 23M \\\\\n\\midrule\n"
+          "Elo band & players & NLL & \\textsc{Matilda} & $-$engine & engine marginal & \\textsc{Matilda} & engine marginal & 79M vs.\\ 23M \\\\\n\\midrule\n"
           + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular*}\n")
 
 
@@ -237,7 +237,7 @@ if F:
         rows.append("\\midrule")
     rows = rows[:-1]
     write("cam_famous10", "\\begin{tabular}{l r " + "r" * len(cols) + " r}\n\\toprule\n"
-          "player & decisions & " + " & ".join(h for _, h in cols) + " & top-1 M3 $\\to$ M \\\\\n\\midrule\n"
+          "player & moves & " + " & ".join(h for _, h in cols) + " & top-1 M3 $\\to$ M \\\\\n\\midrule\n"
           + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
 
 

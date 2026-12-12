@@ -34,15 +34,20 @@ import make_numbers as mn  # noqa: E402  (loads the benchmark rows at import)
 from make_numbers import KEY, C, MAIN, BLITZ, attach, seeded, gain, band_mask  # noqa: E402
 
 OUT = "../paper/aaai/figures"
-BLUE, GREEN, GRAY, LIGHT = "#2B5D95", "#2E8B57", "#8A94A1", "#7FA5CB"
+BLUE, GREEN, GRAY, LIGHT = "#1F3A68", "#A8322D", "#8C8279", "#C99A2E"
 INK = "#1A1A1A"
 DPI = 300
 NUM = json.load(open(f"{C}/numbers.json"))
 STYLE_SEEDS = [f"{C}/perrow/style_s{s}.parquet" for s in range(3)]
 HAVE_STYLE = all(os.path.exists(p) for p in STYLE_SEEDS)
 TWO_BANDS = [("2500-2800", 2500, 2800, LIGHT, "s--"), ("2800+", 2800, 9999, BLUE, "o-")]
-plt.rcParams.update({"font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9,
-                     "xtick.labelsize": 8.5, "ytick.labelsize": 8.5, "legend.fontsize": 8})
+# sized for one column (3.4 in) and the main-text figures' type sizes; no in-plot titles (captions carry them)
+plt.rcParams.update({"font.size": 7.5, "axes.titlesize": 7.5, "axes.labelsize": 7.5,
+                     "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 6.5,
+                     "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+                     "xtick.major.size": 2.5, "ytick.major.size": 2.5})
+EKW = {"lw": 0.7, "ecolor": INK}  # error bars
+CAP = 1.5
 
 
 def save(fig, name):
@@ -105,7 +110,7 @@ PLY = [(1, 10, "<10"), (10, 20, "10-19"), (20, 30, "20-29"), (30, 40, "30-39"), 
 def fig_ply(dm, sel, blitz):
     ref = NUM["breakdowns"]["ply"]
     x = np.arange(len(PLY))
-    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    fig, ax = plt.subplots(figsize=(3.4, 2.2))
     res = {}
     for band, lo, hi, color, fmt in TWO_BANDS:
         pts = []
@@ -115,12 +120,13 @@ def fig_ply(dm, sel, blitz):
                 check(g["gain"], ref[f"{a}-{b}"][band]["gain"], f"ply {a}-{b} {band}")
             pts.append(g)
         y = np.array([p["gain"] for p in pts]); l = np.array([p["ci"][0] for p in pts]); h = np.array([p["ci"][1] for p in pts])
-        ax.plot(x, y, fmt, color=color, lw=1.8, ms=4.5, label=f"{band} (Matilda vs Maia-3)")
+        ax.plot(x, y, fmt, color=color, lw=1.2, ms=3, label=band.replace("-", "–"))
         ax.fill_between(x, l, h, color=color, alpha=0.18, lw=0)
         res[band] = {lab: (p["gain"], p["ci"], p["n"]) for (_, _, lab), p in zip(PLY, pts)}
     ax.set_xticks(x); ax.set_xticklabels([p[2] for p in PLY])
-    ax.set_xlabel("ply"); ax.set_ylabel("relative NLL gain vs Maia-3 (%)")
-    ax.set_title("Gains grow from the opening into the middlegame", fontsize=10)
+    ax.set_xlabel("ply"); ax.set_ylabel("gain vs Maia-3 (%)")
+    ax.tick_params(axis="x", labelsize=6.5)
+    ax.set_ylim(bottom=-0.3)
     style(ax); ax.legend(frameon=False, loc="upper left")
     save(fig, "ply_curves")
     return res
@@ -133,7 +139,7 @@ RANKS = [(1, "1st"), (2, "2nd"), (3, "3rd"), (4, "4th"), (5, "5th or\nlower")]
 def fig_rank(dm, sel, blitz):
     ref = NUM["breakdowns"]["maia_rank"]
     rk = dm["maia_rank"]
-    fig, ax = plt.subplots(figsize=(6.8, 3.7))
+    fig, ax = plt.subplots(figsize=(3.4, 2.3))
     w, res = 0.38, {}
     xs = np.arange(len(RANKS) + 1)
     for i, (band, lo, hi, color, _) in enumerate(TWO_BANDS):
@@ -147,17 +153,16 @@ def fig_rank(dm, sel, blitz):
         pts.append(gain(dm, mask=bm & (rk == 17)))  # 17 = outside Maia-3's top-16
         off = (i - 0.5) * w
         for xi, p in zip(xs, pts):
-            ax.bar(xi + off, p["gain"], w, yerr=err(p), color=color, capsize=2.5, error_kw={"lw": 0.9},
-                   label=band if xi == 0 else None)
+            ax.bar(xi + off, p["gain"], w, yerr=err(p), color=color, capsize=CAP, error_kw=EKW,
+                   label=band.replace("-", "–") if xi == 0 else None)
         res[band] = {lab: (p["gain"], p["ci"], p["n"]) for lab, p in zip([r[1].replace("\n", " ") for r in RANKS] + ["outside top-16"], pts)}
         tot = int(bm.sum())
         res[band]["row_share_pct"] = [round(100 * p["n"] / tot, 2) for p in pts]
     ax.axvline(len(RANKS) - 0.5, color=GRAY, lw=0.6, ls=":")
-    ax.set_xticks(xs); ax.set_xticklabels([r[1] for r in RANKS] + ["outside\ntop-16\n(within 5th+)"])
-    ax.set_xlabel("played move's rank in Maia-3's candidate list")
-    ax.set_ylabel("Matilda's gain vs Maia-3 (%)")
-    ax.set_title("Re-ranking gains by where the prior placed the played move", fontsize=10)
-    style(ax); ax.legend(frameon=False, loc="upper left")
+    ax.set_xticks(xs); ax.set_xticklabels([r[1] for r in RANKS] + ["outside\ntop 16"])
+    ax.set_xlabel("rank of the played move under Maia-3")
+    ax.set_ylabel("gain vs Maia-3 (%)")
+    style(ax); ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, borderaxespad=0.2)
     save(fig, "rank_conditioning")
     return res
 
@@ -178,9 +183,9 @@ def fig_move_classes(dm, sel, blitz):
     s = style_rows()
     if s is not None:
         sm = MAIN(s) & (s["elo_self"] >= 2800) & (BLITZ(s) if blitz else True)
-        series.append(("identity (personal vs generic)", GREEN,
+        series.append(("style vs generic vector", GREEN,
                        lambda t: gain(s, ref="nll_generic", col="nll_personal", mask=sm & tag(s, t))))
-    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    fig, ax = plt.subplots(figsize=(3.4, 2.6))
     yy = np.arange(len(CLS))[::-1]
     offs = np.linspace(0.17, -0.17, len(series)) if len(series) > 1 else [0.0]
     res = {}
@@ -189,15 +194,15 @@ def fig_move_classes(dm, sel, blitz):
             g = fn(t)
             if lab.startswith("Matilda") and blitz:
                 check(g["gain"], ref[t]["2800+"]["gain"], f"class {t}")
-            ax.errorbar(g["gain"], yy[i] + off, xerr=err(g), fmt="o", color=color, ms=4.5, capsize=2.5,
-                        label=lab if i == 0 else None)
+            ax.errorbar(g["gain"], yy[i] + off, xerr=err(g), fmt="o", color=color, ms=3, capsize=CAP,
+                        elinewidth=0.8, label=lab if i == 0 else None)
             res.setdefault(lab, {})[t] = (g["gain"], g["ci"], g["n"])
     ns = res["Matilda vs Maia-3"]
-    ax.set_yticks(yy); ax.set_yticklabels([f"{name}  (n={ns[t][2]:,})" for t, name in CLS])
+    ax.set_yticks(yy); ax.set_yticklabels([name for t, name in CLS])
     style(ax, "v")
-    ax.set_xlabel("relative NLL gain (%)")
-    ax.set_title("Gains by move class, 2800+ (95% player-bootstrap CIs)", fontsize=10)
-    ax.legend(loc="upper right", frameon=False)
+    ax.set_xlabel("gain (%), 2800+")
+    ax.set_ylim(-0.6, len(CLS) + 0.4)  # headroom for the legend above the top class
+    ax.legend(loc="upper right", frameon=False, borderaxespad=0.1)
     save(fig, "move_classes")
     return res
 
@@ -218,7 +223,7 @@ def fig_engine_split(j, blitz):
              ("avoided_engine", ~played, "human played\nanother move")]
     sub = [("prior_sound", ~refuted, "prior's top choice sound", LIGHT),
            ("prior_refuted", refuted, "prior's top choice refuted (≥100 cp)", BLUE)]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 3.9), width_ratios=[3.2, 1.25])
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.5), width_ratios=[3.2, 1.25])
     w, res = 0.36, {}
     for i, (pn, pm, plab) in enumerate(cells):
         for k, (rn, rm, rlab, color) in enumerate(sub):
@@ -229,17 +234,17 @@ def fig_engine_split(j, blitz):
                 check(g["gain"], M[f"{pn}__{rn}"]["gain"], f"cell {pn}/{rn}")
                 check(share, M[f"{pn}__{rn}"]["row_share"], f"share {pn}/{rn}", 0.05)
             xi = i + (k - 0.5) * w
-            a1.bar(xi, g["gain"], w, yerr=err(g), color=color, capsize=2.5, error_kw={"lw": 0.9},
+            a1.bar(xi, g["gain"], w, yerr=err(g), color=color, capsize=CAP, error_kw=EKW,
                    label=rlab if i == 0 else None)
             yl = g["ci"][1] + 1.2 if g["gain"] >= 0 else g["ci"][0] - 1.2
-            a1.text(xi, yl, f"{g['gain']:+.1f}%\n{share:.1f}% of rows",
-                    ha="center", va="bottom" if g["gain"] >= 0 else "top", fontsize=7.5, color=INK)
+            a1.text(xi, yl, f"{g['gain']:+.1f}%\n{share:.1f}% of moves",
+                    ha="center", va="bottom" if g["gain"] >= 0 else "top", fontsize=6.5, color=INK)
             res[f"{pn}__{rn}"] = (g["gain"], g["ci"], g["n"], share)
     a1.set_xticks([0, 1]); a1.set_xticklabels([c[2] for c in cells])
     lo = min(v[1][0] for v in res.values()); hi = max(v[1][1] for v in res.values())
     a1.set_ylim(lo - 9, hi + 9)
-    a1.set_ylabel("engine marginal: gain vs no-engine model (%)")
-    a1.set_title("Where the engine features help (2800+)", fontsize=10)
+    a1.set_ylabel("gain vs $-$engine model (%)")
+    a1.set_title("(a) by agreement with the engine", loc="left")
     a1.legend(frameon=False, loc="upper right")
     style(a1)
     # renormalized deviation: engine's top move removed from both models, rows where the human avoided it
@@ -252,11 +257,11 @@ def fig_engine_split(j, blitz):
         check(rd["gain"], M["renormalized_deviation"]["gain"], "renormalized deviation")
         check(al["gain"], M["all"]["gain"], "mechanism all")
     for xi, g, color in ((0, al, GRAY), (1, rd, BLUE)):
-        a2.bar(xi, g["gain"], 0.6, yerr=err(g), color=color, capsize=2.5, error_kw={"lw": 0.9})
-        a2.text(xi, g["ci"][1] + 0.12, f"{g['gain']:+.2f}%", ha="center", va="bottom", fontsize=7.5)
-    a2.set_xticks([0, 1]); a2.set_xticklabels(["all rows", "deviations,\nengine move\nremoved"])
+        a2.bar(xi, g["gain"], 0.6, yerr=err(g), color=color, capsize=CAP, error_kw=EKW)
+        a2.text(xi, g["ci"][1] + 0.12, f"{g['gain']:+.2f}%", ha="center", va="bottom", fontsize=6.5)
+    a2.set_xticks([0, 1]); a2.set_xticklabels(["all moves", "engine move\nremoved"])
     a2.set_ylim(0, max(al["ci"][1], rd["ci"][1]) * 1.25)
-    a2.set_title("Deviations only", fontsize=10)
+    a2.set_title("(b) deviations only", loc="left")
     style(a2)
     save(fig, "engine_split")
     res["all"] = (al["gain"], al["ci"], al["n"]); res["renormalized_deviation"] = (rd["gain"], rd["ci"], rd["n"])
@@ -272,7 +277,7 @@ CLOCK = [("<10s", 0, 10), ("10-30s", 10, 30), ("30-60s", 30, 60), (">60s", 60, 1
 
 def fig_clock(j, blitz):
     ck = NUM["mechanism"]["clock"]
-    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    fig, ax = plt.subplots(figsize=(3.4, 2.3))
     x = np.arange(len(CLOCK)); w = 0.36; res = {}
     for name, lo, hi in CLOCK:
         s = j[(j["clk_self"] >= lo) & (j["clk_self"] < hi)]
@@ -282,16 +287,15 @@ def fig_clock(j, blitz):
             check(tot["gain"], ck[name]["total_vs_m3"], f"clock {name} total")
         res[name] = {"engine_marginal": (em["gain"], em["ci"]), "total_vs_m3": (tot["gain"], tot["ci"]), "n": em["n"],
                      "agreement_pct": round(100 * float(s["sf_top1_v8"].astype(bool).mean()), 1)}
-    for k, (key, color, lab) in enumerate((("total_vs_m3", BLUE, "total: Matilda vs Maia-3"),
-                                            ("engine_marginal", LIGHT, "engine marginal: vs no-engine model"))):
+    for k, (key, color, lab) in enumerate((("total_vs_m3", BLUE, "Matilda vs Maia-3"),
+                                            ("engine_marginal", LIGHT, "Matilda vs $-$engine"))):
         y = np.array([res[n][key][0] for n, _, _ in CLOCK])
         e = np.array([[res[n][key][0] - res[n][key][1][0], res[n][key][1][1] - res[n][key][0]] for n, _, _ in CLOCK]).T
-        ax.bar(x + (k - 0.5) * w, y, w, yerr=e, color=color, capsize=2.5, error_kw={"lw": 0.9}, label=lab)
+        ax.bar(x + (k - 0.5) * w, y, w, yerr=e, color=color, capsize=CAP, error_kw=EKW, label=lab)
     ax.set_xticks(x)
-    ax.set_xticklabels([f"{n}\nn={res[n]['n']:,}\nagree {res[n]['agreement_pct']:.0f}%" for n, _, _ in CLOCK])
-    ax.set_xlabel("mover's remaining clock")
-    ax.set_ylabel("relative NLL gain (%)")
-    ax.set_title("Gains by time pressure (2800+, 95% player-bootstrap CIs)", fontsize=10)
+    ax.set_xticklabels([f"{n.replace('s', ' s')}\nagree {res[n]['agreement_pct']:.0f}%" for n, _, _ in CLOCK])
+    ax.set_xlabel("mover's remaining clock (2800+)")
+    ax.set_ylabel("gain (%)")
     ax.set_ylim(min(0, min(res[n]["engine_marginal"][1][0] for n, _, _ in CLOCK)) - 0.3,
                 max(res[n]["total_vs_m3"][1][1] for n, _, _ in CLOCK) * 1.3)
     style(ax); ax.legend(frameon=False, loc="upper left")
@@ -366,7 +370,7 @@ def fig_gm_bands():
     s = style_rows()
     if s is not None:  # personal series: Matilda + personal style vector vs Maia-3, same rows
         sm = MAIN(s) & BLITZ(s)
-        series.append(("+personal vs Maia-3", GREEN, "^-", {b: gain(s, ref="nll_m3", col="nll_personal", mask=sm & band_mask(s, lo, hi))
+        series.append(("+style vs Maia-3", GREEN, "^-", {b: gain(s, ref="nll_m3", col="nll_personal", mask=sm & band_mask(s, lo, hi))
                                                             for b, lo, hi in mn.BANDS if b in GM}))
     for lab, color, fmt, src in series:
         xs = np.array([mid(b) for b in GM]); y = np.array([src[b]["gain"] for b in GM])
@@ -400,7 +404,7 @@ def personalization():
     if "kshot_zero" not in st:
         print("skipped kshot: numbers.json has no style.kshot_zero yet", flush=True)
         return None
-    fig, ax = plt.subplots(figsize=(5.6, 3.4))
+    fig, ax = plt.subplots(figsize=(3.4, 2.2))
     res = {}
     for key, lab, color, fmt in (("kshot_zero", "zero-initialized", BLUE, "o-"),
                                  ("kshot_proto", "prototype-initialized", GREEN, "s--")):
@@ -411,15 +415,14 @@ def personalization():
         x = [max(int(k), 3) for k in ks]  # k = 0 (prototype only) drawn at the left edge
         y = [c[k]["gain"] for k in ks]
         e = np.array([[c[k]["gain"] - c[k]["ci"][0], c[k]["ci"][1] - c[k]["gain"]] for k in ks]).T
-        ax.errorbar(x, y, yerr=e, fmt=fmt, color=color, lw=1.6, ms=4.5, capsize=2.5, label=lab)
+        ax.errorbar(x, y, yerr=e, fmt=fmt, color=color, lw=1.2, ms=3, capsize=CAP, elinewidth=0.8, label=lab)
         res[key] = {k: (c[k]["gain"], c[k]["ci"]) for k in ks}
     ax.set_xscale("log")
     ticks = [3, 10, 50, 100, 500]
     ax.set_xticks(ticks); ax.set_xticklabels(["0" if t == 3 else str(t) for t in ticks])
-    ax.set_xlabel("decisions used to fit the new player's vector (k)")
-    ax.set_ylabel("personal vs generic (%)")
-    ax.set_title("New-player learning curve (held-out players)", fontsize=10)
-    style(ax); ax.legend(frameon=False, loc="lower right")
+    ax.set_xlabel("moves used to fit the new player's vector (k)")
+    ax.set_ylabel("style vs generic vector (%)")
+    style(ax); ax.legend(frameon=False, loc="upper left")
     save(fig, "kshot")
     return res
 

@@ -6,7 +6,7 @@ candidates, or a fixed time limit.
 
 \textbf{Setup.} We re-search \NSearchGridPositions{} held-out blitz positions
 (\NSearchGridPlayers{} players) under $24$ settings and score each with the
-final model (three seeds) given that setting's evidence:
+final model (three seeds) given that setting's candidate features:
 \begin{itemize}
 \item depth $6$, $10$, $14$ or $21$, restricted to the prior's top $1$, $2$,
 $4$, $8$ or all $16$ candidates (\texttt{searchmoves}, one line per
@@ -44,16 +44,17 @@ at about a quarter of its cost. Depth $21$, at
 $\NSearchGridSecDTwoOneKOneSixMean$\,s, is no better and slightly worse
 ($\NSearchGridFinalDTwoOneKOneSixVsDOneFourPct\%$ $\NSearchGridFinalDTwoOneKOneSixVsDOneFourCi$).
 
-\begin{figure}[htbp]
+\begin{figure*}[tb]
 \centering
-\includegraphics[width=0.85\linewidth]{figures/cam_search_grid}
+\includegraphics[width=0.8\textwidth]{figures/cam_search_grid}
 \caption{Accuracy vs.\ measured search time for all $24$ settings (final model,
-three seeds). Dark blue: depth $6$/$10$/$14$/$21$ over all $16$ candidates;
-light blue: the same depths over only the prior's top $1$/$2$/$4$/$8$ (larger
-marker = more candidates); green: time limits. The line connects the
-settings on the best frontier.}
+three seeds; lower NLL is better). Blue lines: the prior's top $1$/$2$/$4$/$8$
+candidates or all $16$, each through depths $6$/$10$/$14$/$21$; red dotted
+lines join settings at the same depth and drop to that depth's time; open
+squares: time limits over all $16$ candidates. The pale band traces the best
+frontier.}
 \label{fig:searchgrid}
-\end{figure}
+\end{figure*}
 
 \begin{table}[htbp]
 \centering
@@ -78,7 +79,7 @@ $\NSearchGridFinalByPlybinSevenOneTwoNoneVsDOneFourPct\%$ and depth $21$ again
 gives nothing ($\NSearchGridFinalByPlybinSevenOneTwoDTwoOneKOneSixVsDOneFourPct\%$).
 
 \textbf{A depth-aware model.} The final model was trained on depth-$14$
-evidence, so deeper evidence could be unfamiliar to it rather than useless.
+candidate features, so deeper ones could be unfamiliar to it rather than useless.
 A variant fine-tuned from the final model with an indicator of the
 depth that produced each candidate's score (added with zero weights, so it
 starts identical to the final model), on positions searched at depths $6$ to
@@ -88,7 +89,7 @@ again uses only full searches of all $16$ candidates, the deepest at depth
 At full scale (every benchmark position, \NSearchDepthFullRows{} positions
 from \NSearchDepthFullPlayers{} players, each searched at depths $6$, $10$,
 $14$ and $21$; three seeds), the depth-aware model's NLL with depth-$21$
-evidence differs from depth $14$ by
+candidate features differs from depth $14$ by
 $\NSearchDepthFullVsDOneFourDepthDTwoOnePct\%$
 $\NSearchDepthFullVsDOneFourDepthDTwoOneCi$ (positive = deeper is better).
 The opening is the one place deeper search registers, and only barely:
@@ -101,8 +102,8 @@ for known theory:
 $\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourDepthPct\%$
 $\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourDepthCi$
 (\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourDepthN{}
-positions). From ply $31$ on, and under time pressure, deeper evidence
-predicts slightly worse. On a stratified subsample searched to depth $28$
+positions). From ply $31$ on, and under time pressure, deeper candidate features
+predict slightly worse. On a stratified subsample searched to depth $28$
 (half in plies $1$--$30$; \NSearchDepthDeepRows{} positions), depth $28$
 against depth $14$ is $\NSearchDepthDeepVsDOneFourDepthDTwoEightPct\%$
 $\NSearchDepthDeepVsDOneFourDepthDTwoEightCi$ overall,
@@ -114,11 +115,11 @@ $7$--$12$. Outside that small slice of known positions, whatever opening
 preparation deep search might capture moves these predictions by hundredths
 of a percent.
 
-\textbf{Reading.} The human-relevant evidence saturates at moderate depth:
+\textbf{Reading.} The human-relevant signal in the candidate features saturates at moderate depth:
 most of it is in hand by depth $10$, and more depth or time adds nothing,
 while dropping candidates from the search always costs more than it saves.
 This fits de Groot's account of strong players as selective calculators who
 verify a few candidates to modest depth rather than search exhaustively, but
-it is a statement about which engine evidence predicts their moves, not about
+it is a statement about which candidate features predict their moves, not about
 how deeply they calculate; engine depth and human depth are not comparable
 units, and we offer the connection as a hypothesis.

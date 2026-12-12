@@ -1,6 +1,6 @@
 % Replication on June--November 2026 games (generated numbers via \NReplication... macros)
 \subsection{Replication on later games}\label{app:replication}
-The benchmark's evaluation window ends in May 2026. To test the frozen camera-ready models on
+The benchmark's evaluation window ends in May 2026. To test the frozen \textsc{Matilda} models on
 games that did not exist when they were trained, we rebuilt the evaluation set from the next six
 monthly Lichess dumps (June--November 2026). Extraction was unchanged. Selection used the main
 benchmark's two rules: the $2500+$ pool's per-player caps and game-phase quotas, scaled to six
@@ -44,7 +44,7 @@ $\NReplicationTopThreeKConcentrationTitledGain\%$.
 \begin{table}[htbp]
 \centering
 \caption{Blitz NLL reduction relative to Maia-3 (\%, with $95\%$ player-bootstrap CI) on the main
-benchmark and on games from June--November 2026, scored with the frozen camera-ready models.
+benchmark and on games from June--November 2026, scored with the frozen \textsc{Matilda} models.
 Engine marginal is the reduction relative to the model trained without engine features. Unseen
 players have no rows in any training split.}
 \label{tab:replication}

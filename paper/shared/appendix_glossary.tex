@@ -1,0 +1,28 @@
+% Glossary: first appendix, so later appendices can rely on its terms.
+\section{Glossary}\label{app:glossary}
+\begin{description}\itemsep1pt
+\item[Blitz, rapid.] Lichess time controls by estimated game duration
+$b+40i$ for base time $b$ and increment $i$ seconds: blitz under $8$ minutes,
+rapid $8$ to $25$.
+\item[Elo band.] A range of the mover's Lichess rating at the time of the move.
+Lichess ratings run higher than FIDE ratings for the same player.
+\item[Centipawn (cp).] An engine's evaluation unit: a hundredth of a pawn. A
+move's centipawn loss is how much worse the engine scores it than its best
+candidate.
+\item[Engine, search, node budget.] Stockfish searches a game tree to a set
+depth; Lc0 runs Monte Carlo tree search for a set number of nodes. A deeper
+search or larger budget is a stronger evaluation.
+\item[UCI.] The Universal Chess Interface, the standard protocol through which
+engines report per-move scores.
+\item[BOT, TOS, closed.] Lichess marks engine accounts with the BOT title and
+accounts found to violate its terms of service (including engine use) with a
+TOS flag; a closed account has been disabled by its owner or by Lichess.
+\item[FIDE-titled account.] A Lichess account carrying a title (GM, IM, \dots)
+that Lichess has verified against the player's FIDE identity.
+\item[NLL, top-1.] The negative log-probability a model assigns to the move
+actually played (lower is better), and whether its most probable move is the
+one played.
+\item[Ply.] One move by one side; a game's first move by White is ply $1$.
+\item[Dan, professional (Go).] Amateur Go ranks run from kyu to dan
+($1$--$9$); professionals hold separate ranks and play over the board.
+\end{description}

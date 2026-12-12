@@ -1,13 +1,13 @@
 % Over-the-board games (supplement). Numbers: numbers.json `otb` (camera/make_numbers.py sec_otb).
 \subsection{Over-the-board games}\label{app:otb}
 \textbf{Data.} The Lichess broadcast database relays over-the-board events with clock times on
-every move. From its monthly files for 2024-01 to 2026-11 we keep standard games with both FIDE IDs,
+every move. From its monthly files from January 2024 to November 2026 we keep standard games with both FIDE IDs,
 a clock on every ply and at least 20 plies, classify the time control from the clocks (base
 $+\,40\times$increment: blitz below $480$\,s, rapid up to $1{,}800$\,s), and drop repeated
-broadcasts of the same game. Decisions are the moves of players rated FIDE $2400+$ on the game
+broadcasts of the same game. We keep the moves of players rated FIDE $2400+$ on the game
 month's official rapid or blitz list, from ply $2$ on:
-$\NOtbScoresOtbBlitzZeroRows$ blitz decisions ($\NOtbScoresOtbBlitzZeroGames$ games,
-$\NOtbScoresOtbBlitzZeroPlayers$ players) and $\NOtbScoresOtbRapidZeroRows$ rapid decisions
+$\NOtbScoresOtbBlitzZeroRows$ blitz moves ($\NOtbScoresOtbBlitzZeroGames$ games,
+$\NOtbScoresOtbBlitzZeroPlayers$ players) and $\NOtbScoresOtbRapidZeroRows$ rapid moves
 ($\NOtbScoresOtbRapidZeroGames$ games, $\NOtbScoresOtbRapidZeroPlayers$ players). Every move is
 human by construction; this is the test the account filter cannot provide.
 
@@ -30,7 +30,15 @@ $\NOtbScoresOtbBlitzPTwoZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$ (offsets $
 Rapid is more sensitive ($\NOtbScoresOtbRapidMTwoZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$ to
 $\NOtbScoresOtbRapidPTwoZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$) but positive throughout.
 
-\textbf{Results.} \ifstandalonesupplement The main paper's over-the-board table gives\else Table~\ref{tab:otb} gives\fi{} the gains by FIDE band. On blitz the gain rises with
+\begin{table}[htbp]
+\centering
+{\small\setlength{\tabcolsep}{2.4pt}\input{tables/cam_otb}}
+\caption{Over-the-board games: gain over Maia-3 (\%, $95\%$ player-bootstrap
+CI) of \textsc{Matilda} by FIDE band, three seeds.}
+\label{tab:otb}
+\end{table}
+
+\textbf{Results.} Table~\ref{tab:otb} gives the gains by FIDE band. On blitz the gain rises with
 strength, from $\NOtbScoresOtbBlitzZeroTwoFourZeroZeroTwoFiveZeroZeroMatildaVsMThreeGain\%$ at
 $2400$--$2500$ to $\NOtbScoresOtbBlitzZeroTwoSevenZeroZeroMatildaVsMThreeGain\%$ at $2700+$ -- the
 pattern of the online benchmark -- and the engine marginal accounts for nearly all of it. On rapid,

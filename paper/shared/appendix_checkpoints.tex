@@ -42,7 +42,7 @@ embedding table and its zero-initialized projection, trained on the frozen
 training rows (embedding dropout $0.1$ trains the generic row).
 \item[Post-hoc club embeddings and k-shot variants.] New embedding rows for
 $1000$--$2500$ players fitted with \textsc{Matilda} and the style projection
-frozen; the k-shot variants fit on only the first $k$ decisions of fully
+frozen; the k-shot variants fit on only the first $k$ moves of fully
 held-out players.
 \item[Baselines.] Closed-form fusions fitted on the same clean training rows,
 Maia-3 fine-tuned on clean $2800+$ data (\texttt{maia3ft}), and Allie
@@ -51,5 +51,5 @@ Maia-3 fine-tuned on clean $2800+$ data (\texttt{maia3ft}), and Allie
 before the account audit; re-scored on the clean benchmark for reference only.
 \end{description}
 
-Every checkpoint is released with the camera-ready bundle (Appendix~\ref{app:repro}),
+Every checkpoint is released with the data bundle (Appendix~\ref{app:repro}),
 which also holds every model's per-row evaluation on the benchmark rows.

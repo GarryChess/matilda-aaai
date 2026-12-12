@@ -8,22 +8,24 @@
 
 \begin{abstract}
 Chess engines have evolved from search-based systems optimized for strength to neural
-policies optimized for predicting human decisions. Existing approaches largely separate these goals:
+policies optimized for predicting human moves. Existing approaches largely separate these goals:
 search engines achieve superhuman strength but poorly model humans, while models such
 as Maia-3 capture rating-conditioned behavior yet degrade at elite levels. We present
 \textsc{Matilda}, a modular residual re-ranking architecture that combines a frozen
-human policy with per-candidate evidence from an external search engine through a
+human policy with candidate features from an external search engine through a
 lightweight residual model, with optional player-style embeddings. A zero-initialized
 residual head exactly recovers the frozen policy before training, and training minimizes
 negative log-likelihood (NLL) over all legal moves. Instantiated with Maia-3 and Stockfish
-and evaluated on temporally held-out Lichess blitz decisions from accounts in good standing,
+and evaluated on temporally held-out Lichess blitz moves from accounts in good standing,
 \textsc{Matilda} lowers NLL by $\NMainBlitzTwoFiveZeroZeroTwoEightZeroZeroGain\%$ at
 $2500$--$2800$ Elo, $\NMainBlitzTwoEightZeroZeroGain\%$ at $2800+$ and
 $\NMainBlitzThreeZeroZeroZeroGain\%$ at $3000+$, and preserves Maia-3 below $2500$.
+With the larger Maia-3 79M as its prior, \textsc{Matilda} achieves state-of-the-art
+elite move prediction, with the lowest NLL of any model we evaluate in every elite band.
 A full-scale control without engine features recovers only a fifth of these gains,
 and the method outperforms temperature scaling, conditional-logit and KL-regularized
 fusion of the same engine scores, Maia-3 fine-tuned on elite data, and Allie. The same
-architecture, ported to Go, finds search evidence helps professionals but not amateurs.
+architecture, ported to Go, finds search-derived candidate features help professionals but not amateurs.
 \end{abstract}
 \ifanonsubmission\else
 \begin{links}
@@ -85,24 +87,23 @@ then fused through a zero-initialized residual model. The residual model
 re-ranks over the full legal-move distribution, and a style embedding can
 modify how it fuses the two. The architecture was tested on both chess and Go.
 \item \textbf{State-of-the-art elite human-move prediction.} On
-held-out blitz decisions of strictly audited accounts,
-\textsc{Matilda} improves on Maia-3 by $\NMainBlitzTwoFiveZeroZeroTwoEightZeroZeroGain\%$ at
-$2500$--$2800$, $\NMainBlitzTwoEightZeroZeroGain\%$ at $2800+$ and $\NMainBlitzThreeZeroZeroZeroGain\%$ at
-$3000+$; the identical recipe without engine features gains
-$\NControlNoengineBlitzTwoEightZeroZeroGain\%$ at $2800+$, and simpler fusions of the same engine scores
-recover about half of the gain. With Maia-3 79M as the prior,
-\textsc{Matilda} has the lowest NLL of any model we evaluate in every
-elite band.
+held-out blitz moves of strictly audited accounts,
+\textsc{Matilda} beats Maia-3 23M -- a practical variant for hosting --
+by $\NMainBlitzTwoFiveZeroZeroTwoEightZeroZeroGain\%$ NLL at $2500$--$2800$
+Lichess Elo, $\NMainBlitzTwoEightZeroZeroGain\%$ at $2800+$ and
+$\NMainBlitzThreeZeroZeroZeroGain\%$ at $3000+$; an ablation arm without
+engine features gains $\NControlNoengineBlitzTwoEightZeroZeroGain\%$ at
+$2800+$, and simpler replacements for the re-ranker recover about half of
+the gain. With Maia-3 79M as the prior, \textsc{Matilda} has the lowest
+NLL of any arm we tried in every elite Elo band.
 \item \textbf{UCI engine release.} We release the model as an open-source
-UCI engine that plugs into standard chess software
-\ifanonsubmission\else(\url{https://github.com/GarryChess/matilda-uci})\fi, with the code and
-checkpoints behind every result \ifanonsubmission\else(\url{https://github.com/GarryChess/matilda-aaai})\fi;
-anyone can play it online\ifanonsubmission\else{} at \url{https://www.garrychess.ai/matilda}\fi.
+UCI engine.\ifanonsubmission\else{} See the links on the first page.\fi
 \item \textbf{An account audit for elite online chess.} Most public
 Lichess \citep{lichessdb} accounts above $2900$ are engines, and the standard API hides the
-flags of closed accounts. We release the strict account list, a
-behavioral check that separates them from titled humans, and the
-benchmark row index.
+flags of closed accounts. We release the strict account list, per-account
+engine-agreement statistics showing that closed accounts play like
+engines, and the list of benchmark moves so others can evaluate on
+the same moves.
 \end{itemize}
 
 \section{Related Work}
@@ -125,7 +126,7 @@ measure human error against an engine benchmark of perfection
 \citep{anderson2017assessing}. Our conditional-logit baseline is a
 member of this family fitted on the same candidates and scores; our
 candidate features are the same quantities, consumed by a learned model
-together with the human prior rather than instead of it.
+that also sees the human prior.
 
 \subsection{Individual Behavior and Stylometry.}
 \citet{mcilroyyoung2022individual} fine-tune Maia per player, requiring
@@ -157,9 +158,10 @@ value models and $V_E$ for an engine value,
 \textsc{Matilda}: & f_\theta\!\left(P_H, \mathrm{search}(V_E)\right)
 \end{array}
 \]
--- \textsc{Matilda} learns the combination rather than fixing it, and its
-search never runs under the prior. We compare against Allie and the \piKL{}
-form directly.
+\textsc{Matilda} learns the combination rather than structurally
+constraining it; moreover, it keeps the two sources of information disjoint
+and upstream of the combination. We use Allie and \piKL{} as
+baselines.
 
 \section{Method}
 
@@ -169,97 +171,106 @@ form directly.
 \caption{\textsc{Matilda}'s architecture, read left to right. The boxed
 numbers on each block are the dimensions of the tensors passed along;
 the frozen human-move prior is Maia-3 23M. Colors mark the three
-components -- gray the frozen prior, green the search evidence, blue the
-re-ranker -- and dashed outlines the optional inputs (engine scores,
+components -- blue-green the frozen prior, red the search component (engine
+scores), gold the re-ranker -- and dashed outlines the optional inputs (engine scores,
 player-style vector).}
 \label{fig:v2architecture}
 \end{figure*}
 
-\subsection{Residual Re-Ranking over the Prior's Candidates}
-\textsc{Matilda} treats Maia-3's top-$16$ moves as a set of candidate
-tokens (Figure~\ref{fig:v2architecture}). Each token contains (i)
-statistics from the prior -- normalized Maia-3 logit, rank, gap to the
-best logit, and a top-choice flag; (ii) optional engine features -- a
-scored flag, the candidate's evaluation, its loss versus the engine's
-best candidate, its engine rank, and an engine-top flag; and (iii) a
-learned $32$-d move embedding. Evaluations are centipawns from the side
-to move, clipped to $\pm3000$ and scaled to $[-1,1]$ (mate scores
-saturate the clip); losses are clipped to $[0,2000]$ and scaled to
-$[0,1]$; ranks are divided by $16$. Two transformer layers ($d{=}128$,
-$8$ heads, no positional encoding; $1.7$M parameters) attend jointly over
-the candidate set, as in a Set Transformer \citep{lee2019settransformer}, so permuting the candidates permutes the outputs
-(permutation equivariance). When no engine result exists, the five
-engine features are zero and the scored flag says so; the same
-parameters serve both regimes. We keep $16$ candidates because the played
-move lies in Maia-3's top-$16$ on $\NMainTopOneSixCoveragePctTwoFiveZeroZeroTwoEightZeroZero\%$ of
-$2500$--$2800$ decisions and $\NMainTopOneSixCoveragePctThreeZeroZeroZero\%$ at $3000+$.
+\subsection{Residual Re-Ranking over the Prior}
+Given a position $s$, Maia-3 outputs full-vocabulary logits
+$\ell\in\mathbb{R}^{4352}$ and an internal representation $h$ (pooled hidden
+state and board attention). \textsc{Matilda} re-ranks only Maia-3's top-$K$
+($K{=}16$) candidates $\mathcal{C}=\{c_1,\dots,c_K\}$
+(Figure~\ref{fig:v2architecture}), which already contain the played move on
+$\NMainTopOneSixCoveragePctTwoFiveZeroZeroTwoEightZeroZero\%$ of $2500$--$2800$
+moves and $\NMainTopOneSixCoveragePctThreeZeroZeroZero\%$ at $3000+$.
 
-Formally, the prior maps a position $s$ to full-vocabulary logits
-$\ell\in\mathbb{R}^{4352}$, an internal representation $h$ (pooled hidden
-state and board attention), and the candidate set $\mathcal{C}$ with
-vocabulary indices $\mathrm{idx}$; the engine contributes
-$e_i\in\mathbb{R}^{5}$ for each $c_i\in\mathcal{C}$ ($e_i\equiv0$ when
-absent). A context token and one token per candidate,
+\textsc{Matilda} encodes the position as a set comprising a global context
+token $z_0=\mathrm{enc}_0(\ell,h,\mathrm{tc},u)$, incorporating time control
+$\mathrm{tc}$ and an optional style vector $u$, and $K$ candidate tokens
+$z_i=\mathrm{enc}_c(\mathrm{stats}_i(\ell),e_i,\mathrm{emb}(c_i))$. Each
+candidate token combines (i) prior statistics $\mathrm{stats}_i(\ell)$
+(normalized logit, rank, gap to the best logit, and a top-choice flag),
+(ii) optional engine features $e_i\in\mathbb{R}^5$ (a scored flag,
+evaluation, loss versus the engine's best candidate, engine rank, and an
+engine-top flag), and (iii) a learned $32$-d move embedding
+$\mathrm{emb}(c_i)$. Evaluations are centipawns from the side to move,
+clipped to $\pm3000$ and scaled to $[-1,1]$ (mate scores saturate the clip);
+losses are clipped to $[0,2000]$ and scaled to $[0,1]$; ranks are divided
+by $16$. When no engine result is available, $e_i=\mathbf{0}$, which also
+sets the scored flag to $0$.
+
+A two-layer Set Transformer $g_\theta$ \citep{lee2019settransformer}
+attends jointly over $\{z_0,z_1,\dots,z_K\}$, preserving permutation equivariance
+across candidates. A zero-initialized linear head outputs residual logit
+shifts $\delta=g_\theta(z_0,\dots,z_K)\in\mathbb{R}^K$, so \textsc{Matilda}
+matches the Maia-3 prior exactly at initialization, and updates only the
+candidate logits:
 \[
-z_0=\mathrm{enc}_0(\ell,h,\mathrm{tc},u),
-\quad
-z_i=\mathrm{enc}_c\!\big(\mathrm{stats}_i(\ell),e_i,\mathrm{emb}(c_i)\big),
+\tilde{\ell}_a=\begin{cases}\ell_a+\delta_i & \text{if } a=c_i\in\mathcal{C},\\ \ell_a & \text{otherwise.}\end{cases}
 \]
-with time control $\mathrm{tc}$ and optional style vector $u$, enter the
-set transformer $g_\theta$, which ends in a zero-initialized linear head:
+The policy is normalized over the legal moves: for $a\in\mathcal{A}(s)$,
 \[
-\delta=g_\theta(z_0,\dots,z_{16})\in\mathbb{R}^{16},
-\qquad
-\tilde{\ell}=\ell+\mathrm{scatter}(\delta,\mathrm{idx}),
-\]
-where $\mathrm{scatter}$ places $\delta_i$ at candidate $i$'s vocabulary
-index and zero elsewhere. The output is normalized over the legal moves
-$\mathcal{A}(s)$,
-\[
-p(a\mid s)=\mathrm{softmax}\!\left(\tilde{\ell}+\log\mathbf{1}[a\in\mathcal{A}(s)]\right)_a,
+p(a\mid s)=\frac{\exp(\tilde{\ell}_a)}{\sum_{a'\in\mathcal{A}(s)}\exp(\tilde{\ell}_{a'})},
 \]
 and training minimizes the negative log-likelihood of the played move,
-$-\log p(a^\ast\mid s)$. Because the head is zero-initialized, the
-untrained model reproduces Maia-3 logit for logit; moves outside the
-top-$16$ keep their logits and change only through the shared
-normalization.
+$-\log p(a^\ast\mid s)$.
 
 \subsection{Personalization and Context}
 Identity is one $32$-d embedding row per player, passed through a
 zero-initialized projection and added to the context token; during
-training the true id is replaced by a generic row with probability $0.1$.
-Only the embedding table and projection ($0.2$M parameters) train, with
+training the true id is replaced by a generic row with probability $0.1$,
+so the generic row learns an average player and serves anyone without a
+style vector. Only the embedding table and projection train, with
 \textsc{Matilda} frozen; new players are fitted post hoc by training only
-their rows. The context token combines Maia-3's policy logits
-(compressed $4352{\to}256{\to}128$), its pooled hidden state, its
-$8{\times}8$ board-attention map, the time-control pair
-$(\log(1{+}b),\log(1{+}i))$ for base $b$ and increment $i$ seconds, and the
-optional style vector. We use Maia-3 23M throughout; it reaches over
-$99\%$ of the 73M variant's accuracy at a fraction of the cost.
+their rows. The context token combines Maia-3's policy logits, pooled
+hidden state and board attention, the time control, and the optional
+style vector (technical supplement). We use Maia-3 23M
+throughout; it reaches over $99\%$ of the 79M variant's accuracy at a
+fraction of the cost.
 
 \subsection{Data and Account Audit}
 All data come from the public Lichess monthly dumps \citep{lichessdb},
-rated blitz and rapid, over 2025-06 to 2026-05; the $3000+$ tranche draws
-on 24 earlier months (2023-01 to 2023-12 and 2024-06 to 2025-05) to offset
-elite scarcity. A decision is one moved position from ply $\geq2$.
+rated blitz and rapid, from June 2025 to May 2026; the $3000+$ tranche draws
+on 24 earlier months (January to December 2023 and June 2024 to May 2025) to offset
+elite scarcity. We keep every move from ply $2$ on.
 Table~\ref{tab:tranches} lists the tranches. Splits are temporal per
 player (first $85\%$ train, last $15\%$ evaluation), with $10\%$ of
 players held out entirely and exact (player, position, move)
-deduplication against every evaluation split. Every $2500+$ decision is
+deduplication against every evaluation split. Every $2500+$ move is
 scored by Stockfish 17.1 on the $16$ candidates only (\texttt{searchmoves},
-\texttt{multipv}$=$$16$, depth $14$ / $10$\,s): $\NAuditCoverageTotal$
-decisions. The base model trains on the pool, pool remainder, GM tranche
+\texttt{multipv}$=$$16$, depth $14$ / $10$\,s). The base model trains on the pool, pool remainder, GM tranche
 and the anonymous low-Elo training rows, then continues on the $3000+$
-tranche while replaying every tenth shard of the original mix.
+tranche while replaying every tenth shard of the original mix to prevent
+regressions below $3000$ Elo.
 
 \begin{table}[t]
 \centering
 {\small\input{tables/cam_tranches}}
-\caption{Data tranches after the strict account filter (decisions kept
+\caption{Data tranches used to train and evaluate \textsc{Matilda} and
+its style vectors, after the strict account filter (moves kept
 for train/eval/holdout), rated blitz and rapid. Named-player tranches
-require a minimum per-player history and cap per-player contributions.}
+require a minimum per-player history and cap per-player contributions;
+the pool remainder holds the $2500+$ moves left out by these rules.}
 \label{tab:tranches}
 \end{table}
+
+\begin{table*}[t]
+\centering
+{\small\input{tables/cam_mainbands}}
+\caption{\textsc{Matilda} vs.\ Maia-3 23M (M3) by Elo band on held-out blitz
+moves: Maia-3's absolute NLL, \textsc{Matilda}'s relative NLL gain with
+$95\%$ player-bootstrap CI, the identical recipe without engine features
+($-$engine),
+the further gain from the player's own style vector ($+$style, relative
+to \textsc{Matilda} with the generic vector), and top-1 accuracy from
+Maia-3 to \textsc{Matilda} (M) to \textsc{Matilda} with the style vector
+($+$s). Three seeds.}
+\label{tab:mainbands}
+\end{table*}
+
+
 
 \textbf{The account audit.} Rated play filters game seriousness, not
 account type: engine (BOT-titled) and Terms-of-Service-flagged (TOS)
@@ -267,10 +278,7 @@ accounts dominate the public high-rating population. The Lichess users
 API reports the title and TOS flag only for open accounts; for a closed
 account it returns only that the account is disabled, so a filter on
 titles and TOS flags alone admits every closed engine account. We
-re-queried all $\NAuditRequeryN$ accounts in our data
-($\NAuditRequeryTransitionsOpenClosed$ had closed and
-$\NAuditRequeryTransitionsOpenTos$ had been TOS-flagged since an earlier
-query) and exclude every BOT, TOS, closed or missing account
+re-queried all $\NAuditRequeryN$ accounts in our data and exclude every BOT, TOS, closed or missing account
 ($\NAuditMasksAccountsExcluded$ accounts, $\NAuditMasksPctRowsExcluded\%$
 of rows) from training and evaluation. Closed accounts behave like
 engines: at $3000+$ they match Stockfish's top move on
@@ -282,34 +290,19 @@ $\NAuditBehaviorThreeZeroZeroZeroFourZeroZeroZeroTitledOpenCplossMedian$ centipa
 FIDE-titled accounts we keep (technical supplement). Excluding
 closed accounts is conservative -- some belong to humans who left -- and
 no filter on online data can certify that every remaining account is
-unaided, so we also report FIDE-titled accounts and games whose opponent
-is in good standing.
+unaided, so we also report FIDE-titled accounts and games where the
+opponent is in good standing.
 
-\begin{table*}[t]
-\centering
-{\small\input{tables/cam_mainbands}}
-\caption{\textsc{Matilda} vs.\ Maia-3 23M (M3) by Elo band on held-out blitz
-decisions: Maia-3's absolute NLL, \textsc{Matilda}'s relative NLL gain with
-$95\%$ player-bootstrap CI, the identical recipe without engine features,
-the further gain from the player's own style vector ($+$personal, relative
-to \textsc{Matilda} with the generic vector), and top-1 accuracy from
-Maia-3 to \textsc{Matilda} (M) to \textsc{Matilda} with the personal vector
-($+$p). Three seeds.}
-\label{tab:mainbands}
-\end{table*}
+
 
 \section{Experiments}
-All results are full-vocabulary NLL on temporally held-out decisions of
+All results are full-vocabulary NLL on temporally held-out moves of
 accounts that pass the audit, reported as the relative gain
 $100\,(\mathrm{NLL}_{\text{ref}}-\mathrm{NLL}_{\text{model}})/\mathrm{NLL}_{\text{ref}}$
-on matched rows, with $95\%$ player-bootstrap CIs (players resampled
-with replacement, $2{,}000$ times) \citep{agarwal2021deep}. Every trained
-model is run with three seeds controlling initialization and data order;
-we report the gain of the seed-averaged prediction and give seed ranges
-in the technical supplement (at most $\NMainSeedRangeMaxTwoEightZeroZeroPlus$ points in any $2800+$ band and
-$\NMainSeedRangeMaxThreeZeroZeroZeroPlus$ at $3000+$). Maia-3 is
-blitz-trained, so blitz is our primary convention; all-time-control
-results are in the supplement.
+on matched rows, with $95\%$ player-bootstrap CIs \citep{agarwal2021deep}. Trained models
+average three seeds (technical supplement). Maia-3 -- our main
+baseline -- is blitz-trained, so blitz is where we focus our comparisons;
+results for other time controls are in the technical supplement.
 
 \begin{figure*}[t]
 \centering
@@ -333,66 +326,64 @@ $\NMainBlitzThreeZeroZeroZeroGain\%$ $\NMainBlitzThreeZeroZeroZeroCi$ at
 $3000+$, where only $\NMainBlitzThreeZeroZeroZeroPlayers$ audited players
 remain and the interval is correspondingly wide. The gain is broad:
 $\NMainPlayersImprovingTwoEightZeroZeroShare\%$ of $2800+$ players with at
-least $50$ decisions improve individually (median
+least $50$ moves improve individually (median
 $\NMainPlayersImprovingTwoEightZeroZeroMedianGain\%$). It holds on
-FIDE-titled accounts ($\NMainTitledTwoEightZeroZeroGain\%$ at $2800+$,
-$\NMainTitledTwoEightZeroZeroPlayers$ players), on games whose opponent is
+FIDE-titled accounts ($\NMainTitledTwoEightZeroZeroGain\%$ at $2800+$), on games where the opponent is
 also in good standing ($\NMainOppCleanOppOpenTwoEightZeroZeroGain\%$), and on
-the earlier, disjoint $3000+$ window ($\NMainHiThreeKGain\%$
-$\NMainHiThreeKCi$, $\NMainHiThreeKPlayers$ players). On an anonymous
-$432$k-decision evaluation across $1000$--$2500$, where the model has no
-engine features by design, \textsc{Matilda} tracks Maia-3
-($\NLoeloBandsOneZeroZeroZeroTwoFiveZeroZeroGain\%$ overall, every
-$250$-point band between $+\NLoeloBandMin\%$ and $+\NLoeloBandMax\%$), so one checkpoint
+the earlier, disjoint $3000+$ window ($\NMainHiThreeKGain\%$). Over-the-board
+games, human by construction, rule out contamination by engine use: on
+elite events relayed by the Lichess broadcast database, \textsc{Matilda}
+gains $\NOtbScoresOtbBlitzZeroTwoFourZeroZeroMatildaVsMThreeGain\%$ on blitz
+moves of FIDE $2400+$ players and
+$\NOtbScoresOtbBlitzZeroTwoSevenZeroZeroMatildaVsMThreeGain\%$ at $2700+$,
+almost all of it from the engine features (technical supplement). On an anonymous
+$432$k-move evaluation across $1000$--$2500$, where we did not
+compute engine features, \textsc{Matilda} tracks Maia-3
+($\NLoeloBandsOneZeroZeroZeroTwoFiveZeroZeroGain\%$ overall), so one checkpoint
 serves the whole rating range.
 
-\textbf{Full-scale control.} To attribute the gain, we run the complete
-training recipe twice from the same engine-free parent, on identical data
-and seeds, differing only in whether the five engine features are
-present. Without them the model gains
-$\NControlNoengineBlitzTwoFiveZeroZeroTwoEightZeroZeroGain\%$ at
-$2500$--$2800$, $\NControlNoengineBlitzTwoEightZeroZeroGain\%$ at $2800+$
-and $\NControlNoengineBlitzThreeZeroZeroZeroGain\%$ at $3000+$
-(Table~\ref{tab:mainbands}): additional elite data, time-control
-conditioning and the re-ranking architecture account for about a fifth of
-the gain; the engine features account for the rest
-($\NControlEngineMarginalBlitzTwoEightZeroZeroGain\%$
-$\NControlEngineMarginalBlitzTwoEightZeroZeroCi$ at $2800+$). A
-recalibration of Maia-3 alone -- one temperature, or a temperature that
-depends on rating, clock and time control, fitted on the same training
-rows -- recovers nothing (Table~\ref{tab:baselines}), so the gain is not a
-sharpening of an overdispersed prior.
+\textbf{Full-scale control.} To attribute the gain, we rerun the complete
+training recipe from the same engine-free parent, on identical data and
+seeds, with the five engine features removed ($-$engine in
+Table~\ref{tab:mainbands}). Additional elite data, time-control
+conditioning and the re-ranking architecture account for only about a
+fifth of the gain; the engine features account for the rest. The gain is
+also not a calibration fix: rescaling Maia-3's probabilities to be sharper
+or flatter (a fitted temperature, optionally depending on rating and time
+control) gains nothing (Table~\ref{tab:baselines}).
 
-\begin{table}[t]
+\begin{table}[!htb]
 \centering
 {\small\setlength{\tabcolsep}{2pt}\input{tables/cam_baselines}}
 \caption{Gain over Maia-3 (\%, blitz, $95\%$ player-bootstrap CI at
-$2800+$/$3000+$) of alternatives that use the same candidates and the
-same Stockfish scores, each fitted on the same clean training rows;
-Allie is scored on the same decisions matched to their full games.
-$^\dagger$An earlier, otherwise identical training recipe (three
-seeds each), comparing the set transformer with a per-candidate residual
-MLP. Maia-3 79M: the larger published model alone; \textsc{Matilda} (79M
-prior): the same recipe with Maia-3 79M as the frozen prior.}
+$2800+$/$3000+$). The closed-form baselines (temperature to \piKL{}) use
+\textsc{Matilda}'s candidates and Stockfish scores, fitted on a subset of
+its training rows; all rows are scored on the same held-out moves, Allie on
+those matched to full games and the 79M rows on those both priors score. Temperature: one fitted temperature on Maia-3
+(context: varying with rating and time control). Engine-bet: a bonus for
+the engine's top move. Conditional logit: a linear score of the five
+engine features added to Maia-3's logits. $^\dagger$Set transformer:
+\textsc{Matilda}'s architecture under an earlier recipe (trained from
+scratch, older engine annotations); residual MLP: the same recipe, scoring
+each candidate without attending to the others.}
 \label{tab:baselines}
 \end{table}
 
 \textbf{Simpler ways to use the same engine scores.}
-Table~\ref{tab:baselines} fits each alternative on the same candidates
+Table~\ref{tab:baselines} fits each baseline on the same candidates
 and engine scores. A bonus for the engine's top move recovers
 $\NBaselinesRecoveredPctEngineBetTwoEightZeroZero\%$ of \textsc{Matilda}'s $2800+$ gain; a
-conditional logit in the Regan--Haworth form, with rating and clock
-interactions, $\NBaselinesRecoveredPctCondLogitTwoEightZeroZero\%$; and the closed-form one-step \piKL{}
+conditional logit in the Regan--Haworth form, fitted per rating band and
+time control, $\NBaselinesRecoveredPctCondLogitTwoEightZeroZero\%$; and the closed-form one-step \piKL{}
 policy, $\NBaselinesRecoveredPctPiklTwoEightZeroZero\%$. Maia-3 fine-tuned on the clean $2800+$
-data recovers $\NBaselinesRecoveredPctMaiaThreeFtTwoEightZeroZero\%$ and gets worse below $2800$,
-whereas \textsc{Matilda} cannot lose the prior's behavior where its
-features are uninformative. Allie, the closest human-aligned search
-system, has higher NLL than Maia-3 on these decisions; with its adaptive search its top-1 accuracy rises but
+data recovers $\NBaselinesRecoveredPctMaiaThreeFtTwoEightZeroZero\%$ and gets worse below $2800$.
+Allie, the closest human-aligned search
+system, has higher NLL than Maia-3 on these moves; with its adaptive search its top-1 accuracy rises but
 stays below Maia-3's at $2800+$, while \textsc{Matilda} is above Maia-3 on
 the same sample. The comparison between a set transformer and a
 per-candidate residual MLP under one recipe shows no advantage for
 attention: we credit the residual interface, not the attention
-architecture. A stronger prior does not remove the engine's
+architecture. Lastly, a stronger prior does not remove the engine's
 contribution: with Maia-3 79M as the frozen prior, the engine features
 still add $\NMSevenNineEngineMarginalTwoEightZeroZeroGain\%$
 $\NMSevenNineEngineMarginalTwoEightZeroZeroCi$ at $2800+$ (Maia-3 23M:
@@ -414,7 +405,7 @@ and Elo band (three seeds; bands with fewer than $20$ players merged into $2900+
 
 \textbf{What the engine features buy.} At $2800+$ the strong human plays
 the engine's top candidate on
-$\NMechanismPlayedEnginePct\%$ of decisions, and that is where the engine marginal lives: relative to
+$\NMechanismPlayedEnginePct\%$ of moves, and that is where the engine marginal lives: relative to
 the no-engine model, \textsc{Matilda} gains
 $\NMechanismPlayedEnginePriorSoundGain\%$ on those rows when the prior's own
 favorite was sound and $\NMechanismPlayedEnginePriorRefutedGain\%$ when the
@@ -433,12 +424,12 @@ with rating, while the first ten plies, largely memorized, gain little
 (Figure~\ref{fig:mechanism}b,c). The engine marginal also depends on
 the mover's clock: $\NMechanismClockOneZeroSGain\%$ with under ten seconds
 left, $\NMechanismClockOneZeroThreeZeroSGain\%$ with $10$--$30$\,s and
-$\NMechanismClockSixZeroSGain\%$ with over a minute -- engine evidence
-helps where players have time to calculate, consistent with de Groot's
+$\NMechanismClockSixZeroSGain\%$ with over a minute -- candidate features
+help where players have time to calculate, consistent with de Groot's
 investigation phase as a hypothesis, while the larger total gain under
 time pressure comes from the prior side of the model.
 
-\begin{table}[t]
+\begin{table}[!htb]
 \centering
 {\small\setlength{\tabcolsep}{3pt}\input{tables/cam_engines}}
 \caption{Engine family: the engine marginal (gain over the no-engine
@@ -466,33 +457,33 @@ instead of Stockfish features, gains $\NEnginesZeroShotFullLcZeroTwoEightZeroZer
 instead of $\NEnginesZeroShotFullSfTwoEightZeroZeroGain\%$ at $2800+$ on this split
 and $\NEnginesZeroShotFullLcZeroThreeZeroZeroZeroGain\%$ instead of
 $\NEnginesZeroShotFullSfThreeZeroZeroZeroGain\%$ at $3000+$: the interface
-transfers across engine families with a measured loss, largest at the
-top.
+transfers across engine families.
 
 \subsection{Style Embeddings}
 \begin{figure}[tb]
 \centering
 \includegraphics[width=0.95\columnwidth]{figures/cam_identity_vs_elo}
-\caption{Identity gain (personal vs.\ generic style vector on the same
+\caption{Identity gain (the player's style vector vs.\ the generic vector on the same
 held-out blitz rows) by rating band, with $95\%$ player-bootstrap CIs.}
 \label{fig:identityelo}
 \end{figure}
-Trained with \textsc{Matilda} frozen on the pool and GM players, the
-personal style vector adds a small further
-$\NStyleIdentityBlitzTwoFiveZeroZeroGain\%$ over the generic vector at
-$2500+$ and $\NStyleIdentityBlitzTwoEightZeroZeroGain\%$ at $2800+$, without
-changing top-1 accuracy (Table~\ref{tab:mainbands}). Among accounts in good
-standing, personalization is a minor contributor at the top. A cross-validated ridge probe that predicts a
-player's mean rating from the $32$-d vector recovers
+The style vectors carry identity with little rating information, and
+their gains are small. A cross-validated ridge probe that predicts a
+player's mean rating from the $32$-d vector recovers only
 $R^2{=}\NStyleProbeTokenRTwo$ ($\NStyleProbeTokenShuffledControl$ on shuffled
-ratings; Figure~\ref{fig:stylespace}): the vectors are identity-conditioned with limited rating
-leakage, not free of rating, as expected where Maia-3's own rating input
-loses resolution. Freezing everything and fitting only new rows for
+ratings; Figure~\ref{fig:stylespace}): rating leaks in only slightly, as
+expected where Maia-3's own rating input loses resolution. Trained with
+\textsc{Matilda} frozen on the pool and GM players, the player's style
+vector adds $\NStyleIdentityBlitzTwoFiveZeroZeroGain\%$ over the generic
+vector at $2500+$ and $\NStyleIdentityBlitzTwoEightZeroZeroGain\%$ at
+$2800+$, without changing top-1 accuracy (Table~\ref{tab:mainbands}); among
+accounts in good standing, personalization is a minor contributor at the
+top. Freezing everything and fitting only new rows for
 club players ($1000$--$2500$), the style space learned at the top
 transfers: the identity gain is $\NStyleClubIdentityOneZeroZeroZeroTwoFiveZeroZeroGain\%$
 overall and grows as rating falls, where the space of reasonable moves is
 widest (Figure~\ref{fig:identityelo}). For players held out from all training, a vector fitted on a
-player's first $k$ decisions costs a little for small $k$ and breaks even
+player's first $k$ moves costs a little for small $k$ and breaks even
 near $k{=}\NStyleKshotBreakEvenK$; started at its rating band's average
 vector it costs nothing and gains $\NStyleKshotProtoFiveZeroZeroGain\%$ by
 $k{=}500$ (technical supplement).
@@ -502,33 +493,28 @@ $k{=}500$ (technical supplement).
 \centering
 \includegraphics[width=\textwidth]{figures/cam_search_main}
 \caption{(a)~NLL vs.\ measured search time per held-out position (one thread)
-when searching the prior's top $1$--$8$ candidates or all $16$; green dotted lines
+when searching the prior's top $1$--$8$ candidates or all $16$; red dotted lines
 join settings of equal depth and drop to their time for all $16$; dashed:
 retrained with depth as an input. (b)~NLL gain vs.\ depth $14$ on all benchmark
-decisions. *Depth $28$: a $\NSearchDepthDeepRows{}$-decision sample, 95\% CIs.}
+moves. *Depth $28$: a $\NSearchDepthDeepRows{}$-move sample, 95\% CIs.}
 \label{fig:searchmain}
 \end{figure*}
 The production setting searches all $16$ candidates to depth $14$
 ($\NSearchGridSecDOneFourKOneSixMean$\,s per position). Re-searching
 \NSearchGridPositions{} held-out positions under $24$ timed budgets
 (Figure~\ref{fig:searchmain}a) shows that the human-relevant signal comes
-cheaply and saturates early: depth $10$ over all candidates differs from depth $14$ by only
-$\NSearchGridFinalDOneZeroKOneSixVsDOneFourPct\%$ at
-$\NSearchGridSecDOneZeroKOneSixMean$\,s, a $0.5$\,s limit is tied with it
-($\NSearchGridFinalTFiveZeroZeroMsVsDOneFourPct\%$
-$\NSearchGridFinalTFiveZeroZeroMsVsDOneFourCi$), and depth $21$, at
-$\NSearchGridSecDTwoOneKOneSixMean$\,s, is no better
-($\NSearchGridFinalDTwoOneKOneSixVsDOneFourPct\%$). On all
-\NSearchDepthFullRows{} benchmark decisions the pattern holds early in the game,
+cheaply and saturates early: depth $10$ is nearly as good as depth $14$
+at about a seventh of the time, a $0.5$\,s limit ties it, and depth $21$
+is no better. On all
+\NSearchDepthFullRows{} benchmark moves the pattern holds early in the game,
 with one exception: in positions that recur in training, a proxy for known
 theory, depth $21$ helps at plies 13--18
 ($\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourOrigPct\%$
 $\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourOrigCi$),
 consistent with engine-prepared openings; depth $28$ adds nothing
-(Figure~\ref{fig:searchmain}b). Retraining with the depth as an input changes
-nothing (at most $\NSearchDepthFullDepthVsOrigSameEvidenceDSixPct\%$ at any
-depth). Searching only the prior's top candidates never pays (top $8$:
-$\NSearchGridFinalDOneFourKEightVsDOneFourPct\%$); the evidence lies in
+(Figure~\ref{fig:searchmain}b). Retraining with the depth as an input also
+changes nothing. Searching only the prior's top candidates never pays (top $8$:
+$\NSearchGridFinalDOneFourKEightVsDOneFourPct\%$); the value lies in
 comparing candidates.
 Strong human choices thus track a bounded check of plausible moves rather than
 deep calculation, in line with de Groot's account (technical supplement).
@@ -537,17 +523,11 @@ deep calculation, in line with de Groot's account (technical supplement).
 We port the architecture unchanged to Go -- KataGo's frozen
 human-imitation network \citep{katagohumansl}, given the game's move
 history, as the prior, a KataGo
-search over each position's candidates \citep{goprior} as the evidence --
+search over each position's candidates \citep{goprior} as the source of candidate features --
 and train seed-paired $\pm$search models on KGS amateur games
-(2005--2015) \citep{ugokgs} and on professional games from 2014--15 and
-2025 \citep{gogod,kifubara}. The search marginal is near $0$ for amateurs
-($\NGoKgsMetricsEngineMarginalMidMarginal\%$ at $5$--$6$ dan,
-$\NGoKgsMetricsEngineMarginalClaimMarginal\%$ at $7$ dan$+$; three-seed means
-$\NGoKgsDerivedMidSeedMeanMarginal\%$ and $\NGoKgsDerivedClaimSeedMeanMarginal\%$) but clearly positive for
-professionals of both eras: $\NGoProTwoZeroOneFourMetricsEngineMarginalProMarginal\%$
-$\NGoProTwoZeroOneFourMetricsEngineMarginalProMarginalCi$ for 2014--15 and
-$\NGoProTwoZeroTwoFiveMetricsEngineMarginalProMarginal\%$
-$\NGoProTwoZeroTwoFiveMetricsEngineMarginalProMarginalCi$ for 2025
+from 2005--2015 \citep{ugokgs} and on professional games from 2014--15 and
+2025 \citep{gogod,kifubara}. The search marginal is near zero for amateurs but clearly positive
+for professionals of both eras, about $1.4\%$ each
 (Table~\ref{tab:gomarginal}). The two professional eras, before and after
 AlphaGo, are statistically indistinguishable, so the marginal does not
 depend on players having studied engine moves; professional games are
@@ -559,17 +539,17 @@ $\NGoProTwoZeroOneFourSummaryHumanBlendKatagoDefaultDiffsEngVsHbVisitsNllReducti
 (2014--15) and
 $\NGoProTwoZeroTwoFiveSummaryHumanBlendKatagoDefaultDiffsEngVsHbVisitsNllReductionPct\%$
 (2025).
-Go models train on $40$k--$249$k decisions, so magnitudes are not
+Go models train on $40$k--$249$k moves, so magnitudes are not
 comparable to chess.
 
-\begin{table}[tb]
+\begin{table}[!htb]
 \centering
 {\small\setlength{\tabcolsep}{3pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrl@{}}
 \toprule
  & & & \multicolumn{2}{c}{gain over prior (\%)} & \\
 \cmidrule(lr){4-5}
-\multicolumn{2}{l}{population} & decisions & no search & search & marginal (\%) \\
+\multicolumn{2}{l}{population} & moves & no search & search & marginal (\%) \\
 \midrule
 KGS & 5--6 dan & \NGoKgsMetricsBandsMidN & \NGoKgsMetricsEngineMarginalMidNoengVsPrior & \NGoKgsMetricsEngineMarginalMidEngVsPrior & $\NGoKgsMetricsEngineMarginalMidMarginal$ {\scriptsize$\NGoKgsMetricsEngineMarginalMidMarginalCi$} \\
 KGS & 7 dan$+$ & \NGoKgsMetricsBandsClaimN & \NGoKgsMetricsEngineMarginalClaimNoengVsPrior & \NGoKgsMetricsEngineMarginalClaimEngVsPrior & $\NGoKgsMetricsEngineMarginalClaimMarginal$ {\scriptsize$\NGoKgsMetricsEngineMarginalClaimMarginalCi$} \\
@@ -583,7 +563,7 @@ CI, seed $0$). Search helps professionals of both eras, not amateurs.}
 \label{tab:gomarginal}
 \end{table}
 
-\textbf{Later games.} With no retraining, we scored the camera-ready models on Lichess games
+\textbf{Later games.} With no retraining, we scored \textsc{Matilda} on Lichess games
 played after the benchmark window (June--November 2026), with the same pipeline and
 strict account filter. \textsc{Matilda} reduces Maia-3's NLL by
 $\NReplicationBlitzMatildaTwoFiveZeroZeroTwoEightZeroZeroGain\%$ at 2500--2800 and
@@ -594,30 +574,6 @@ gain again from the engine features. At $3000+$, where only
 $\NReplicationBlitzMatildaThreeZeroZeroZeroPlayers$ accounts survive the filter, the gain is
 $\NReplicationBlitzMatildaThreeZeroZeroZeroGain\%$: lower than on the benchmark, but still the
 largest of any band (technical supplement).
-
-\subsection{Over-the-Board Games}
-No filter on online accounts certifies that moves are unaided; games played
-over the board under arbiters are human by construction. On elite rapid and
-blitz events relayed by the Lichess broadcast database (2024--2026; FIDE
-ratings mapped to the Lichess scale, technical supplement), the frozen
-camera-ready model improves on Maia-3 in every band, and the gain again
-grows with strength (Table~\ref{tab:otb}): $\NOtbScoresOtbBlitzZeroTwoFourZeroZeroMatildaVsMThreeGain\%$
-on blitz decisions of FIDE $2400+$ players and
-$\NOtbScoresOtbBlitzZeroTwoSevenZeroZeroMatildaVsMThreeGain\%$ at $2700+$, almost
-all of it from the engine features (no-engine model:
-$\NOtbScoresOtbBlitzZeroTwoFourZeroZeroNoengineVsMThreeGain\%$). Shifting the
-rating map by $\pm200$ points moves the blitz gain only between
-$\NOtbScoresOtbBlitzMTwoZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$ and
-$\NOtbScoresOtbBlitzPTwoZeroZeroTwoFourZeroZeroMatildaVsMThreeGain\%$; rapid,
-farther from Maia-3's blitz training, is more sensitive but positive throughout.
-
-\begin{table}[tb]
-\centering
-{\small\setlength{\tabcolsep}{2.4pt}\input{tables/cam_otb}}
-\caption{Over-the-board games: gain over Maia-3 (\%, $95\%$ player-bootstrap
-CI) of the frozen camera-ready model by FIDE band, three seeds.}
-\label{tab:otb}
-\end{table}
 
 \subsection{Robustness}
 \textbf{Memorization and game identity.} Excluding every evaluation row whose
@@ -634,28 +590,27 @@ in training, so the gain is not carried by future-to-past information.
 
 \section{Discussion and Conclusion}
 \textsc{Matilda} separates three sources of information: a frozen learned
-prior for population behavior, per-candidate evidence from an independent
-search, and lightweight personalization. The search evidence matters
-where the prior's rating conditioning runs out: it adds little below
-$2800$, a few percent at $2800+$, and most at $3000+$, and in Go it helps
-for professionals but not amateurs. A large part of what it buys is a
-calibrated estimate of how often strong players converge on the engine's
-choice, a quantity that depends on rating, clock and position; it also
-improves the ranking of the remaining candidates. That the engine helps
-most when players have time, and for professionals rather than amateurs,
-is consistent with de Groot's investigation phase, the verification of a few
-candidates, though our data show behavioral associations, not process.
+prior for population behavior, candidate features from an independent
+search, and lightweight personalization. The candidate features matter, and
+their signal is greatest when players have more time on the clock, for
+tactical moves such as knight attacks and checks, and in higher Elo bands.
+By keeping the three sources separate, \textsc{Matilda} retains this
+signal, which appears to capture the deliberate thought of de Groot's
+investigation phase, where candidate moves are verified or refuted through
+calculation rather than familiarity. Because \textsc{Matilda} retains this
+signal and amplifies it with a residual re-ranker, it obtains
+state-of-the-art elite move prediction, and offers a potentially more
+scalable route to elite personalization, without compromising prediction
+at lower ratings.
 
-\textbf{Limitations.} The top band is small after the audit
-($\NMainBlitzThreeZeroZeroZeroPlayers$ players at $3000+$; three untitled
-accounts supply $\NControlTopThreeKConcentrationTopThreeRowShare\%$ of its rows,
-and its $\NControlTopThreeKConcentrationTitledAccounts$ FIDE-titled accounts alone
-give $\NControlTopThreeKConcentrationTitledVsMThreeGain\%$
-$\NControlTopThreeKConcentrationTitledVsMThreeCi$), and no filter on
-online data certifies every account as unaided; the over-the-board,
-titled-account, opponent and Go professional results are the strongest
-evidence against that.
+\textbf{Limitations.} The $3000+$ band is small after the audit
+($\NMainBlitzThreeZeroZeroZeroPlayers$ players, three of whom supply most of its rows), so
+its estimate is the least certain in the paper; however, its FIDE-titled
+accounts alone give $\NControlTopThreeKConcentrationTitledVsMThreeGain\%$
+$\NControlTopThreeKConcentrationTitledVsMThreeCi$.
 
-\textbf{Future work.} Richer style representations, and other settings where a
-learned behavioral policy can consult a slower verifier (a simulator, a planner
-or a test suite).
+\textbf{Future work.} Richer style representations; modeling search effort
+-- how many candidates a player checks, and how deeply -- so that style can
+shape it directly; and modeling the temporal and physical side of play, from
+how long a player thinks over each move to moving the pieces over the board
+with a robot arm.

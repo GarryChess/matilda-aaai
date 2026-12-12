@@ -6,8 +6,8 @@ passes through, and the infrastructure.
 
 \subsection{Recipe}
 Data density collapses with rating: after the strict account filter the
-$2500+$ pool holds millions of decisions, but the dedicated $3000+$ tranche
-keeps only $\NAuditMasksPerSplitKeptHiThreeKSupport$ training decisions --
+$2500+$ pool holds millions of moves, but the dedicated $3000+$ tranche
+keeps only $\NAuditMasksPerSplitKeptHiThreeKSupport$ training moves --
 $\NAuditMasksPerSplitPctExcludedHiThreeKSupport\%$ of its raw rows belong to
 BOT, TOS-flagged, closed or missing accounts. Training therefore proceeds in
 two stages from the engine-free parent (Appendix~\ref{app:checkpoints}),
@@ -17,7 +17,7 @@ five engine features so that the starting model equals the parent exactly.
 \item[Stage 1 (\textsc{Base}).] Four epochs, learning rate $3\cdot10^{-4}$,
 AdamW (weight decay $10^{-4}$), batch $256$, on the clean pool,
 pool remainder, GM-tranche and anonymous low-Elo training rows. Rapid
-decisions are drawn four times per epoch: rapid is about $6\%$ of the pool
+moves are drawn four times per epoch: rapid is about $6\%$ of the pool
 and outside blitz-trained Maia-3's domain, and four-fold repetition
 brings it to roughly a fifth of the training stream.
 \item[Stage 2 (\textsc{Matilda}).] Three epochs at learning rate $10^{-4}$
@@ -28,6 +28,15 @@ The no-engine control runs both stages identically with the engine features
 set to zero. Each run checkpoints its full state (model, optimizer, both
 random-number generators, shard order and position within the epoch) every
 five minutes, so a preempted run resumes bit for bit.
+
+\textbf{Architecture details.} The set transformer has two layers of width
+$d{=}128$ with $8$ attention heads and no positional encoding ($1.7$M
+parameters in all). The context token combines Maia-3's
+policy logits (compressed from $4352$ to $256$ to $128$ dimensions), its pooled hidden state,
+its $8{\times}8$ board-attention map, the time-control pair
+$(\log(1{+}b),\log(1{+}i))$ for base $b$ and increment $i$ seconds, and the
+optional style vector. The style embedding table and its projection hold
+$0.2$M parameters.
 
 \subsection{What each stage adds}
 Table~\ref{tab:basevsmatilda} compares the two stages on the clean benchmark.
@@ -54,19 +63,19 @@ on data whose account filter missed closed accounts. Scored on the clean
 benchmark it gains $\NBreakdownsSubmittedOnCleanTwoEightZeroZeroGain\%$ at
 $2800+$ and $\NBreakdownsSubmittedOnCleanThreeZeroZeroZeroGain\%$ at $3000+$
 (Table~\ref{tab:basevsmatilda}); the retrained model is better in every band,
-most of all below $2800$, where the camera-ready recipe also has engine
-features for every decision.
+most of all below $2800$, where the final recipe also has engine
+features for every move.
 
 \subsection{Computing infrastructure}
 Engine annotation: the first annotation waves ran on Google Cloud Run
 (single-vCPU containers, up to $195$ concurrent Stockfish workers;
-$100$-way-parallel Lc0 workers), the remaining $2500$--$2800$ decisions and
+$100$-way-parallel Lc0 workers), the remaining $2500$--$2800$ moves and
 the corrected $3000+$ tranche on preemptible CPU nodes of a compute
 cluster; all Stockfish annotation uses Stockfish 17.1 (depth $14$ / $10$\,s,
 one thread per position), and Lc0 uses v0.31.2 with the BLAS CPU backend and
 the t1-256x10 distilled network. Training, featurization and evaluation of the
-camera-ready models ran on the same cluster's preemptible CPU nodes (Intel Xeon
-Sapphire Rapids, $28$--$32$ cores and $96$\,GB per run) with PyTorch 2.9.1
+final models ran on the same cluster's preemptible CPU nodes (Intel Xeon
+Sapphire Rapids, $28$--$32$ cores and $96$\,GB per run, Linux) with PyTorch 2.9.1
 under Python 3.12; earlier stages, the Go experiments (KataGo v1.16.5; \citealp{katagohumansl}) and the
 dual-depth and search-allocation analyses ran on Apple Silicon (M5 Max,
-$128$\,GB, PyTorch on the MPS backend).
+$128$\,GB, macOS, PyTorch on the MPS backend).

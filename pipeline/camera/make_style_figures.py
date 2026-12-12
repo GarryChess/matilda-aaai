@@ -30,7 +30,7 @@ import torch
 
 C = "data/camera"
 OUT = "../paper/aaai/figures"
-BLUE, GREEN, GRAY, LIGHT, INK = "#2B5D95", "#2E8B57", "#8A94A1", "#7FA5CB", "#1A1A1A"
+BLUE, GREEN, GRAY, LIGHT, INK = "#1F3A68", "#A8322D", "#8C8279", "#C99A2E", "#1A1A1A"
 DPI = 300
 plt.rcParams.update({"font.size": 9, "axes.titlesize": 9.5, "axes.labelsize": 9,
                      "xtick.labelsize": 8.5, "ytick.labelsize": 8.5, "legend.fontsize": 8})
@@ -119,20 +119,31 @@ def fig_identity():
 
 # --------------------------------------------------------------------------- 2. style space
 def fig_style_space(Xt, yt):
+    from matplotlib.colors import LinearSegmentedColormap
+    cmap = LinearSegmentedColormap.from_list("elo", ["#C5CCDA", "#6B7EA2", "#1F3A68"])
     Xc, yc = club_vectors()
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7))
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.75))
     for ax, X, y, reg, title in ((axes[0], Xc, yc, "club", "club players (1000–2500)"),
                                  (axes[1], Xt, yt, "token", "2500+ players")):
         Z, var, _ = pca2(X)
         o = np.argsort(y)
-        sc = ax.scatter(Z[o, 0], Z[o, 1], c=y[o], cmap="Blues", s=2.5, alpha=0.8, lw=0,
-                        vmin=np.percentile(y, 2) - 200, vmax=np.percentile(y, 98))
+        sc = ax.scatter(Z[o, 0], Z[o, 1], c=y[o], cmap=cmap, s=3, alpha=0.85, lw=0,
+                        vmin=np.percentile(y, 2), vmax=np.percentile(y, 98), rasterized=True)
         r2 = PROBE[reg]["mean"]["r2"]
-        ax.set_title(f"{title}\n{len(y):,} vectors, rating $R^2$ = {r2:.2f}")
-        ax.set_xlabel(f"PC1 ({100 * var[0]:.1f}% var)"); ax.set_ylabel(f"PC2 ({100 * var[1]:.1f}% var)")
-        cb = fig.colorbar(sc, ax=ax, fraction=0.05, pad=0.02); cb.set_label("player Elo", fontsize=8)
-        cb.ax.tick_params(labelsize=7.5)
-        clean(ax)
+        ax.set_title(title, fontsize=8.5, color=INK, pad=4)
+        ax.text(0.02, 0.98, f"{len(y):,} players\nrating $R^2$ = {r2:.2f}", transform=ax.transAxes,
+                ha="left", va="top", fontsize=7, color=INK,
+                path_effects=[pe.withStroke(linewidth=2.5, foreground="white")])
+        ax.set_aspect("equal", adjustable="datalim")
+        ax.set_xticks([]); ax.set_yticks([])
+        ax.set_xlabel(f"PC1 ({100 * var[0]:.1f}% of variance)", fontsize=7.5)
+        ax.set_ylabel(f"PC2 ({100 * var[1]:.1f}% of variance)", fontsize=7.5)
+        for sp in ("top", "right"): ax.spines[sp].set_visible(False)
+        for sp in ("left", "bottom"): ax.spines[sp].set_color(GRAY)
+        cb = fig.colorbar(sc, ax=ax, fraction=0.04, pad=0.02, aspect=28)
+        cb.set_label("player Elo", fontsize=7); cb.outline.set_visible(False)
+        cb.ax.tick_params(labelsize=6.5, length=2)
+        cb.ax.yaxis.set_major_locator(MaxNLocator(5, steps=[1, 2, 2.5, 5, 10]))
     save(fig, "style_space")
 
 
@@ -146,17 +157,19 @@ def fig_famous(Xt, yt, names):
     order = sorted(fam, key=lambda k: -fam[k]["elo"])
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.8), width_ratios=[1.25, 1])
     w = 0.26
-    for i, (key, lab, color) in enumerate((("noengine", "no-engine variant", GRAY),
+    for i, (key, lab, color) in enumerate((("noengine", "$-$engine", GRAY),
                                            ("base", "base stage", LIGHT), ("matilda", "Matilda", BLUE))):
         a1.bar(np.arange(len(order)) + (i - 1) * w, [fam[k][key] for k in order], w, color=color, label=lab)
     a1.set_xticks(np.arange(len(order)))
     a1.set_xticklabels([f"{fam[k]['name'].split()[-1]}\n(n={fam[k]['n']:,})" for k in order], fontsize=7)
     a1.axhline(0, color="k", lw=0.6)
-    a1.set_ylabel("NLL gain vs Maia-3 (%)", fontsize=8)
-    a1.legend(frameon=False, fontsize=7, loc="upper right")
+    a1.set_ylabel("gain vs Maia-3 (%)", fontsize=7.5)
+    a1.legend(frameon=False, fontsize=6.5, loc="upper right")
     clean(a1)
     Z, var, _ = pca2(Xt)
-    a2.scatter(Z[:, 0], Z[:, 1], c=yt, cmap="Blues", s=2, alpha=0.5, lw=0)
+    from matplotlib.colors import LinearSegmentedColormap
+    cmap = LinearSegmentedColormap.from_list("elo", ["#C5CCDA", "#6B7EA2", "#1F3A68"])
+    a2.scatter(Z[:, 0], Z[:, 1], c=yt, cmap=cmap, s=2, alpha=0.45, lw=0, rasterized=True)
     shown = []
     for k in order:
         if k in names:
@@ -167,9 +180,11 @@ def fig_famous(Xt, yt, names):
                         xytext=(dx, dy), ha=ha, va="center", fontsize=7, color=INK, zorder=4,
                         path_effects=[pe.withStroke(linewidth=2.5, foreground="white")])
             shown.append(k)
-    a2.set_xlabel(f"PC1 ({100 * var[0]:.1f}% var)", fontsize=8); a2.set_ylabel(f"PC2 ({100 * var[1]:.1f}% var)", fontsize=8)
-    a2.xaxis.set_major_locator(MaxNLocator(5)); a2.yaxis.set_major_locator(MaxNLocator(5))
-    a2.tick_params(labelsize=7); a1.tick_params(axis="y", labelsize=7)
+    a2.set_xlabel(f"PC1 ({100 * var[0]:.1f}% of variance)", fontsize=7.5)
+    a2.set_ylabel(f"PC2 ({100 * var[1]:.1f}% of variance)", fontsize=7.5)
+    a2.set_xticks([]); a2.set_yticks([]); a2.set_aspect("equal", adjustable="datalim")
+    for sp in ("left", "bottom"): a2.spines[sp].set_color(GRAY)
+    a1.tick_params(axis="y", labelsize=7)
     clean(a2)
     save(fig, "famous")
     missing = [fam[k]["name"] for k in order if k not in shown]

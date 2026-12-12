@@ -23,7 +23,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 C = "data/camera"
 OUT = "../paper/aaai/figures"
-BLUE, GREEN, GRAY, LIGHT, INK = "#2B5D95", "#2E8B57", "#8A94A1", "#7FA5CB", "#1A1A1A"
+BLUE, GREEN, GRAY, LIGHT, INK = "#1F3A68", "#A8322D", "#8C8279", "#C99A2E", "#1A1A1A"
 DPI = 300
 MIN_PLAYERS = 20
 plt.rcParams.update({"font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8,
@@ -111,7 +111,7 @@ def fig_mechanism():
     a2.set_title("(b) by move class (2800+)", loc="left", fontsize=7.5)
     clean(a2)
     # (c)
-    im = a3.pcolormesh(np.arange(len(ELO) + 1) - 0.5, np.arange(len(PLY) + 1) - 0.5, G, cmap="Blues",
+    im = a3.pcolormesh(np.arange(len(ELO) + 1) - 0.5, np.arange(len(PLY) + 1) - 0.5, G, cmap=__import__("matplotlib.colors", fromlist=["x"]).LinearSegmentedColormap.from_list("gain", ["#F7F2E7", "#8FA0BE", "#1F3A68"]),
                        vmin=0, vmax=np.nanmax(G), edgecolors="white", linewidth=0.6)
     a3.set_xlim(-0.5, len(ELO) - 0.5); a3.set_ylim(len(PLY) - 0.5, -0.5)
     for sp in a3.spines.values(): sp.set_visible(False)
