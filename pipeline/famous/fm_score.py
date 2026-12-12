@@ -68,10 +68,13 @@ def forward_internals(m, T, ix):
     return lpm, lp3, delta, torch.stack(attn, 1)  # attn: (B, L, heads, 17, 17)
 
 
+DIRS = None  # cache dirs to score; None = every fm_* dir (famous/fm79_score.py sets the m79_fm_* dirs)
+
+
 def main():
     m = rb.make_model(); rb.load_init(m, os.environ["INIT"]); m.eval()
     L = rb.Loader()
-    dirs = sorted(Path(p).name for p in glob.glob("data/movehead_cache/fm_*_*") if "masks" not in p and "sidecar" not in p)
+    dirs = DIRS or sorted(Path(p).name for p in glob.glob("data/movehead_cache/fm_*_*") if "masks" not in p and "sidecar" not in p)
     checked = False
     for d in dirs:
         out_p = OUTD / d  # one part file per loader group: <dir>/part_NNNN.parquet; DONE marks completion
@@ -79,7 +82,7 @@ def main():
             continue
         out_p.mkdir(exist_ok=True)
         fs = rb.files(d)
-        keys = {i: pd.read_parquet(f"data/positions/{d}/{Path(f).stem.split('__')[-1]}.parquet",
+        keys = {i: pd.read_parquet(f"data/positions/{d[4:] if d.startswith('m79_') else d}/{Path(f).stem.split('__')[-1]}.parquet",
                                    columns=["champion", "game_key", "ply", "fen", "target_move"]) for i, f in enumerate(fs)}
         for gi, D in L.groups(fs, rb.SIDECAR, with_index=True):
             part = out_p / f"part_{gi:04d}.parquet"

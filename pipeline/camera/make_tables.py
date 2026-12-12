@@ -216,7 +216,7 @@ if F:
           ("tal", "Tal"), ("fischer", "Fischer"), ("karpov", "Karpov"), ("kasparov", "Kasparov"),
           ("kramnik", "Kramnik"), ("carlsen", "Carlsen")]
     cols = [("m3_79m", "Maia-3 79M"), ("allie", "Allie"), ("matilda", "\\textsc{Matilda}"),
-            ("late", "later half: M $\\to$ $+$style"), ("matilda_depth21_style", "$+$d21$+$style")]
+            ("matilda79", "\\textsc{Matilda} (79M)"), ("late", "later half: M $\\to$ $+$style"), ("matilda_depth21_style", "$+$d21$+$style")]
     cols = [c for c in cols if c[0] == "late" or any(c[0] in F.get(k, {}).get(gt, {}) for k, _ in CH for gt in ("fast", "classical"))]
 
     def late(c):
@@ -227,9 +227,11 @@ if F:
         rows.append(f"\\multicolumn{{{3 + len(cols)}}}{{l}}{{\\textit{{{gl}}}}} \\\\")
         for k, nm in CH:
             c = F.get(k, {}).get(gt)
-            if not c:
-                continue
-            cells = [late(c) if col == "late" else g(c.get(col), ci=(col == "matilda")) if "gain" in c.get(col, {}) else "--"
+            if not c or "gain" not in c.get("matilda", {}):
+                continue  # too few moves for any cell (pre-war players' fast games)
+            # Matilda (79M) is reported on fast games only: classical is outside its training time controls
+            cells = [late(c) if col == "late" else "" if (col == "matilda79" and gt == "classical")
+                     else g(c.get(col), ci=(col == "matilda")) if "gain" in c.get(col, {}) else "--"
                      for col, _ in cols]
             top = (f"{c.get('top1_m3_23m', 0):.1f} $\\to$ {c.get('top1_matilda', 0):.1f}"
                    if "top1_matilda" in c and "gain" in c.get("matilda", {}) else "--")

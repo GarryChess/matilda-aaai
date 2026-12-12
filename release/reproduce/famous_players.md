@@ -13,7 +13,7 @@ from `paper/arxiv/main.tex`; not in the AAAI supplement). Table `tab:famous10`
 - The FIDE-to-Lichess linked pairs of the over-the-board test (`$RUN_ROOT/otb/linkage/pairs.parquet`,
   see `otb.md`), used to fit the FIDE-standard -> Lichess-blitz map.
 - Frozen checkpoints: `runs/e1w_W_s{0,1,2}/base_3k.pt` (Matilda), `runs/e1w_N_s{0,1,2}/base_3k.pt`
-  (no-engine model), `runs/cam_style_s{0,1,2}/style.pt` (style projection; not in the release bucket, the style vectors are in git as `pipeline/data/camera/ckpt/style_s{0,1,2}.pt`); Maia-3 23M and 79M; Allie
+  (no-engine model), `runs/m79_W_s{0,1,2}/base_3k.pt` (Matilda on the Maia-3 79M prior, step 7c), `runs/cam_style_s{0,1,2}/style.pt` (style projection; not in the release bucket, the style vectors are in git as `pipeline/data/camera/ckpt/style_s{0,1,2}.pt`); Maia-3 23M and 79M; Allie
   medium (`env/allie_weights/medium/model_only.pt`, `env/allie_venv`).
 - `analysis/style_support_counts.json` (copied to `$RUN_ROOT/famous/`), the search-allocation row
   tables and costs (see `search_alloc.md`).
@@ -26,7 +26,7 @@ from `paper/arxiv/main.tex`; not in the AAAI supplement). Table `tab:famous10`
    `famous/fm_games.parquet` (private), `fm_clean_summary.json`, `fm_conversion_standard.json`,
    `fm_alias_table.json`.
 3. `bash famous/fm_chain.sh feat`: Maia-3 23M featurization (284 shards x 5,000 rows,
-   `rebuttal/cluster/feat_array.sbatch`), then the post stage: masks, Stockfish 17.1 depth-14 tasks,
+   `rebuttal/torch/feat_array.sbatch`), then the post stage: masks, Stockfish 17.1 depth-14 tasks,
    `famous/fm_sf.sbatch` (records nodes and time per search), `annotate/join_sf_sidecars.py --out fm_sidecar_v8`,
    and `famous/fm_score.sbatch` (6 frozen checkpoints), each dependent on the previous.
 4. Maia-3 79M features: `../env/venv/bin/python famous/fm_tasks.py feat79`, then
@@ -39,15 +39,42 @@ from `paper/arxiv/main.tex`; not in the AAAI supplement). Table `tab:famous10`
    (310 tasks, 131,112 decisions), `annotate/join_sf_sidecars.py --src 'data/sf_out/fm_d21/*' --out fm_sidecar_d21`;
    once the depth-aware checkpoints exist (`runs/sa56_scale_s{0,1,2}/depth_model.pt`, see `search_alloc.md`):
    `../env/venv/bin/python famous/fm_depth.py`.
+7c. Matilda on the Maia-3 79M prior (after steps 3 and 4; checkpoints `runs/m79_W_s{0,1,2}/base_3k.pt`,
+   see `maia3_79m.md`): `bash famous/fm79_chain.sh` (login node or a 2-CPU job). It follows the m79
+   protocol exactly (`rebuttal/m79/build_tasks_m79.py`, `join_m79.py`) on the offset-0 fast and classical
+   decisions:
+   - `famous/fm79_tasks.py tasks`: a decision whose 79M top-16 set equals the 23M set that `fm_sidecar_v8`
+     annotated reuses that annotation (re-ordered into 79M slots); every other decision becomes a task with
+     79M's own top 16 (`data/sf_tasks/fm79/<dir>/task_*.parquet`, `famous/lists/sf79.txt`; overlap counts in
+     `famous/fm79_overlap.json`). In our run 22% of decisions had identical sets (fast 23%, classical 21%),
+     although 90% of 79M's candidates had a 23M annotation; mixing per-candidate values from searches over
+     different move sets is not what the m79 runs were trained on, so those decisions are searched again.
+     `famous/fm79_tasks.py masks` writes `data/movehead_cache/fm_masks79/`.
+   - Stockfish 17.1 depth 14 / 10 s, `searchmoves` over the 16 candidates, multipv 16, one thread, 192 MB
+     hash: `famous/fm_sf.sbatch famous/lists/sf79.txt` as an array (16 tasks per element; 1,331 tasks,
+     664,961 decisions).
+   - `famous/fm79_tasks.py join` -> `data/movehead_cache/fm_sidecar_m79/` (v8 sidecar format, 79M slot
+     order; asserts every decision is annotated).
+   - `famous/fm79_score.sbatch` (array 0-2): `famous/fm79_score.py` runs `fm_score.py` (its `DIRS` override; `m79_` dirs read the
+     same positions files) on the 79M caches `data/movehead_cache/m79_fm_{fast,classical}_0/` with the context-token input layer widened
+     to 79M's 1024-wide hidden state (as `train_m79.py`); the checkpoint loads as saved. Logs:
+     `famous/log/fm79_W_s<k>/` (same private schema; `nll_prior` there is Maia-3 79M's NLL).
+   Then `../env/venv/bin/python famous/fm79_summarize.py` -> `$RUN_ROOT/famous/fm79_summary.json`; copy it to
+   `pipeline/data/camera/analysis/famous_m79.json`. Gains are over Maia-3 23M on the same decisions as the
+   other columns (seeds averaged per decision, same bootstrap and 300-move rule); the script checks that it
+   reproduces `fm_summary.json`'s 23M Matilda cells and that the logged 79M prior NLL matches the cache.
 8. Aggregates: `../env/venv/bin/python famous/fm_summarize.py` -> `$RUN_ROOT/famous/fm_summary.json`;
    copy it to `pipeline/data/camera/analysis/famous.json`.
 9. Private per-decision context table (for later figures): `../env/venv/bin/python famous/fm_assemble.py`.
 
-**Outputs:** aggregates only leave the cluster (`analysis/famous.json`). Everything derived from the
+**Outputs:** aggregates only leave the cluster (`analysis/famous.json`, `analysis/famous_m79.json`). Everything derived from the
 games stays in `$RUN_ROOT` (positions, caches, sidecars, logs; chmod 700) and is never released.
 
-**Regenerate the paper numbers:** `make_numbers.py famous`, `make_tables.py`, copy `numbers.tex`,
+**Regenerate the paper numbers:** `make_numbers.py famous` (merges `famous_m79.json` into section `famous` as
+new fields: `matilda79`, `top1_matilda79` per cell; pooled `matilda79`, `m3_79m`, `matilda79_vs_m3_79m` and
+top-1 rates -> e.g. `\NFamousPooledFastMatildaSevenNineGain`), `make_tables.py`, copy `numbers.tex`,
 then `paper/arxiv/build_arxiv_zip.sh`.
+The 79M classical cells are computed and kept in `famous_m79.json`, but the table reports Matilda (79M) on fast games only: classical time controls lie outside its training data.
 
 **Checks:** `fm_score.py` asserts its layer-by-layer forward pass (used to read attention) reproduces
 the model's output (max |d log p| < 1e-4); Stockfish search is single-threaded and deterministic.

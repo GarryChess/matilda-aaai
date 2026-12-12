@@ -610,6 +610,23 @@ def sec_famous():
                                 "decisions_classical": v.get("decisions", {}).get("classical"),
                                 "years": v.get("years")} for k, v in f["_clean"].items() if not k.startswith("_")}
     N["famous"]["clean_pooled"] = f["_clean"].get("_pooled", {})
+    # Matilda on the Maia-3 79M prior (famous/fm79_summarize.py; same rows, reference and bootstrap):
+    # new fields only (matilda79, top1_matilda79; pooled m3_79m, matilda79_vs_m3_79m, top-1 rates)
+    p79 = f"{C}/analysis/famous_m79.json"
+    if os.path.exists(p79):
+        m79 = json.load(open(p79))
+        assert m79.get("_check_23m_cells_match_fm_summary"), "famous_m79.json: 23M cells differ from famous.json"
+        for pl, cells in m79.items():
+            if pl.startswith("_") and pl != "_pooled":
+                continue
+            for gt, c in cells.items():
+                dst = N["famous"].setdefault(pl, {}).setdefault(gt, {})
+                for k, v in c.items():
+                    if k not in dst:
+                        dst[k] = v
+                    else:
+                        assert dst[k] == v, f"famous_m79.json: {pl} {gt} {k} differs from famous.json"
+        N["famous"]["m79_engine_overlap"] = m79.get("_engine_overlap", {})
 
 
 def sec_style():
@@ -802,7 +819,7 @@ def write_tex(tree, path):
             if p.split()[-1] in ("gain", "r2", "shuffled_control", "nll_reduction_pct", "marginal", "pct", "eng_vs_prior", "noeng_vs_prior") and isinstance(t, float):
                 v = f"{t:.2f}".replace("-0.00", "0.00")   # gains and R^2 always two decimals (0.10, not 0.1)
             elif isinstance(t, int) or float(t).is_integer():
-                v = f"{int(t):,}"
+                v = f"{int(t):,}".replace(",", "{,}")   # {,}: no extra space after the comma in math mode
             elif round(t, 1) == round(t, 2):
                 v = f"{t:.1f}"
             else:

@@ -1,0 +1,400 @@
+{
+ "alekhine": {
+  "classical": {
+   "n": 51934,
+   "games": 1298,
+   "matilda79": {
+    "n": 51934,
+    "games": 1298,
+    "gain": -3.23,
+    "ci": [
+     -3.98,
+     -2.46
+    ]
+   },
+   "top1_matilda79": 55.4
+  },
+  "fast": {
+   "n": 168,
+   "games": 6,
+   "matilda79": {
+    "n": 168,
+    "games": 6
+   },
+   "top1_matilda79": 66.3
+  }
+ },
+ "botvinnik": {
+  "classical": {
+   "n": 46782,
+   "games": 1167,
+   "matilda79": {
+    "n": 46782,
+    "games": 1167,
+    "gain": -0.43,
+    "ci": [
+     -1.2,
+     0.38
+    ]
+   },
+   "top1_matilda79": 55.8
+  }
+ },
+ "capablanca": {
+  "classical": {
+   "n": 26331,
+   "games": 695,
+   "matilda79": {
+    "n": 26331,
+    "games": 695,
+    "gain": -5.07,
+    "ci": [
+     -6.2,
+     -3.92
+    ]
+   },
+   "top1_matilda79": 56.1
+  },
+  "fast": {
+   "n": 231,
+   "games": 8,
+   "matilda79": {
+    "n": 231,
+    "games": 8
+   },
+   "top1_matilda79": 60.0
+  }
+ },
+ "carlsen": {
+  "classical": {
+   "n": 132497,
+   "games": 3003,
+   "matilda79": {
+    "n": 132497,
+    "games": 3003,
+    "gain": -1.59,
+    "ci": [
+     -2.15,
+     -1.01
+    ]
+   },
+   "top1_matilda79": 57.8
+  },
+  "fast": {
+   "n": 97438,
+   "games": 2106,
+   "matilda79": {
+    "n": 97438,
+    "games": 2106,
+    "gain": 13.9,
+    "ci": [
+     13.5,
+     14.28
+    ]
+   },
+   "top1_matilda79": 64.6
+  }
+ },
+ "fischer": {
+  "classical": {
+   "n": 30767,
+   "games": 766,
+   "matilda79": {
+    "n": 30767,
+    "games": 766,
+    "gain": 1.0,
+    "ci": [
+     -0.16,
+     2.09
+    ]
+   },
+   "top1_matilda79": 59.4
+  },
+  "fast": {
+   "n": 1727,
+   "games": 47,
+   "matilda79": {
+    "n": 1727,
+    "games": 47,
+    "gain": 7.32,
+    "ci": [
+     4.48,
+     10.29
+    ]
+   },
+   "top1_matilda79": 66.8
+  }
+ },
+ "karpov": {
+  "classical": {
+   "n": 113711,
+   "games": 2816,
+   "matilda79": {
+    "n": 113711,
+    "games": 2816,
+    "gain": -0.3,
+    "ci": [
+     -0.87,
+     0.27
+    ]
+   },
+   "top1_matilda79": 56.2
+  },
+  "fast": {
+   "n": 24409,
+   "games": 565,
+   "matilda79": {
+    "n": 24409,
+    "games": 565,
+    "gain": 10.05,
+    "ci": [
+     9.25,
+     10.79
+    ]
+   },
+   "top1_matilda79": 62.4
+  }
+ },
+ "kasparov": {
+  "classical": {
+   "n": 61614,
+   "games": 1663,
+   "matilda79": {
+    "n": 61614,
+    "games": 1663,
+    "gain": 3.22,
+    "ci": [
+     2.36,
+     4.04
+    ]
+   },
+   "top1_matilda79": 59.3
+  },
+  "fast": {
+   "n": 17668,
+   "games": 419,
+   "matilda79": {
+    "n": 17668,
+    "games": 419,
+    "gain": 11.57,
+    "ci": [
+     10.7,
+     12.45
+    ]
+   },
+   "top1_matilda79": 63.8
+  }
+ },
+ "kramnik": {
+  "classical": {
+   "n": 80245,
+   "games": 2035,
+   "matilda79": {
+    "n": 80245,
+    "games": 2035,
+    "gain": 0.29,
+    "ci": [
+     -0.47,
+     1.01
+    ]
+   },
+   "top1_matilda79": 58.0
+  },
+  "fast": {
+   "n": 41264,
+   "games": 956,
+   "matilda79": {
+    "n": 41264,
+    "games": 956,
+    "gain": 12.75,
+    "ci": [
+     12.16,
+     13.36
+    ]
+   },
+   "top1_matilda79": 63.6
+  }
+ },
+ "lasker": {
+  "classical": {
+   "n": 25725,
+   "games": 619,
+   "matilda79": {
+    "n": 25725,
+    "games": 619,
+    "gain": -4.11,
+    "ci": [
+     -5.27,
+     -3.0
+    ]
+   },
+   "top1_matilda79": 54.8
+  },
+  "fast": {
+   "n": 10,
+   "games": 1,
+   "matilda79": {
+    "n": 10,
+    "games": 1
+   },
+   "top1_matilda79": 50.0
+  }
+ },
+ "tal": {
+  "classical": {
+   "n": 92698,
+   "games": 2685,
+   "matilda79": {
+    "n": 92698,
+    "games": 2685,
+    "gain": 1.21,
+    "ci": [
+     0.67,
+     1.8
+    ]
+   },
+   "top1_matilda79": 58.4
+  },
+  "fast": {
+   "n": 4294,
+   "games": 111,
+   "matilda79": {
+    "n": 4294,
+    "games": 111,
+    "gain": 6.57,
+    "ci": [
+     4.93,
+     8.26
+    ]
+   },
+   "top1_matilda79": 64.4
+  }
+ },
+ "_pooled": {
+  "classical": {
+   "n": 662304,
+   "games": 16268,
+   "matilda79": {
+    "n": 662304,
+    "games": 16268,
+    "gain": -0.48,
+    "ci": [
+     -0.74,
+     -0.25
+    ]
+   },
+   "matilda": {
+    "n": 662304,
+    "games": 16268,
+    "gain": 3.51,
+    "ci": [
+     3.27,
+     3.74
+    ]
+   },
+   "m3_79m": {
+    "n": 662304,
+    "games": 16268,
+    "gain": 4.13,
+    "ci": [
+     4.05,
+     4.21
+    ]
+   },
+   "matilda79_vs_m3_79m": {
+    "n": 662304,
+    "games": 16268,
+    "gain": -4.82,
+    "ci": [
+     -5.07,
+     -4.58
+    ]
+   },
+   "top1_m3_23m": 57.3,
+   "top1_m3_79m": 58.8,
+   "top1_matilda": 58.6,
+   "top1_matilda79": 57.3
+  },
+  "fast": {
+   "n": 187209,
+   "games": 4085,
+   "matilda79": {
+    "n": 187209,
+    "games": 4085,
+    "gain": 12.66,
+    "ci": [
+     12.39,
+     12.93
+    ]
+   },
+   "matilda": {
+    "n": 187209,
+    "games": 4085,
+    "gain": 9.71,
+    "ci": [
+     9.43,
+     9.99
+    ]
+   },
+   "m3_79m": {
+    "n": 187209,
+    "games": 4085,
+    "gain": 5.09,
+    "ci": [
+     4.94,
+     5.25
+    ]
+   },
+   "matilda79_vs_m3_79m": {
+    "n": 187209,
+    "games": 4085,
+    "gain": 7.98,
+    "ci": [
+     7.73,
+     8.22
+    ]
+   },
+   "top1_m3_23m": 59.7,
+   "top1_m3_79m": 61.3,
+   "top1_matilda": 63.1,
+   "top1_matilda79": 64.0
+  }
+ },
+ "_check_23m_cells_match_fm_summary": true,
+ "_engine_overlap": {
+  "fm_fast_0": {
+   "rows": 187209,
+   "reused": 43546,
+   "task_rows": 143663,
+   "cand_overlap": 2530886,
+   "cands": 2839178,
+   "share_identical_sets": 0.2326,
+   "share_candidates_annotated_23m": 0.8914,
+   "task_files": 288
+  },
+  "fm_classical_0": {
+   "rows": 662304,
+   "reused": 141006,
+   "task_rows": 521298,
+   "cand_overlap": 9177140,
+   "cands": 10138635,
+   "share_identical_sets": 0.2129,
+   "share_candidates_annotated_23m": 0.9052,
+   "task_files": 1043
+  }
+ },
+ "_engine_join": {
+  "fm_fast_0": {
+   "shards": 38,
+   "reused": 43546,
+   "new": 143663,
+   "rows": 187209
+  },
+  "fm_classical_0": {
+   "shards": 133,
+   "reused": 141006,
+   "new": 521298,
+   "rows": 662304
+  }
+ }
+}
