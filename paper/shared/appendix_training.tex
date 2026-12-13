@@ -75,8 +75,7 @@ the corrected $3000+$ tranche on preemptible CPU nodes of a compute
 cluster; all Stockfish annotation uses Stockfish 17.1 (depth $14$ / $10$\,s,
 one thread per position), and Lc0 uses v0.31.2 with the BLAS CPU backend and
 the t1-256x10 distilled network. Training, featurization and evaluation of the
-final models ran on the same cluster's preemptible CPU nodes (Intel Xeon
-Sapphire Rapids, $28$--$32$ cores and $96$\,GB per run, Linux) with PyTorch 2.9.1
+final models ran on the same cluster's preemptible CPU nodes (Linux) with PyTorch 2.9.1
 under Python 3.12; earlier stages, the Go experiments (KataGo v1.16.5; \citealp{katagohumansl}) and the
 dual-depth and search-allocation analyses ran on Apple Silicon (M5 Max,
 $128$\,GB, macOS, PyTorch on the MPS backend).

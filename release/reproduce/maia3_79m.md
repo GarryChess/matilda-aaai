@@ -20,7 +20,7 @@ Question: does a stronger frozen prior (Maia-3 79M instead of 23M) absorb the en
 Common sbatch flags: `--account=$SLURM_ACCOUNT -p $PARTITION --requeue
 --comment="$PREEMPT_COMMENT"`.
 1. Timing pilot: `sbatch <flags> rebuttal/m79/m79_time.sbatch` -> 79M 0.162 s/row vs 23M 0.101 s/row on one
-   Xeon 8592+ core (150 rows each); 79M hidden width 1024 (23M: 512).
+   CPU core (150 rows each); 79M hidden width 1024 (23M: 512).
 2. Work list: `python rebuttal/m79/build_feat_list.py > ../m79_featlist.txt` (4,332 lines: one per shard;
    the 11 monthly `loelo_train` shards in 16 row blocks each).
 3. Featurize: `sbatch <flags> --array=0-270%200 rebuttal/m79/feat_m79.sbatch ../m79_featlist.txt`
@@ -33,7 +33,7 @@ Common sbatch flags: `--account=$SLURM_ACCOUNT -p $PARTITION --requeue
      v8-annotated 23M set reuse v8; every other strict-clean row is re-searched at depth 14 over the
      79M candidates (18,026 task files; `data/sf_tasks/m79/<split>/task_*.parquet`, overlap stats in
      `overlap_<split>.json`);
-   - runs the depth-14 array (`rebuttal/cluster/sf_array.sbatch`, 16 tasks per element) and resubmits
+   - runs the depth-14 array (`rebuttal/torch/sf_array.sbatch`, 16 tasks per element) and resubmits
      missing tasks (230 were retried), then starts the sidecar join (stage `post_sf`).
    In the original run the driver's single-process join hit its 6 h limit partway through
    `style_support`; the join was then rerun as an array (step 5), which is the recommended path.
