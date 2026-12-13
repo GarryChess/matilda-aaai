@@ -406,7 +406,7 @@ strong players converge on the engine's choice. It is not only that bet:
 removing the engine's top move from both models and renormalizing, the
 engine-conditioned model still predicts the remaining choices better
 ($\NMechanismRenormalizedDeviationGain\%$, Figure~\ref{fig:mechanism}a), so the features also inform the
-ranking among the other candidates. The gain concentrates in tactical
+ranking among the other candidates. The gain concentrates on tactical
 moves -- knight forks, attacks and checks -- and in the middlegame, growing
 with rating, while the first ten plies, largely memorized, gain little
 (Figure~\ref{fig:mechanism}b,c). The engine marginal also depends on
@@ -430,7 +430,8 @@ engine's features. Three seeds.}
 
 \subsubsection{Swapping the engine family.}
 The candidate features are generic -- score, loss versus best, rank --
-so any engine that reports per-move scores can supply them. We
+so any UCI engine that reports per-move scores (the standard MultiPV
+option, which Stockfish and Lc0 both support) can supply them. We
 re-annotate the same rows with Lc0, an AlphaZero-family engine, and train
 a seed-paired model on its features. At $2800+$ the two engines are
 statistically tied (Table~\ref{tab:engines}); Stockfish leads at $3000+$
@@ -457,7 +458,7 @@ The style vectors carry identity with little rating information, and
 their gains are small. A cross-validated ridge probe that predicts a
 player's mean rating from the $32$-d vector recovers only
 $R^2{=}\NStyleProbeTokenRTwo$ ($\NStyleProbeTokenShuffledControl$ on shuffled
-ratings; Figure~\ref{fig:stylespace}): rating leaks in only slightly, as
+ratings; Figure~\ref{fig:stylespace}): rating leaks only slightly, as
 expected where Maia-3's own rating input loses resolution. Trained with
 \textsc{Matilda} frozen on the pool and GM players, the player's style
 vector adds $\NStyleIdentityBlitzTwoFiveZeroZeroGain\%$ over the generic
