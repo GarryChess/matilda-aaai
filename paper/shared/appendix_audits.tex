@@ -53,9 +53,12 @@ removes humans who left: the filter is conservative, not targeted.
 
 \begin{table}[htbp]
 \centering
-\caption{Engine behavior by account group: median share of moves matching
-Stockfish's top candidate (\%) and median centipawn loss, $2800+$
-moves of all accounts before filtering.}
+\caption{Engine behavior by account group, $2800+$ moves of all accounts before filtering:
+across accounts, the median share of an account's moves matching Stockfish's top candidate
+(\%) and the median of its mean centipawn loss (capped at $1000$). Scores are the paper's
+standard annotations: Stockfish 17.1, depth $14$ (at most $10$\,s), one thread, searching
+only Maia-3's top $16$ candidates (MultiPV $16$), so ``top candidate'' and loss are relative
+to the best of those $16$; moves outside them are left out.}
 \label{tab:behavior}
 \input{tables/cam_behavior}
 \end{table}
