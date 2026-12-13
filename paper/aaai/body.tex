@@ -473,7 +473,12 @@ widest (Figure~\ref{fig:identityelo}). For players held out from all training, a
 player's first $k$ moves costs a little for small $k$ and breaks even
 near $k{=}\NStyleKshotBreakEvenK$; started at its rating band's average
 vector it costs nothing and gains $\NStyleKshotProtoFiveZeroZeroGain\%$ by
-$k{=}500$ (technical supplement).
+$k{=}500$ (technical supplement). Maia4All \citep{tang2025maia4all} makes the opposite trade: its
+per-player embedding takes the place of the rating input and starts from the player's rating
+band, so it is meant to carry strength, and it is not tested for rating leakage. It also shows
+larger gains from less data (about $20$ games, on club players, with a different base model
+and metric), whereas our vectors keep rating as a separate input and their gains appear only
+after a few hundred moves.
 
 \subsection{How Much Search?}
 \begin{figure*}[t]
