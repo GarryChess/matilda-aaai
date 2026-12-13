@@ -22,7 +22,7 @@ $2500$--$2800$ Elo, $\NMainBlitzTwoEightZeroZeroGain\%$ at $2800+$ and
 $\NMainBlitzThreeZeroZeroZeroGain\%$ at $3000+$, and preserves Maia-3 below $2500$.
 With the larger Maia-3 79M as its prior, \textsc{Matilda} achieves state-of-the-art
 elite move prediction, with the lowest NLL of any model we evaluate in every elite band.
-A full-scale control without engine features recovers only a fifth of these gains,
+The same model trained without engine features recovers only a fifth of these gains,
 and the method outperforms temperature scaling, conditional-logit and KL-regularized
 fusion of the same engine scores, Maia-3 fine-tuned on elite data, and Allie. The same
 architecture, ported to Go, finds search-derived candidate features help professionals but not amateurs.
@@ -332,7 +332,7 @@ compute engine features, \textsc{Matilda} tracks Maia-3
 ($\NLoeloBandsOneZeroZeroZeroTwoFiveZeroZeroGain\%$), so one checkpoint serves the whole
 rating range.
 
-\textbf{Full-scale control.} To attribute the gain, we rerun the complete
+\textbf{Ablation without engine features.} To attribute the gain, we rerun the complete
 training recipe from the same engine-free parent, on identical data and
 seeds, with the five engine features removed ($-$engine in
 Table~\ref{tab:mainbands}). Additional elite data, time-control

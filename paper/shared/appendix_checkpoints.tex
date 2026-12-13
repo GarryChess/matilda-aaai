@@ -26,7 +26,7 @@ low-Elo training rows (the \textsc{Base} stage), then three epochs on the clean
 $3000+$ tranche with a $10\%$ replay of the $2500+$ part of that mix (the low-Elo rows are not replayed).
 \item[No-engine model (\texttt{noengine\_s\{0,1,2\}}).] The identical recipe
 from the identical starting point with the five engine features set to zero
-in training and evaluation: the full-scale control.
+in training and evaluation: the no-engine ablation ($-$engine).
 \item[Engine-family pairs (\texttt{twin\{A,B,C\}\_s\{0,1,2\}}).] The
 reduced-scale models of the engine-family table: from the parent, three
 epochs on the $2800+$ rows of the pool and its remainder, with no engine
