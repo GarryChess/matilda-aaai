@@ -53,8 +53,17 @@
 % ---- technical supplement (identical content to paper/aaai/supplement.pdf)
 \onecolumn
 \appendix
+% arXiv only: Matilda-poster colours for the supplement's headings (the AAAI version stays black)
+\definecolor{matildateal}{HTML}{1E5F6E}
+\definecolor{matildanavy}{HTML}{1F3A68}
+\definecolor{matildagold}{HTML}{C99A2E}
+\makeatletter
+\def\section{\@startsection{section}{1}{\z@}{-2.0ex plus -0.5ex minus -.2ex}{3pt plus 2pt minus 1pt}{\Large\bf\centering\color{matildateal}}}
+\def\subsection{\@startsection{subsection}{2}{\z@}{-2.0ex plus -0.5ex minus -.2ex}{3pt plus 2pt minus 1pt}{\large\bf\raggedright\color{matildanavy}}}
+\makeatother
 \begin{center}
-{\Large\bfseries Technical Supplement}
+{\Large\bfseries\color{matildateal} Technical Supplement}\\[2pt]
+{\color{matildagold}\rule{0.35\textwidth}{0.8pt}}
 \end{center}
 \noindent The main paper above is self-contained; these appendices carry the
 extended results, audits, and reproduction details supporting it.
