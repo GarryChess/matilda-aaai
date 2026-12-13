@@ -375,8 +375,7 @@ per-candidate residual MLP under one recipe shows no advantage for
 attention: we credit the residual interface, not the attention
 architecture. Lastly, a stronger prior does not remove the engine's
 contribution: with Maia-3 79M as the frozen prior, the engine features
-still add $\NMSevenNineEngineMarginalTwoEightZeroZeroGain\%$
-$\NMSevenNineEngineMarginalTwoEightZeroZeroCi$ at $2800+$ (Maia-3 23M:
+still add $\NMSevenNineEngineMarginalTwoEightZeroZeroGain\%$ at $2800+$ (Maia-3 23M:
 $\NMSevenNineMTwoThreeEngineMarginalTwoEightZeroZeroGain\%$), and
 \textsc{Matilda} on 79M has the lowest NLL of any model we evaluate in
 every elite band.
@@ -406,8 +405,7 @@ plays something else (Figure~\ref{fig:mechanism}a). The model is therefore in pa
 strong players converge on the engine's choice. It is not only that bet:
 removing the engine's top move from both models and renormalizing, the
 engine-conditioned model still predicts the remaining choices better
-($\NMechanismRenormalizedDeviationGain\%$
-$\NMechanismRenormalizedDeviationCi$), so the features also inform the
+($\NMechanismRenormalizedDeviationGain\%$, Figure~\ref{fig:mechanism}a), so the features also inform the
 ranking among the other candidates. The gain concentrates in tactical
 moves -- knight forks, attacks and checks -- and in the middlegame, growing
 with rating, while the first ten plies, largely memorized, gain little
@@ -435,9 +433,7 @@ The candidate features are generic -- score, loss versus best, rank --
 so any engine that reports per-move scores can supply them. We
 re-annotate the same rows with Lc0, an AlphaZero-family engine, and train
 a seed-paired model on its features. At $2800+$ the two engines are
-statistically tied (Table~\ref{tab:engines}; Stockfish minus Lc0
-$\NEnginesTableFourDiffTwoEightZeroZeroSfMinusLcZero$
-$\NEnginesTableFourDiffTwoEightZeroZeroCi$); Stockfish leads at $3000+$
+statistically tied (Table~\ref{tab:engines}); Stockfish leads at $3000+$
 ($\NEnginesTableFourDiffThreeZeroZeroZeroPlayers$ players), and that lead
 halves and is no longer significant when Lc0 searches $3{,}200$ rather
 than $800$ nodes (technical supplement). Without retraining, the model trained on Stockfish features and given
@@ -499,8 +495,7 @@ is no better. On all
 \NSearchDepthFullRows{} benchmark moves the pattern holds early in the game,
 with one exception: in positions that recur in training, a proxy for known
 theory, depth $21$ helps at plies 13--18
-($\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourOrigPct\%$
-$\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourOrigCi$),
+($\NSearchDepthFullSeenXPlySeenOneThreeOneEightDTwoOneVsDOneFourOrigPct\%$),
 consistent with engine-prepared openings; depth $28$ adds nothing
 (Figure~\ref{fig:searchmain}b). Retraining with the depth as an input also
 changes nothing. Searching only the prior's top candidates never pays (top $8$:
