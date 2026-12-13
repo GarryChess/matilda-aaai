@@ -554,18 +554,6 @@ CI, seed $0$). Search helps professionals of both eras, not amateurs.}
 \label{tab:gomarginal}
 \end{table}
 
-\textbf{Later games.} With no retraining, we scored \textsc{Matilda} on Lichess games
-played after the benchmark window (June--November 2026), with the same pipeline and
-strict account filter. \textsc{Matilda} reduces Maia-3's NLL by
-$\NReplicationBlitzMatildaTwoFiveZeroZeroTwoEightZeroZeroGain\%$ at 2500--2800 and
-$\NReplicationBlitzMatildaTwoEightZeroZeroGain\%$ at $2800+$
-($\NReplicationBlitzMatildaTwoEightZeroZeroPlayers$ players), nearly the same for players absent
-from all training data ($\NReplicationBlitzUnseenMatildaTwoEightZeroZeroGain\%$), with most of the
-gain again from the engine features. At $3000+$, where only
-$\NReplicationBlitzMatildaThreeZeroZeroZeroPlayers$ accounts survive the filter, the gain is
-$\NReplicationBlitzMatildaThreeZeroZeroZeroGain\%$: lower than on the benchmark, but still the
-largest of any band (technical supplement).
-
 \subsection{Robustness}
 \textbf{Memorization and game identity.} Excluding every evaluation row whose
 exact (player, position, move) also occurs in training changes the
@@ -578,6 +566,17 @@ $\geq30$\,s) the $2800+$ gain is
 $\NBreakdownsMatchedProtocolTwoEightZeroZeroGain\%$. \textbf{Chronology.} On the earlier $3000+$ window, players
 who also have later games in training gain less than players never seen
 in training, so the gain is not carried by future-to-past information.
+\textbf{Later games.} With no retraining, we scored \textsc{Matilda} on Lichess games
+played after the benchmark window (June--November 2026), with the same pipeline and
+strict account filter. \textsc{Matilda} reduces Maia-3's NLL by
+$\NReplicationBlitzMatildaTwoFiveZeroZeroTwoEightZeroZeroGain\%$ at 2500--2800 and
+$\NReplicationBlitzMatildaTwoEightZeroZeroGain\%$ at $2800+$
+($\NReplicationBlitzMatildaTwoEightZeroZeroPlayers$ players), nearly the same for players absent
+from all training data ($\NReplicationBlitzUnseenMatildaTwoEightZeroZeroGain\%$), with most of the
+gain again from the engine features. At $3000+$, where only
+$\NReplicationBlitzMatildaThreeZeroZeroZeroPlayers$ accounts survive the filter, the gain is
+$\NReplicationBlitzMatildaThreeZeroZeroZeroGain\%$: lower than on the benchmark, but still the
+largest of any band (technical supplement).
 
 \section{Discussion and Conclusion}
 \textsc{Matilda} separates three sources of information: a frozen learned
