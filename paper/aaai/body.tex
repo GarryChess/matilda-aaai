@@ -318,29 +318,19 @@ limited rating leakage.}
 
 \subsection{Engine Features Where the Prior Runs Out}
 Table~\ref{tab:mainbands} is the central result. The gain grows with
-rating: $\NMainBlitzTwoFiveZeroZeroTwoEightZeroZeroGain\%$
-$\NMainBlitzTwoFiveZeroZeroTwoEightZeroZeroCi$ at $2500$--$2800$,
-$\NMainBlitzTwoEightZeroZeroGain\%$ $\NMainBlitzTwoEightZeroZeroCi$ at
-$2800+$ ($\NMainBlitzTwoEightZeroZeroPlayers$ players) and
-$\NMainBlitzThreeZeroZeroZeroGain\%$ $\NMainBlitzThreeZeroZeroZeroCi$ at
-$3000+$, where only $\NMainBlitzThreeZeroZeroZeroPlayers$ audited players
-remain and the interval is correspondingly wide. The gain is broad:
-$\NMainPlayersImprovingTwoEightZeroZeroShare\%$ of $2800+$ players with at
-least $50$ moves improve individually (median
-$\NMainPlayersImprovingTwoEightZeroZeroMedianGain\%$). It holds on
-FIDE-titled accounts ($\NMainTitledTwoEightZeroZeroGain\%$ at $2800+$), on games where the opponent is
-also in good standing ($\NMainOppCleanOppOpenTwoEightZeroZeroGain\%$), and on
-the earlier, disjoint $3000+$ window ($\NMainHiThreeKGain\%$). Over-the-board
-games, human by construction, rule out contamination by engine use: on
-elite events relayed by the Lichess broadcast database, \textsc{Matilda}
-gains $\NOtbScoresOtbBlitzZeroTwoFourZeroZeroMatildaVsMThreeGain\%$ on blitz
-moves of FIDE $2400+$ players and
-$\NOtbScoresOtbBlitzZeroTwoSevenZeroZeroMatildaVsMThreeGain\%$ at $2700+$,
-almost all of it from the engine features (technical supplement). On an anonymous
-$\NLoeloBandsOneZeroZeroZeroTwoFiveZeroZeroN$-move evaluation across $1000$--$2500$, where we did not
+rating, from $\NMainBlitzTwoFiveZeroZeroTwoEightZeroZeroGain\%$ at $2500$--$2800$ to
+$\NMainBlitzTwoEightZeroZeroGain\%$ at $2800+$ and $\NMainBlitzThreeZeroZeroZeroGain\%$ at
+$3000+$, where only $\NMainBlitzThreeZeroZeroZeroPlayers$ audited players remain and the
+interval is wide. It is broad rather than driven by a few accounts:
+$\NMainPlayersImprovingTwoEightZeroZeroShare\%$ of $2800+$ players improve individually. It
+also survives every check on who is playing: FIDE-titled accounts, games where the opponent is
+also in good standing, an earlier and disjoint $3000+$ window, and over-the-board games, which
+are human by construction and rule out engine use
+($\NOtbScoresOtbBlitzZeroTwoFourZeroZeroMatildaVsMThreeGain\%$ for FIDE $2400+$ blitz, almost
+all of it from the engine features; technical supplement). Below $2500$, where we did not
 compute engine features, \textsc{Matilda} tracks Maia-3
-($\NLoeloBandsOneZeroZeroZeroTwoFiveZeroZeroGain\%$ overall), so one checkpoint
-serves the whole rating range.
+($\NLoeloBandsOneZeroZeroZeroTwoFiveZeroZeroGain\%$), so one checkpoint serves the whole
+rating range.
 
 \textbf{Full-scale control.} To attribute the gain, we rerun the complete
 training recipe from the same engine-free parent, on identical data and
